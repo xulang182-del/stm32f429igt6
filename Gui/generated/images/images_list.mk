@@ -1,0 +1,1 @@
+GEN_CSRCS += _scan_example_RGB565A8_196x151.c

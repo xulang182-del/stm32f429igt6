@@ -1,0 +1,19 @@
+#ifndef __USER_H
+#define __USER_H
+
+#include "stdio.h"
+
+#include "main.h"
+#include "ltdc.h"
+#include "tim.h"
+#include "usart.h"
+#include "gpio.h"
+#include "dma2d.h"
+#include "fmc.h"
+
+#include "gui_guider.h"
+#include "events_init.h"
+#include "lv_port_disp.h"
+#include "widgets_init.h"
+
+#endif // __USER_H
