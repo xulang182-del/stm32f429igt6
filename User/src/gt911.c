@@ -1,373 +1,447 @@
 #include "gt911.h"
-#include "delay.h"
 
-/**
- * @brief I2C引脚初始化（手册4.引脚配置及6.1节I2C电气特性）
- * 注：SDA/SCK需配置为开漏输出（OD），RST需外部10K上拉
- */
-void GT911_I2C_Init(void) {
-    GPIO_InitTypeDef GPIO_InitStruct = {0};
+// 私有函数声明
+static void i2c_delay(void);
+static void i2c_start(void);
+static void i2c_stop(void);
+static uint8_t i2c_wait_ack(void);
+static void i2c_send_byte(uint8_t data);
+static uint8_t i2c_read_byte(uint8_t ack);
+static void i2c_sda_input_mode(void);
+static void i2c_sda_output_mode(void);
 
+// 初始化函数
+void gt911_init(void) {
+    // 初始化GPIO时钟
     __HAL_RCC_GPIOI_CLK_ENABLE();
     __HAL_RCC_GPIOH_CLK_ENABLE();
 
-    /* SDA/SCK：开漏输出+上拉（符合I2C总线要求） */
-    GPIO_InitStruct.Pin   = T_SDA_PIN;
-    GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_OD;  // 开漏输出
-    GPIO_InitStruct.Pull  = GPIO_PULLUP;          // 内部上拉
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_MEDIUM;  // 支持400Kbps
-    HAL_GPIO_Init(T_SDA_PORT, &GPIO_InitStruct);
+    // SDA配置
+    GPIO_InitTypeDef gpio_init;
+    gpio_init.Pin   = T_SDA_PIN;
+    gpio_init.Mode  = GPIO_MODE_OUTPUT_OD;
+    gpio_init.Pull  = GPIO_NOPULL;
+    gpio_init.Speed = GPIO_SPEED_FREQ_HIGH;
+    HAL_GPIO_Init(T_SDA_PORT, &gpio_init);
 
-    GPIO_InitStruct.Pin = T_SCK_PIN;
-    HAL_GPIO_Init(T_SCK_PORT, &GPIO_InitStruct);
+    // SCL配置
+    gpio_init.Pin = T_SCK_PIN;
+    HAL_GPIO_Init(T_SCK_PORT, &gpio_init);
 
-    /* RST：推挽输出（手册4.22节：需外部10K上拉） */
-    GPIO_InitStruct.Pin   = T_RST_PIN;
-    GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;
-    GPIO_InitStruct.Pull  = GPIO_NOPULL;  // 依赖外部上拉
-    HAL_GPIO_Init(T_RST_PORT, &GPIO_InitStruct);
+    // RST配置
+    gpio_init.Pin  = T_RST_PIN;
+    gpio_init.Mode = GPIO_MODE_OUTPUT_PP;
+    gpio_init.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(T_RST_PORT, &gpio_init);
 
-    /* INT：输入（手册4.16节：中断输出） */
-    GPIO_InitStruct.Pin  = T_INT_PIN;
-    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-    GPIO_InitStruct.Pull = GPIO_PULLUP;  // 空闲高电平
-    HAL_GPIO_Init(T_INT_PORT, &GPIO_InitStruct);
+    // INT配置
+    gpio_init.Pin  = T_INT_PIN;
+    gpio_init.Mode = GPIO_MODE_INPUT;
+    gpio_init.Pull = GPIO_PULLUP;
+    HAL_GPIO_Init(T_INT_PORT, &gpio_init);
 
-    /* 初始状态：I2C总线空闲，RST拉高 */
-    I2C_SCK_HIGH();
-    I2C_SDA_HIGH();
-    I2C_RST_HIGH();
-}
+    // 复位触摸芯片
+    gt911_reset();
 
-/**
- * @brief I2C起始信号（手册6.1节图6.1时序）
- * 起始条件：SCL高电平时，SDA从高→低
- */
-void GT911_I2C_Start(void) {
-    SDA_OUT();
-    I2C_SDA_HIGH();
-    I2C_SCK_HIGH();
-    I2C_DELAY();  // t_st1 ≥0.6us
-    I2C_SDA_LOW();
-    I2C_DELAY();  // t_hd1 ≥0.6us
-    I2C_SCK_LOW();  // 准备发送数据
-}
-
-/**
- * @brief I2C停止信号（手册6.1节图6.1时序）
- * 停止条件：SCL高电平时，SDA从低→高
- */
-void GT911_I2C_Stop(void) {
-    SDA_OUT();
-    I2C_SCK_LOW();
-    I2C_SDA_LOW();
-    I2C_DELAY();
-    I2C_SCK_HIGH();
-    I2C_DELAY();  // t_st3 ≥0.6us
-    I2C_SDA_HIGH();
-    I2C_DELAY();
-}
-
-/**
- * @brief 等待I2C应答（手册6.1节数据传输机制）
- * @return 0-应答成功，1-应答失败
- */
-uint8_t GT911_I2C_Wait_Ack(void) {
-    uint8_t err = 0;
-    SDA_IN();
-    I2C_SDA_HIGH();  // 释放SDA
-    I2C_DELAY();
-    I2C_SCK_HIGH();
-    I2C_DELAY();
-
-    while (I2C_SDA_READ()) {  // 等待SDA拉低（应答）
-        err++;
-        if (err > 250) {  // 超时判定
-            GT911_I2C_Stop();
-            return 1;
-        }
-        I2C_DELAY();
-    }
-    I2C_SCK_LOW();
-    return 0;
-}
-
-/**
- * @brief 发送I2C应答（手册6.1节）
- */
-void GT911_I2C_Ack(void) {
-    I2C_SCK_LOW();
-    SDA_OUT();
-    I2C_SDA_LOW();  // 拉低SDA表示应答
-    I2C_DELAY();
-    I2C_SCK_HIGH();
-    I2C_DELAY();
-    I2C_SCK_LOW();
-}
-
-/**
- * @brief 发送I2C非应答（手册6.1节）
- */
-void GT911_I2C_NAck(void) {
-    I2C_SCK_LOW();
-    SDA_OUT();
-    I2C_SDA_HIGH();  // 拉高SDA表示非应答
-    I2C_DELAY();
-    I2C_SCK_HIGH();
-    I2C_DELAY();
-    I2C_SCK_LOW();
-}
-
-/**
- * @brief I2C发送一个字节（手册6.1节时序）
- * @param txd：待发送字节
- * @return 0-发送成功，1-发送失败
- */
-uint8_t GT911_I2C_Send_Byte(uint8_t txd) {
-    uint8_t i;
-    SDA_OUT();
-    I2C_SCK_LOW();
-
-    for (i = 0; i < 8; i++) {  // 高位先发送
-        if ((txd & 0x80) >> 7)
-            I2C_SDA_HIGH();
-        else
-            I2C_SDA_LOW();
-        txd <<= 1;
-        I2C_DELAY();  // SDA建立时间
-        I2C_SCK_HIGH();
-        I2C_DELAY();  // t_hi ≥0.6us
-        I2C_SCK_LOW();
-        I2C_DELAY();  // t_lo ≥1.3us
-    }
-    return GT911_I2C_Wait_Ack();  // 等待应答
-}
-
-/**
- * @brief I2C读取一个字节（手册6.1节时序）
- * @param ack：1-发送应答，0-发送非应答
- * @return 读取到的字节
- */
-uint8_t GT911_I2C_Read_Byte(uint8_t ack) {
-    uint8_t i, val = 0;
-    SDA_IN();
-
-    for (i = 0; i < 8; i++) {  // 高位先接收
-        I2C_SCK_LOW();
-        I2C_DELAY();  // t_lo ≥1.3us
-        I2C_SCK_HIGH();
-        val <<= 1;
-        if (I2C_SDA_READ()) val++;
-        I2C_DELAY();  // t_hi ≥0.6us
-    }
-
-    if (ack)
-        GT911_I2C_Ack();
-    else
-        GT911_I2C_NAck();
-    return val;
-}
-
-/**
- * @brief 硬件复位（手册4.22节及图6.3复位时序）
- * 复位流程：RST拉低≥100us，释放后等待≥5ms
- */
-void GT911_HardReset(void) {
-    I2C_RST_LOW();
-    delay_us(200);  // ≥100us
-    I2C_RST_HIGH();
-    delay_ms(10);   // ≥5ms，等待芯片上电
-}
-
-/**
- * @brief 写入寄存器（手册6.1.2节写操作时序）
- * @param reg：16位寄存器地址
- * @param buf：数据缓冲区
- * @param len：数据长度
- * @return 0-成功，1-失败
- */
-uint8_t GT911_WriteReg(uint16_t reg, uint8_t *buf, uint8_t len) {
-    uint8_t i;
-    GT911_I2C_Start();
-
-    // 发送写地址
-    if (GT911_I2C_Send_Byte(GT911_WRITE_ADDR) != 0) {
-        GT911_I2C_Stop();
-        return 1;
-    }
-
-    // 发送16位寄存器地址（高8位+低8位）
-    if (GT911_I2C_Send_Byte(reg >> 8) != 0) {
-        GT911_I2C_Stop();
-        return 1;
-    }
-    if (GT911_I2C_Send_Byte(reg & 0xFF) != 0) {
-        GT911_I2C_Stop();
-        return 1;
-    }
-
-    // 发送数据
-    for (i = 0; i < len; i++) {
-        if (GT911_I2C_Send_Byte(buf[i]) != 0) {
-            GT911_I2C_Stop();
-            return 1;
-        }
-    }
-
-    GT911_I2C_Stop();
-    delay_ms(1);
-    return 0;
-}
-
-/**
- * @brief 读取寄存器（手册6.1.3节读操作时序）
- * @param reg：16位寄存器地址
- * @param buf：数据缓冲区
- * @param len：数据长度
- * @return 0-成功，1-失败
- */
-uint8_t GT911_ReadReg(uint16_t reg, uint8_t *buf, uint8_t len) {
-    uint8_t i;
-    GT911_I2C_Start();
-
-    // 发送写地址（设置寄存器）
-    if (GT911_I2C_Send_Byte(GT911_WRITE_ADDR) != 0) {
-        GT911_I2C_Stop();
-        return 1;
-    }
-    GT911_I2C_Send_Byte(reg >> 8);
-    GT911_I2C_Send_Byte(reg & 0xFF);
-
-    // 重新启动，发送读地址
-    GT911_I2C_Start();
-    if (GT911_I2C_Send_Byte(GT911_READ_ADDR) != 0) {
-        GT911_I2C_Stop();
-        return 1;
-    }
-
-    // 读取数据
-    for (i = 0; i < len; i++) {
-        buf[i] = GT911_I2C_Read_Byte((i != len - 1) ? 1 : 0);
-    }
-
-    GT911_I2C_Stop();
-    return 0;
-}
-
-/**
- * @brief 初始化GT911（手册8.6节自校准及初始化流程）
- * @return 0-成功，1-失败
- */
-uint8_t GT911_Init(void) {
-    uint8_t temp[4];
+    // 检查触摸芯片ID
+    uint8_t id[4] = {0};
     uint8_t retry = 3;
 
-    GT911_I2C_Init();
-    GT911_HardReset();  // 硬件复位
-
-    // 读取ID（手册8.1节：0x8140存储"911"）
     while (retry--) {
-        if (GT911_ReadReg(GT911_ID_REG, temp, 4) == 0) {
-            if (strncmp((char*)temp, "911", 3) == 0) break;
+        if (gt911_read_reg(GT911_PID_REG, id, 4) == 0) {
+            id[4] = '\0';
+            printf("GT911 ID: %s\r\n", id);
+            break;
         }
-        delay_ms(10);
+        HAL_Delay(10);
     }
+
     if (retry == 0) {
-        printf("GT911 ID验证失败\r\n");
-        return 1;
+        printf("GT911 not detected!\r\n");
     }
-    printf("GT911 ID: %c%c%c\r\n", temp[0], temp[1], temp[2]);
 
-    // 软复位（手册8.1节：0x8040写入0x01）
-    temp[0] = 0x01;
-    if (GT911_WriteReg(GT911_RESET_REG, temp, 1) != 0) {
-        printf("软复位失败\r\n");
-        return 1;
+    // 发送配置命令
+    uint8_t cmd = 0x02;
+    gt911_write_reg(GT911_CTRL_REG, &cmd, 1);
+    HAL_Delay(5);
+    cmd = 0x00;
+    gt911_write_reg(GT911_CTRL_REG, &cmd, 1);
+    HAL_Delay(5);
+}
+
+// 复位触摸芯片
+void gt911_reset(void) {
+    // 复位序列
+    HAL_GPIO_WritePin(T_RST_PORT, T_RST_PIN, GPIO_PIN_RESET); // 拉低复位
+    HAL_GPIO_WritePin(T_SDA_PORT, T_SDA_PIN, GPIO_PIN_SET);   // 释放SDA
+    HAL_GPIO_WritePin(T_SCK_PORT, T_SCK_PIN, GPIO_PIN_SET);   // 释放SCL
+    HAL_Delay(20);                                            // 延长复位时间
+
+    HAL_GPIO_WritePin(T_RST_PORT, T_RST_PIN, GPIO_PIN_SET); // 释放复位
+    HAL_Delay(60);                                          // 延长复位后等待时间
+}
+
+// 读寄存器 (带重试机制)
+uint8_t gt911_read_reg(uint16_t reg, uint8_t *buf, uint8_t len) {
+    uint8_t retry       = 3;
+    uint8_t reg_addr[2] = {reg >> 8, reg & 0xFF};
+
+    while (retry--) {
+        i2c_start();
+
+        // 发送设备地址 (写模式)
+        i2c_send_byte(GT911_WRITE_ADDR);
+        if (!i2c_wait_ack()) goto error;
+
+        // 发送寄存器地址高字节
+        i2c_send_byte(reg_addr[0]);
+        if (!i2c_wait_ack()) goto error;
+
+        // 发送寄存器地址低字节
+        i2c_send_byte(reg_addr[1]);
+        if (!i2c_wait_ack()) goto error;
+
+        i2c_start();
+
+        // 发送设备地址 (读模式)
+        i2c_send_byte(GT911_READ_ADDR);
+        if (!i2c_wait_ack()) goto error;
+
+        // 读取数据
+        for (uint8_t i = 0; i < len; i++) {
+            buf[i] = i2c_read_byte(i == (len - 1) ? 0 : 1);
+        }
+
+        i2c_stop();
+        return 0; // 成功
+
+    error:
+        i2c_stop();
+        HAL_Delay(1);
     }
-    delay_ms(200);  // 等待自校准完成（手册8.6节：<200ms）
+    return 1; // 失败
+}
 
-    // 配置中断：电平模式+低电平有效（手册8.2节）
-    temp[0] = 0x00;  // 0x804D=0：电平模式
-    GT911_WriteReg(GT911_INT_MODE_REG, temp, 1);
-    temp[0] = 0x00;  // 0x8050=0：低电平有效
-    GT911_WriteReg(GT911_INT_POL_REG, temp, 1);
+// 写寄存器 (带重试机制)
+uint8_t gt911_write_reg(uint16_t reg, uint8_t *data, uint8_t len) {
+    uint8_t retry       = 3;
+    uint8_t reg_addr[2] = {reg >> 8, reg & 0xFF};
 
-    // 配置扫描周期（手册8.1节：正常模式7-10ms）
-    temp[0] = 0x0A;  // 10ms周期
-    GT911_WriteReg(GT911_SCAN_PERIOD, temp, 1);
+    while (retry--) {
+        i2c_start();
 
-    // 清除触摸状态（手册8.1节：0x814E写入0x00）
-    temp[0] = 0x00;
-    GT911_WriteReg(GT911_TOUCH_STATUS, temp, 1);
+        // 发送设备地址 (写模式)
+        i2c_send_byte(GT911_WRITE_ADDR);
+        if (!i2c_wait_ack()) goto error;
 
-    printf("GT911初始化成功\r\n");
+        // 发送寄存器地址高字节
+        i2c_send_byte(reg_addr[0]);
+        if (!i2c_wait_ack()) goto error;
+
+        // 发送寄存器地址低字节
+        i2c_send_byte(reg_addr[1]);
+        if (!i2c_wait_ack()) goto error;
+
+        // 发送数据
+        for (uint8_t i = 0; i < len; i++) {
+            i2c_send_byte(data[i]);
+            if (!i2c_wait_ack()) goto error;
+        }
+
+        i2c_stop();
+        return 0; // 成功
+
+    error:
+        i2c_stop();
+        HAL_Delay(1);
+    }
+    return 1; // 失败
+}
+
+// 扫描触摸点 (带错误处理)
+uint8_t gt911_scan(gt911_touch_t *touch) {
+    uint8_t status;
+    uint8_t buf[7];
+
+    // 清零触摸结构体
+    memset(touch, 0, sizeof(gt911_touch_t));
+
+    // 读取状态寄存器 (带重试)
+    if (gt911_read_reg(GT911_GSTID_REG, &status, 1)) {
+        touch->valid = 0;
+        return 0;
+    }
+
+    touch->points = status & 0x0F;
+
+    // 清除状态位 (如果需要)
+    if (status & 0x80) {
+        uint8_t clear = 0;
+        gt911_write_reg(GT911_GSTID_REG, &clear, 1);
+    }
+
+    // 只处理有效触摸点 (1-10点)
+    if (touch->points > 0 && touch->points <= 10) {
+        for (uint8_t i = 0; i < touch->points; i++) {
+            uint16_t reg = GT911_TP1_REG + i * 8;
+
+            // 带重试的读取
+            uint8_t retry = 2;
+            while (retry--) {
+                if (gt911_read_reg(reg, buf, 7) == 0) {
+                    touch->x[i]      = ((uint16_t)buf[3] << 8) | buf[2];
+                    touch->y[i]      = ((uint16_t)buf[1] << 8) | buf[0];
+                    touch->status[i] = buf[4];
+                    break;
+                }
+
+                // 读取失败时重置芯片
+                if (retry == 0) {
+                    touch->x[i]      = 0xFFFF;
+                    touch->y[i]      = 0xFFFF;
+                    touch->status[i] = 0xFF;
+                    gt911_reset();
+                    HAL_Delay(10);
+                }
+            }
+        }
+
+        // 坐标校准
+        gt911_calibrate_coordinates(touch);
+        return touch->points;
+    }
+
+    touch->valid = 0;
     return 0;
 }
 
-/**
- * @brief 进入睡眠模式（手册8.3节）
- * 注：需先确保INT为低电平，再发送睡眠命令
- */
-void GT911_EnterSleep(void) {
-    uint8_t cmd = 0x05;  // 睡眠模式命令
-    GT911_WriteReg(GT911_RESET_REG, &cmd, 1);
-    delay_ms(1);
-}
+// 坐标校准函数 (全面错误处理)
+void gt911_calibrate_coordinates(gt911_touch_t *touch) {
+    uint8_t valid_points = 0;
 
-/**
- * @brief 退出睡眠模式（手册8.3节）
- * 注：INT引脚需保持高电平2-5ms
- */
-void GT911_ExitSleep(void) {
-    HAL_GPIO_WritePin(T_INT_PORT, T_INT_PIN, GPIO_PIN_SET);
-    delay_ms(5);  // 保持高电平≥2ms
-    HAL_GPIO_WritePin(T_INT_PORT, T_INT_PIN, GPIO_PIN_RESET);
-    delay_ms(10);  // 恢复正常模式
-}
+    for (uint8_t i = 0; i < touch->points; i++) {
+        // 1. 过滤无效状态 (Status > 128 为无效)
+        if (touch->status[i] > 128) {
+            touch->x[i] = 0xFFFF;
+            touch->y[i] = 0xFFFF;
+            continue;
+        }
+        uint16_t temp = touch->x[i];
+        touch->x[i]   = touch->y[i];
+        touch->y[i]   = temp;
 
-/**
- * @brief 获取触摸坐标（手册8.1节触摸数据格式）
- * @param x/y：输出坐标
- * @return 1-有触摸，0-无触摸
- */
-uint8_t GT911_GetTouch(uint16_t *x, uint16_t *y) {
-    uint8_t buf[8];
-    uint8_t status;
+        // 2. 过滤特殊错误值 (0xFFFF)
+        if (touch->x[i] == 0xFFFF || touch->y[i] == 0xFFFF ||
+            ((touch->x[i] == 0) || (touch->y[i] == 0))) {
+            continue;
+        }
 
-    // 读取触摸状态（0x814E：bit7=1表示有触摸）
-    if (GT911_ReadReg(GT911_TOUCH_STATUS, &status, 1) != 0)
-        return 0;
+        // 3. 边界检查
+        if (touch->x[i] >= SCREEN_WIDTH) {
+            touch->x[i] = SCREEN_WIDTH - 1;
+        }
 
-    if (status & 0x80) {  // 有触摸
-        // 读取第一个触摸点（0x8150：x低8位、x高8位、y低8位、y高8位）
-        if (GT911_ReadReg(GT911_FIRST_TOUCH, buf, 8) != 0)
-            return 0;
+        if (touch->y[i] >= SCREEN_HEIGHT) {
+            touch->y[i] = SCREEN_HEIGHT - 1;
+        }
 
-        // 解析坐标（低字节在前，手册8.1节）
-        *x = (uint16_t)buf[0] | ((uint16_t)buf[1] << 8);
-        *y = (uint16_t)buf[2] | ((uint16_t)buf[3] << 8);
+        // 4. 特殊处理接近边界的值
+        if (touch->y[i] > SCREEN_HEIGHT - 5) {
+            touch->y[i] = SCREEN_HEIGHT - 1;
+        }
 
-        // 清除触摸标志（必须操作，否则会持续触发）
-        status = 0x00;
-        GT911_WriteReg(GT911_TOUCH_STATUS, &status, 1);
-        return 1;
+        if (touch->x[i] > SCREEN_WIDTH - 5) {
+            touch->x[i] = SCREEN_WIDTH - 1;
+        }
+
+        // 5. 处理起始位置异常
+        if (touch->x[i] < 10 && touch->y[i] < 10) {
+            touch->x[i] = 0;
+            touch->y[i] = 0;
+        }
+
+        // 记录有效点
+        valid_points++;
     }
 
-    return 0;  // 无触摸
+    // 更新有效点数
+    touch->points = valid_points;
+    touch->valid  = (valid_points > 0) ? 1 : 0;
 }
 
-/**
- * @brief I2C设备扫描（调试用）
- */
-void GT911_ScanI2C(void) {
-    uint8_t i, ack;
-    printf("扫描I2C设备...\r\n");
-    for (i = 0; i < 128; i++) {
-        GT911_I2C_Start();
-        ack = GT911_I2C_Send_Byte(i << 1);  // 发送写地址
-        GT911_I2C_Stop();
-        if (ack == 0)
-            printf("发现设备：0x%02X\r\n", i);
-    }
-    printf("扫描完成\r\n");
+// ============================================================
+// I2C 底层驱动实现
+// ============================================================
+
+// I2C延时 (约1us)
+static void i2c_delay(void) {
+    for (volatile uint32_t i = 0; i < 10; i++)
+        ;
 }
+
+// I2C起始信号
+static void i2c_start(void) {
+    // 设置SDA和SCL为高
+    HAL_GPIO_WritePin(T_SDA_PORT, T_SDA_PIN, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(T_SCK_PORT, T_SCK_PIN, GPIO_PIN_SET);
+    i2c_delay();
+
+    // 拉低SDA（起始条件）
+    HAL_GPIO_WritePin(T_SDA_PORT, T_SDA_PIN, GPIO_PIN_RESET);
+    i2c_delay();
+
+    // 拉低SCL
+    HAL_GPIO_WritePin(T_SCK_PORT, T_SCK_PIN, GPIO_PIN_RESET);
+    i2c_delay();
+}
+
+// I2C停止信号
+static void i2c_stop(void) {
+    // 确保SCL为低
+    HAL_GPIO_WritePin(T_SCK_PORT, T_SCK_PIN, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(T_SDA_PORT, T_SDA_PIN, GPIO_PIN_RESET);
+    i2c_delay();
+
+    // 拉高SCL
+    HAL_GPIO_WritePin(T_SCK_PORT, T_SCK_PIN, GPIO_PIN_SET);
+    i2c_delay();
+
+    // 拉高SDA（停止条件）
+    HAL_GPIO_WritePin(T_SDA_PORT, T_SDA_PIN, GPIO_PIN_SET);
+    i2c_delay();
+}
+
+// 发送一个字节
+static void i2c_send_byte(uint8_t data) {
+    for (uint8_t i = 0; i < 8; i++) {
+        // 拉低SCL
+        HAL_GPIO_WritePin(T_SCK_PORT, T_SCK_PIN, GPIO_PIN_RESET);
+        i2c_delay();
+
+        // 设置SDA
+        if (data & 0x80) {
+            HAL_GPIO_WritePin(T_SDA_PORT, T_SDA_PIN, GPIO_PIN_SET);
+        } else {
+            HAL_GPIO_WritePin(T_SDA_PORT, T_SDA_PIN, GPIO_PIN_RESET);
+        }
+        data <<= 1;
+        i2c_delay();
+
+        // 拉高SCL
+        HAL_GPIO_WritePin(T_SCK_PORT, T_SCK_PIN, GPIO_PIN_SET);
+        i2c_delay();
+    }
+
+    // 最后将SCL拉低，为ACK做准备
+    HAL_GPIO_WritePin(T_SCK_PORT, T_SCK_PIN, GPIO_PIN_RESET);
+    i2c_delay();
+}
+
+// 设置SDA为输入模式
+static void i2c_sda_input_mode(void) {
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    GPIO_InitStruct.Pin              = T_SDA_PIN;
+    GPIO_InitStruct.Mode             = GPIO_MODE_INPUT;
+    GPIO_InitStruct.Pull             = GPIO_PULLUP;
+    HAL_GPIO_Init(T_SDA_PORT, &GPIO_InitStruct);
+}
+
+// 设置SDA为输出模式
+static void i2c_sda_output_mode(void) {
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    GPIO_InitStruct.Pin              = T_SDA_PIN;
+    GPIO_InitStruct.Mode             = GPIO_MODE_OUTPUT_OD;
+    GPIO_InitStruct.Pull             = GPIO_NOPULL;
+    GPIO_InitStruct.Speed            = GPIO_SPEED_FREQ_HIGH;
+    HAL_GPIO_Init(T_SDA_PORT, &GPIO_InitStruct);
+}
+
+// 等待ACK
+static uint8_t i2c_wait_ack(void) {
+    uint8_t ack = 0;
+
+    // 释放SDA（设置为输入）
+    i2c_sda_input_mode();
+
+    // 拉高SCL
+    HAL_GPIO_WritePin(T_SCK_PORT, T_SCK_PIN, GPIO_PIN_SET);
+    i2c_delay();
+
+    // 读取SDA (0表示ACK, 1表示NACK)
+    ack = HAL_GPIO_ReadPin(T_SDA_PORT, T_SDA_PIN);
+
+    // 拉低SCL
+    HAL_GPIO_WritePin(T_SCK_PORT, T_SCK_PIN, GPIO_PIN_RESET);
+    i2c_delay();
+
+    // 将SDA重新设置为输出
+    i2c_sda_output_mode();
+
+    return (ack == GPIO_PIN_RESET); // 返回1表示收到ACK
+}
+
+// 读取一个字节
+static uint8_t i2c_read_byte(uint8_t ack) {
+    uint8_t data = 0;
+
+    // 释放SDA（设置为输入）
+    i2c_sda_input_mode();
+
+    for (uint8_t i = 0; i < 8; i++) {
+        // 拉高SCL
+        HAL_GPIO_WritePin(T_SCK_PORT, T_SCK_PIN, GPIO_PIN_SET);
+        i2c_delay();
+
+        // 读取SDA
+        data <<= 1;
+        if (HAL_GPIO_ReadPin(T_SDA_PORT, T_SDA_PIN)) {
+            data |= 0x01;
+        }
+
+        // 拉低SCL
+        HAL_GPIO_WritePin(T_SCK_PORT, T_SCK_PIN, GPIO_PIN_RESET);
+        i2c_delay();
+    }
+
+    // 将SDA设置为输出
+    i2c_sda_output_mode();
+
+    // 发送ACK/NACK
+    if (ack) {
+        HAL_GPIO_WritePin(T_SDA_PORT, T_SDA_PIN, GPIO_PIN_RESET); // ACK
+    } else {
+        HAL_GPIO_WritePin(T_SDA_PORT, T_SDA_PIN, GPIO_PIN_SET); // NACK
+    }
+
+    // 拉高SCL
+    HAL_GPIO_WritePin(T_SCK_PORT, T_SCK_PIN, GPIO_PIN_SET);
+    i2c_delay();
+
+    // 拉低SCL
+    HAL_GPIO_WritePin(T_SCK_PORT, T_SCK_PIN, GPIO_PIN_RESET);
+    i2c_delay();
+
+    // 释放SDA
+    HAL_GPIO_WritePin(T_SDA_PORT, T_SDA_PIN, GPIO_PIN_SET);
+
+    return data;
+}
+#if 0
+gt911_touch_t touch;
+void touch_test() {
+    // 初始化GT911
+    gt911_init();
+    
+    while (1) {
+        // 扫描触摸点
+        if (gt911_scan(&touch)) {
+            for (uint8_t i = 0; i < touch.points; i++) {
+                printf("Touch %d: X=%d, Y=%d, Status=%u\r\n", 
+                       i+1, touch.x[i], touch.y[i], touch.status);
+            }
+        }
+        
+        HAL_Delay(20); // 20ms扫描间隔
+    }
+}
+#endif
