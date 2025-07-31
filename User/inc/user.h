@@ -11,9 +11,10 @@
 #include "dma2d.h"
 #include "fmc.h"
 
-#include "gui_guider.h"
-#include "events_init.h"
-#include "lv_port_disp.h"
-#include "widgets_init.h"
+// #include "gui_guider.h"
+// #include "events_init.h"
+// #include "lv_port_disp.h"
+// #include "widgets_init.h"
 
+#include "gt911.h"
 #endif // __USER_H

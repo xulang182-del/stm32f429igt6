@@ -45,6 +45,10 @@
         "stm32f4xx_hal.h": "c",
         "touch.h": "c",
         "sys.h": "c",
-        "delay.h": "c"
+        "delay.h": "c",
+        "gt911iic.h": "c",
+        "gui_guider.h": "c",
+        "cstring": "c",
+        "tim.h": "c"
     }
 }

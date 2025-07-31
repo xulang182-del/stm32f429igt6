@@ -31,7 +31,8 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "stm32f429xx.h"
+#include "stdio.h"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
@@ -68,8 +69,9 @@ void Error_Handler(void);
 #define T_SCK_GPIO_Port GPIOH
 #define T_INT_Pin GPIO_PIN_7
 #define T_INT_GPIO_Port GPIOH
-#define T_SDA__Pin GPIO_PIN_3
-#define T_SDA__GPIO_Port GPIOI
+#define T_INT_EXTI_IRQn EXTI9_5_IRQn
+#define T_SDA_Pin GPIO_PIN_3
+#define T_SDA_GPIO_Port GPIOI
 #define LCD_BL_Pin GPIO_PIN_5
 #define LCD_BL_GPIO_Port GPIOB
 
