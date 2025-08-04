@@ -21,13 +21,12 @@ extern "C" {
 #else
 #include "lvgl/lvgl.h"
 #endif
-#include "ltdc.h"
-#include "dma2d.h"
-#include "stdio.h"
+#include "lcd.h"
 /*********************
  *      DEFINES
  *********************/
-#define USE_DMA2D 1
+#define MY_DISP_HOR_RES 1024
+#define MY_DISP_VER_RES 600
 /**********************
  *      TYPEDEFS
  **********************/
@@ -36,6 +35,8 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 /* Initialize low level display driver */
+void DMA2D_TransferCompleteCallback(DMA2D_HandleTypeDef *hdma);
+void DMA2D_ErrorCallback(DMA2D_HandleTypeDef *hdma);
 void lv_port_disp_init(void);
 
 /* Enable updating the screen (the flushing process) when disp_flush() is called by LVGL
@@ -57,3 +58,4 @@ void disp_disable_update(void);
 #endif /*LV_PORT_DISP_TEMPL_H*/
 
 #endif /*Disable/Enable content*/
+

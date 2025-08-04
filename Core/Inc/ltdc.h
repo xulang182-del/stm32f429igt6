@@ -29,13 +29,15 @@ extern "C" {
 #include "main.h"
 
 /* USER CODE BEGIN Includes */
-
+#include "lcd.h"
+#define SCREEN_WIDTH 1024
+#define SCREEN_HEIGHT 600
 /* USER CODE END Includes */
 
 extern LTDC_HandleTypeDef hltdc;
 
 /* USER CODE BEGIN Private defines */
-extern uint16_t ltdc_lcd_framebuf[PIXELS_H][PIXELS_W];
+extern uint16_t frame_buffer[SCREEN_WIDTH * SCREEN_HEIGHT];
 /* USER CODE END Private defines */
 
 void MX_LTDC_Init(void);

@@ -49,6 +49,15 @@
         "gt911iic.h": "c",
         "gui_guider.h": "c",
         "cstring": "c",
-        "tim.h": "c"
+        "tim.h": "c",
+        "stm32f4xx_hal_def.h": "c",
+        "lv_port_indev.h": "c",
+        "lcd.h": "c",
+        "stdbool.h": "c",
+        "sdio.h": "c",
+        "test.h": "c",
+        "lv_port_fs.h": "c",
+        "widgets_init.h": "c",
+        "custom.h": "c"
     }
 }

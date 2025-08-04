@@ -56,24 +56,25 @@ SECTIONS
 {
   .lcd_framebuf :
   {
-    . = ALIGN(4);
+    . = ALIGN(32);
     PROVIDE(_lcd_framebuf_start = .);
     *(.lcd_framebuf)
     *(.lcd_framebuf*)
     PROVIDE(_lcd_framebuf_end = .);
-    . = ALIGN(4);
+    . = ALIGN(32);
   } > SDRAM
+
   .lcd_framebuf1 : {
       . = ALIGN(32);
       *(.lcd_framebuf1)
       . = . + 600 * 1024 * 2;
-  } > SDRAM AT > FLASH
+  } > SDRAM
 
   .lcd_framebuf2 : {
       . = ALIGN(32);
       *(.lcd_framebuf2)
       . = . + 600 * 1024 * 2;
-  } > SDRAM AT > FLASH
+  } > SDRAM
 
   /* The startup code into "FLASH" Rom type memory */
   .isr_vector :

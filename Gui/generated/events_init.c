@@ -16,17 +16,13 @@
 #endif
 
 
-static void screen_slider_event_handler (lv_event_t *e)
+static void screen_btn_1_event_handler (lv_event_t *e)
 {
     lv_event_code_t code = lv_event_get_code(e);
     switch (code) {
-    case LV_EVENT_VALUE_CHANGED:
+    case LV_EVENT_CLICKED:
     {
-        static char buf[4];
-        int slider_value = lv_slider_get_value(guider_ui.screen_slider);
-        lv_obj_set_style_image_opa(guider_ui.screen_img_bird, slider_value * 2.5, LV_STATE_DEFAULT);
-        snprintf(buf, 4, "%u", slider_value);
-        lv_label_set_text(guider_ui.screen_progress, buf);
+        ui_load_scr_animation(&guider_ui, &guider_ui.screen_file, guider_ui.screen_file_del, &guider_ui.screen_del, setup_scr_screen_file, LV_SCR_LOAD_ANIM_NONE, 200, 200, false, true);
         break;
     }
     default:
@@ -36,7 +32,26 @@ static void screen_slider_event_handler (lv_event_t *e)
 
 void events_init_screen (lv_ui *ui)
 {
-    lv_obj_add_event_cb(ui->screen_slider, screen_slider_event_handler, LV_EVENT_ALL, ui);
+    lv_obj_add_event_cb(ui->screen_btn_1, screen_btn_1_event_handler, LV_EVENT_ALL, ui);
+}
+
+static void screen_file_btn_1_event_handler (lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    switch (code) {
+    case LV_EVENT_CLICKED:
+    {
+        ui_load_scr_animation(&guider_ui, &guider_ui.screen, guider_ui.screen_del, &guider_ui.screen_file_del, setup_scr_screen, LV_SCR_LOAD_ANIM_NONE, 200, 200, false, true);
+        break;
+    }
+    default:
+        break;
+    }
+}
+
+void events_init_screen_file (lv_ui *ui)
+{
+    lv_obj_add_event_cb(ui->screen_file_btn_1, screen_file_btn_1_event_handler, LV_EVENT_ALL, ui);
 }
 
 
@@ -44,3 +59,33 @@ void events_init(lv_ui *ui)
 {
 
 }
+
+static void file_explorer_event_cb(lv_event_t * e) {
+    lv_event_code_t code = lv_event_get_code(e);
+    lv_obj_t * explorer = lv_event_get_target(e);
+    
+    if (code == LV_EVENT_VALUE_CHANGED) {
+        const char * selected_path = lv_file_explorer_get_selected_file_path(explorer);
+        const char * selected_name = lv_file_explorer_get_selected_file_name(explorer);
+        
+        if (lv_file_explorer_is_dir(explorer, selected_path)) {
+            // 如果是目录，打开它
+            lv_file_explorer_open_dir(explorer, selected_path);
+        } else {
+            // 如果是文件，执行操作
+            printf("Selected file: %s\n", selected_path);
+            // 这里可以添加文件处理代码
+        }
+    }
+    
+    if (code == LV_EVENT_READY) {
+        printf("File explorer ready\n");
+    }
+    
+    if (code == LV_EVENT_CANCEL) {
+        printf("File explorer canceled\n");
+        lv_file_explorer_close(explorer);
+    }
+}
+
+

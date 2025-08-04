@@ -21,10 +21,13 @@ typedef struct
   
 	lv_obj_t *screen;
 	bool screen_del;
-	lv_obj_t *screen_img_bird;
-	lv_obj_t *screen_slider;
-	lv_obj_t *screen_tips;
-	lv_obj_t *screen_progress;
+	lv_obj_t *screen_btn_1;
+	lv_obj_t *screen_btn_1_label;
+	lv_obj_t *screen_file;
+	bool screen_file_del;
+	lv_obj_t *screen_file_btn_1;
+	lv_obj_t *screen_file_btn_1_label;
+	lv_obj_t *file_browser;
 }lv_ui;
 
 typedef void (*ui_setup_scr_t)(lv_ui * ui);
@@ -53,10 +56,10 @@ extern lv_ui guider_ui;
 
 
 void setup_scr_screen(lv_ui *ui);
-LV_IMAGE_DECLARE(_scan_example_RGB565A8_196x151);
+void setup_scr_screen_file(lv_ui *ui);
 
-LV_FONT_DECLARE(lv_font_montserratMedium_38)
-LV_FONT_DECLARE(lv_font_arial_25)
+LV_FONT_DECLARE(lv_font_montserratMedium_16)
+LV_FONT_DECLARE(lv_font_montserratMedium_12)
 
 
 #ifdef __cplusplus

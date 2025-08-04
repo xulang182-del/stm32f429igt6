@@ -60,12 +60,16 @@ include_directories(
     Drivers/CMSIS/Include
     User/Inc
     .
-    lvgl
     lvgl/porting
-    lvgl/src
+    Gui/lvgl
     Gui/generated
     Gui/generated/guider_fonts
+    Gui/generated/guider_customer_fonts
     Gui/custom
+    lvgl/
+    Middlewares/Third_Party/FatFs/src
+    FATFS/App
+    FATFS/Target
 )
 
 add_definitions(-DDEBUG -DUSE_HAL_DRIVER -DSTM32F429xx)
@@ -74,10 +78,12 @@ file(GLOB_RECURSE SOURCES
     "Core/*.*"
     "Drivers/*.*"
     "User/*.*"
-    "lvgl/src/*.*"
-    "lvgl/porting/*.*"
+    "Gui/lvgl/src/*.*"
     "Gui/generated/*.*"
     "Gui/custom/*.*"
+    "lvgl/porting/*.*"
+    "Middlewares/Third_Party/FatFs/*.*"
+    "FATFS/*.*"
 )
 
 set(LINKER_SCRIPT ${CMAKE_SOURCE_DIR}/STM32F429IGTX_FLASH.ld)

@@ -9,6 +9,8 @@
 #include "lv_file_explorer_private.h"
 #include "../../misc/lv_fs_private.h"
 #include "../../core/lv_obj_class_private.h"
+#include <string.h>
+
 #if LV_USE_FILE_EXPLORER != 0
 
 #include "../../lvgl.h"
@@ -41,7 +43,7 @@ static void browser_file_event_handler(lv_event_t * e);
 
 static void init_style(lv_obj_t * obj);
 static void show_dir(lv_obj_t * obj, const char * path);
-static void strip_ext(char * dir);
+static void go_to_parent_dir(char * path);  // 修改点：替换strip_ext函数
 static void file_explorer_sort(lv_obj_t * obj);
 static void sort_by_file_kind(lv_obj_t * tb, int16_t lo, int16_t hi);
 static void exch_table_item(lv_obj_t * tb, int16_t i, int16_t j);
@@ -495,9 +497,8 @@ static void browser_file_event_handler(lv_event_t * e)
         if((lv_strcmp(str_fn, ".") == 0))  return;
 
         if((lv_strcmp(str_fn, "..") == 0) && (lv_strlen(explorer->current_path) > 3)) {
-            strip_ext(explorer->current_path);
-            /*Remove the last '/' character*/
-            strip_ext(explorer->current_path);
+            // 修改点：使用新的路径处理函数
+            go_to_parent_dir(explorer->current_path);
             lv_snprintf((char *)file_name, sizeof(file_name), "%s", explorer->current_path);
         }
         else {
@@ -523,6 +524,27 @@ static void browser_file_event_handler(lv_event_t * e)
     }
     else if((code == LV_EVENT_CLICKED) || (code == LV_EVENT_RELEASED)) {
         lv_obj_send_event(obj, LV_EVENT_CLICKED, NULL);
+    }
+}
+
+// 修改点：添加新的路径处理函数
+static void go_to_parent_dir(char * path)
+{
+    // 确保路径不以'/'结尾（除非是根目录）
+    size_t len = lv_strlen(path);
+    if(len > 0 && path[len-1] == '/') {
+        path[len-1] = '\0';
+    }
+    
+    // 查找最后一个目录分隔符
+    char * last_slash = strrchr(path, '/');
+    if(last_slash) {
+        *last_slash = '\0';  // 截断到上级目录
+        
+        // 根目录特殊处理
+        if(lv_strlen(path) == 2 && path[1] == ':') {
+            lv_strcat(path, "/");  // 确保根目录格式正确
+        }
     }
 }
 
@@ -600,30 +622,19 @@ static void show_dir(lv_obj_t * obj, const char * path)
     /*Move the table to the top*/
     lv_obj_scroll_to_y(explorer->file_table, 0, LV_ANIM_OFF);
 
+    // 修改点：确保路径格式正确
     lv_strlcpy(explorer->current_path, path, sizeof(explorer->current_path));
-    lv_label_set_text_fmt(explorer->path_label, LV_SYMBOL_EYE_OPEN" %s", path);
-
     size_t current_path_len = lv_strlen(explorer->current_path);
-    if((*((explorer->current_path) + current_path_len) != '/') && (current_path_len < LV_FILE_EXPLORER_PATH_MAX_LEN)) {
-        *((explorer->current_path) + current_path_len) = '/';
+    
+    // 确保路径以'/'结尾（除非是根目录）
+    if(current_path_len > 0 && explorer->current_path[current_path_len-1] != '/') {
+        if(current_path_len < (LV_FILE_EXPLORER_PATH_MAX_LEN - 1)) {
+            explorer->current_path[current_path_len] = '/';
+            explorer->current_path[current_path_len+1] = '\0';
+        }
     }
-}
-
-/*Remove the specified suffix*/
-static void strip_ext(char * dir)
-{
-    char * end = dir + lv_strlen(dir);
-
-    while(end >= dir && *end != '/') {
-        --end;
-    }
-
-    if(end > dir) {
-        *end = '\0';
-    }
-    else if(end == dir) {
-        *(end + 1) = '\0';
-    }
+    
+    lv_label_set_text_fmt(explorer->path_label, LV_SYMBOL_EYE_OPEN" %s", explorer->current_path);
 }
 
 static void exch_table_item(lv_obj_t * tb, int16_t i, int16_t j)

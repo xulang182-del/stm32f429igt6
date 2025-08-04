@@ -426,7 +426,7 @@ static uint8_t i2c_read_byte(uint8_t ack) {
 
     return data;
 }
-#if 0
+#if 1
 gt911_touch_t touch;
 void touch_test() {
     // 初始化GT911
