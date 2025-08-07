@@ -58,6 +58,9 @@
         "test.h": "c",
         "lv_port_fs.h": "c",
         "widgets_init.h": "c",
-        "custom.h": "c"
+        "custom.h": "c",
+        "callback.h": "c",
+        "fatfs.h": "c",
+        "gui.h": "c"
     }
 }

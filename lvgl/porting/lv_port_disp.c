@@ -12,6 +12,7 @@
 #include "lv_port_disp.h"
 #include <stdbool.h>
 
+
 /*********************
  *      DEFINES
  *********************/

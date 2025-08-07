@@ -22,6 +22,7 @@ extern "C" {
 #include "lvgl/lvgl.h"
 #endif
 #include "lcd.h"
+#include "dma2d.h"
 /*********************
  *      DEFINES
  *********************/

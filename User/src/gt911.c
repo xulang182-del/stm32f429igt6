@@ -10,8 +10,7 @@ static uint8_t i2c_read_byte(uint8_t ack);
 static void i2c_sda_input_mode(void);
 static void i2c_sda_output_mode(void);
 
-// 初始化函数
-void gt911_init(void) {
+void gt911_gpio_init(void) {
     // 初始化GPIO时钟
     __HAL_RCC_GPIOI_CLK_ENABLE();
     __HAL_RCC_GPIOH_CLK_ENABLE();
@@ -39,9 +38,16 @@ void gt911_init(void) {
     gpio_init.Mode = GPIO_MODE_INPUT;
     gpio_init.Pull = GPIO_PULLUP;
     HAL_GPIO_Init(T_INT_PORT, &gpio_init);
+    printf("GT911 gpio init \r\n");
+}
+
+// 初始化函数
+void gt911_init(void) {
+    gt911_gpio_init();
 
     // 复位触摸芯片
     gt911_reset();
+    printf("GT911 reset \r\n");
 
     // 检查触摸芯片ID
     uint8_t id[4] = {0};
@@ -116,6 +122,7 @@ uint8_t gt911_read_reg(uint16_t reg, uint8_t *buf, uint8_t len) {
         return 0; // 成功
 
     error:
+        printf("GT911 read error\r\n");
         i2c_stop();
         HAL_Delay(1);
     }
@@ -427,20 +434,46 @@ static uint8_t i2c_read_byte(uint8_t ack) {
     return data;
 }
 #if 1
+void gt911_i2c_scan(void) {
+    uint8_t found = 0;
+    printf("Scanning I2C bus...\r\n");
+
+    for (uint8_t addr = 0x08; addr <= 0x77; addr++) {
+        i2c_start();
+        // 发送设备地址（写模式，即左移1位后最低位为0）
+        i2c_send_byte(addr << 1);
+        if (i2c_wait_ack() == 1) { // 注意：i2c_wait_ack返回1表示收到ACK
+            printf("Device found at address: 0x%02X (7-bit)\r\n", addr);
+            found = 1;
+        }
+        i2c_stop();
+        HAL_Delay(1); // 稍微延时，确保总线释放
+    }
+
+    if (!found) {
+        printf("No I2C devices found\r\n");
+        
+    }
+}
+
 gt911_touch_t touch;
 void touch_test() {
+    printf("touch test\r\n");
     // 初始化GT911
+    gt911_gpio_init();
+    gt911_i2c_scan();
     gt911_init();
     
+
     while (1) {
         // 扫描触摸点
         if (gt911_scan(&touch)) {
             for (uint8_t i = 0; i < touch.points; i++) {
-                printf("Touch %d: X=%d, Y=%d, Status=%u\r\n", 
-                       i+1, touch.x[i], touch.y[i], touch.status);
+                printf("Touch %d: X=%d, Y=%d, Status=%u\r\n", i + 1, touch.x[i], touch.y[i],
+                       touch.status);
             }
         }
-        
+
         HAL_Delay(20); // 20ms扫描间隔
     }
 }

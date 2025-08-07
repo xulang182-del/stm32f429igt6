@@ -21,6 +21,7 @@
 #include "lv_port_indev.h"
 #include "lv_port_fs.h"
 #include "widgets_init.h"
+#include "gui.h"
 
 #include "lcd.h"
 #include "gt911.h"

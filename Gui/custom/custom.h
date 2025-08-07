@@ -14,6 +14,7 @@ extern "C" {
 #endif
 
 #include "gui_guider.h"
+#define LV_IMG_PATH "S:/lvgl_app/images/"
 
 void custom_init(lv_ui *ui);
 

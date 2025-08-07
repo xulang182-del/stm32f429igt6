@@ -111,8 +111,6 @@ static void *fs_open(lv_fs_drv_t *drv, const char *path, lv_fs_mode_t mode) {
         printf("f_open(%s) failed: %d\r\n", actual_path, res);
         free(file);
         return NULL;
-    } else {
-        printf("f_open(%s) success\r\n", actual_path);
     }
 
     return file;

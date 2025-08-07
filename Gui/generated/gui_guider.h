@@ -21,13 +21,19 @@ typedef struct
   
 	lv_obj_t *screen;
 	bool screen_del;
-	lv_obj_t *screen_btn_1;
-	lv_obj_t *screen_btn_1_label;
+	lv_obj_t *screen_img_3;
+	lv_obj_t *screen_label_temp;
+	lv_obj_t *screen_img_1;
+	lv_obj_t *screen_img_2;
+	lv_obj_t *screen_label_hum;
+	lv_obj_t *screen_digital_clock_1;
+	lv_obj_t *screen_btn_file_browser;
+	lv_obj_t *screen_btn_file_browser_label;
 	lv_obj_t *screen_file;
 	bool screen_file_del;
 	lv_obj_t *screen_file_btn_1;
 	lv_obj_t *screen_file_btn_1_label;
-	lv_obj_t *file_browser;
+	lv_obj_t *screen_file_explorer;
 }lv_ui;
 
 typedef void (*ui_setup_scr_t)(lv_ui * ui);
@@ -57,6 +63,11 @@ extern lv_ui guider_ui;
 
 void setup_scr_screen(lv_ui *ui);
 void setup_scr_screen_file(lv_ui *ui);
+LV_IMAGE_DECLARE(_moutain_RGB565_1024x600);
+LV_IMAGE_DECLARE(_temperature_RGB565A8_33x32);
+LV_IMAGE_DECLARE(_humidity_RGB565A8_32x32);
+
+LV_IMAGE_DECLARE(_savset_RGB565A8_64x64);
 
 LV_FONT_DECLARE(lv_font_montserratMedium_16)
 LV_FONT_DECLARE(lv_font_montserratMedium_12)
