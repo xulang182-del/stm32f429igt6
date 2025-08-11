@@ -1,11 +1,13 @@
 /**
- * @file lv_file_explorer.c
+ • @file lv_file_explorer.c
+
  *
  */
 
-/*********************
- *      INCLUDES
- *********************/
+/*
+ •      INCLUDES
+
+ */
 #include "../../core/lv_obj_class_private.h"
 #include "../../misc/lv_fs_private.h"
 #include "lv_file_explorer_private.h"
@@ -15,9 +17,10 @@
 #include "../../core/lv_global.h"
 #include "../../lvgl.h"
 
-/*********************
- *      DEFINES
- *********************/
+/*
+ •      DEFINES
+
+ */
 #define MY_CLASS (&lv_file_explorer_class)
 
 #define FILE_EXPLORER_QUICK_ACCESS_AREA_WIDTH (22)
@@ -25,13 +28,15 @@
 
 #define quick_access_list_button_style (LV_GLOBAL_DEFAULT()->fe_list_button_style)
 
-/**********************
- *      TYPEDEFS
- **********************/
+/**
+ •      TYPEDEFS
 
-/**********************
- *  STATIC PROTOTYPES
- **********************/
+ **/
+
+/**
+ •  STATIC PROTOTYPES
+
+ **/
 static void lv_file_explorer_constructor(const lv_obj_class_t *class_p, lv_obj_t *obj);
 
 static void browser_file_event_handler(lv_event_t *e);
@@ -48,9 +53,10 @@ static void sort_by_file_kind(lv_obj_t *tb, int16_t lo, int16_t hi);
 static void exch_table_item(lv_obj_t *tb, int16_t i, int16_t j);
 static bool is_end_with(const char *str1, const char *str2);
 
-/**********************
- *  STATIC VARIABLES
- **********************/
+/**
+ •  STATIC VARIABLES
+
+ **/
 
 const lv_obj_class_t lv_file_explorer_class = {
     .constructor_cb = lv_file_explorer_constructor,
@@ -61,13 +67,15 @@ const lv_obj_class_t lv_file_explorer_class = {
     .name           = "file-explorer",
 };
 
-/**********************
- *      MACROS
- **********************/
+/**
+ •      MACROS
 
-/**********************
- *   GLOBAL FUNCTIONS
- **********************/
+ **/
+
+/**
+ •   GLOBAL FUNCTIONS
+
+ **/
 
 lv_obj_t *lv_file_explorer_create(lv_obj_t *parent) {
     LV_LOG_INFO("begin");
@@ -77,7 +85,8 @@ lv_obj_t *lv_file_explorer_create(lv_obj_t *parent) {
 }
 
 /*=====================
- * Setter functions
+ • Setter functions
+
  *====================*/
 #if LV_FILE_EXPLORER_QUICK_ACCESS
 void lv_file_explorer_set_quick_access_path(lv_obj_t *obj, lv_file_explorer_dir_t dir,
@@ -138,7 +147,8 @@ void lv_file_explorer_set_sort(lv_obj_t *obj, lv_file_explorer_sort_t sort) {
 }
 
 /*=====================
- * Getter functions
+ • Getter functions
+
  *====================*/
 const char *lv_file_explorer_get_selected_file_name(const lv_obj_t *obj) {
     LV_ASSERT_OBJ(obj, MY_CLASS);
@@ -216,7 +226,8 @@ lv_file_explorer_sort_t lv_file_explorer_get_sort(const lv_obj_t *obj) {
 }
 
 /*=====================
- * Other functions
+ • Other functions
+
  *====================*/
 void lv_file_explorer_open_dir(lv_obj_t *obj, const char *dir) {
     LV_ASSERT_OBJ(obj, MY_CLASS);
@@ -224,9 +235,10 @@ void lv_file_explorer_open_dir(lv_obj_t *obj, const char *dir) {
     show_dir(obj, dir);
 }
 
-/**********************
- *   STATIC FUNCTIONS
- **********************/
+/**
+ •   STATIC FUNCTIONS
+
+ **/
 static void lv_file_explorer_constructor(const lv_obj_class_t *class_p, lv_obj_t *obj) {
     LV_UNUSED(class_p);
     LV_TRACE_OBJ_CREATE("begin");
@@ -316,7 +328,7 @@ static void lv_file_explorer_constructor(const lv_obj_class_t *class_p, lv_obj_t
     explorer->file_table = lv_table_create(explorer->browser_area);
     lv_obj_set_size(explorer->file_table, LV_PCT(100), LV_PCT(86));
     lv_table_set_column_width(explorer->file_table, 0, LV_PCT(100));
-    lv_table_set_column_count(explorer->file_table, 1);
+    lv_table_set_column_count(explorer->file_table, 4);
     lv_obj_add_event_cb(explorer->file_table, browser_file_event_handler, LV_EVENT_ALL, obj);
 
     /*only scroll up and down*/
@@ -476,7 +488,6 @@ static void browser_file_event_handler(lv_event_t *e) {
         if ((lv_strcmp(str_fn, ".") == 0)) return;
 
         if ((lv_strcmp(str_fn, "..") == 0) && (lv_strlen(explorer->current_path) > 3)) {
-            // 修改点：使用新的路径处理函数
             go_to_parent_dir(explorer->current_path);
             lv_snprintf((char *)file_name, sizeof(file_name), "%s", explorer->current_path);
         } else {
@@ -503,22 +514,17 @@ static void browser_file_event_handler(lv_event_t *e) {
     }
 }
 
-// 修改点：添加新的路径处理函数
 static void go_to_parent_dir(char *path) {
-    // 确保路径不以'/'结尾（除非是根目录）
     size_t len = lv_strlen(path);
     if (len > 0 && path[len - 1] == '/') {
         path[len - 1] = '\0';
     }
 
-    // 查找最后一个目录分隔符
     char *last_slash = strrchr(path, '/');
     if (last_slash) {
-        *last_slash = '\0'; // 截断到上级目录
-
-        // 根目录特殊处理
+        *last_slash = '\0';
         if (lv_strlen(path) == 2 && path[1] == ':') {
-            lv_strcat(path, "/"); // 确保根目录格式正确
+            lv_strcat(path, "/");
         }
     }
 }
@@ -677,5 +683,4 @@ static bool is_end_with(const char *str1, const char *str2) {
 
     return true;
 }
-
 #endif /*LV_USE_FILE_EXPLORER*/

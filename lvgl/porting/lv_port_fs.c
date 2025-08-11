@@ -25,6 +25,7 @@ static lv_fs_res_t fs_tell(lv_fs_drv_t *drv, void *file_p, uint32_t *pos_p);
 static void *fs_dir_open(lv_fs_drv_t *drv, const char *path);
 static lv_fs_res_t fs_dir_read(lv_fs_drv_t *drv, void *rddir_p, char *fn, uint32_t fn_len);
 static lv_fs_res_t fs_dir_close(lv_fs_drv_t *drv, void *rddir_p);
+static lv_fs_res_t fs_remove(lv_fs_drv_t *drv, const char *path);
 
 /**********************
  *  STATIC VARIABLES
@@ -48,14 +49,14 @@ void lv_port_fs_init(void) {
     fs_drv.cache_size = 256;
 
     // 文件操作回调
-    fs_drv.open_cb  = fs_open;
-    fs_drv.close_cb = fs_close;
-    fs_drv.read_cb  = fs_read;
-    fs_drv.write_cb = fs_write;
-    fs_drv.seek_cb  = fs_seek;
-    fs_drv.tell_cb  = fs_tell;
+    fs_drv.open_cb   = fs_open;
+    fs_drv.close_cb  = fs_close;
+    fs_drv.read_cb   = fs_read;
+    fs_drv.write_cb  = fs_write;
+    fs_drv.seek_cb   = fs_seek;
+    fs_drv.tell_cb   = fs_tell;
+    fs_drv.remove_cb = fs_remove;
 
-    // 目录操作回调
     fs_drv.dir_close_cb = fs_dir_close;
     fs_drv.dir_open_cb  = fs_dir_open;
     fs_drv.dir_read_cb  = fs_dir_read;
@@ -188,7 +189,6 @@ static lv_fs_res_t fs_tell(lv_fs_drv_t *drv, void *file_p, uint32_t *pos_p) {
 static void *fs_dir_open(lv_fs_drv_t *drv, const char *path) {
     LV_UNUSED(drv);
 
-    // 使用标准库 malloc
     DIR *dir = malloc(sizeof(DIR));
     if (dir == NULL) {
         printf("malloc for DIR failed\r\n");
@@ -236,6 +236,15 @@ static lv_fs_res_t fs_dir_close(lv_fs_drv_t *drv, void *rddir_p) {
 
     FRESULT res = f_closedir(dir);
     free(dir); // 使用标准库 free
+
+    return (res == FR_OK) ? LV_FS_RES_OK : LV_FS_RES_UNKNOWN;
+}
+
+lv_fs_res_t fs_remove(lv_fs_drv_t *drv, const char *path) {
+    LV_UNUSED(drv);
+
+    char *actual_path = convert_path(path);
+    FRESULT res       = f_unlink(actual_path);
 
     return (res == FR_OK) ? LV_FS_RES_OK : LV_FS_RES_UNKNOWN;
 }

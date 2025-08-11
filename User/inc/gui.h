@@ -7,6 +7,7 @@
 #include "lv_port_indev.h"
 #include "lv_port_fs.h"
 #include "widgets_init.h"
+#include "custom.h"
 
 void gui_init(void);
 

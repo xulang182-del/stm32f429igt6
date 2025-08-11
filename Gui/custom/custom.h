@@ -16,8 +16,13 @@ extern "C" {
 #include "gui_guider.h"
 #define LV_IMG_PATH "S:/lvgl_app/images/"
 
-void custom_init(lv_ui *ui);
+extern uint8_t _img_cache_start[];
+#define IMG_CACHE_ADDR ((uint32_t)_img_cache_start)
+extern lv_img_dsc_t img_desc;
 
+void custom_init(lv_ui *ui);
+void load_bin_to_sdram(const char *path);
+void init_file_explorer(lv_ui *ui);
 #ifdef __cplusplus
 }
 #endif

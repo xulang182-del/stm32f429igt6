@@ -15,7 +15,8 @@ extern "C" {
  *********************/
 #include "../../lv_conf_internal.h"
 #include "../../core/lv_obj.h"
-
+#include "src/misc/lv_fs.h"
+#include <time.h>
 #if LV_USE_FILE_EXPLORER != 0
 
 /*********************

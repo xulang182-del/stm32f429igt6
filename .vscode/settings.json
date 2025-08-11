@@ -61,6 +61,11 @@
         "custom.h": "c",
         "callback.h": "c",
         "fatfs.h": "c",
-        "gui.h": "c"
+        "gui.h": "c",
+        "ctime": "c",
+        "time.h": "c",
+        "ws2812b.h": "c",
+        "stm32f4xx_hal_dma2d.h": "c",
+        "dma.h": "c"
     }
 }

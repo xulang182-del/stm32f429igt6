@@ -220,6 +220,106 @@
 			"flag": [],
 			"list": [
 				{
+					"name": "text_area",
+					"id": "3qlf3dne",
+					"type": "ta",
+					"left": 196,
+					"top": 535,
+					"visible": true,
+					"isLock": false,
+					"flag": [],
+					"width": 658,
+					"height": 63,
+					"default_style": false,
+					"text": "Hello World",
+					"password_mode": false,
+					"one_line_mode": false,
+					"placeholder": "",
+					"accept_characters": "",
+					"max_len": 32,
+					"password_bullet": "*",
+					"style": [
+						{
+							"part": "LV_PART_MAIN",
+							"state": "LV_STATE_DEFAULT",
+							"disable": false,
+							"font": 12,
+							"font_family": "montserratMedium",
+							"bg_color": "#ffffff",
+							"bg_grad_color": "#ffffff",
+							"bg_opa": 255,
+							"bg_grad_dir": "LV_GRAD_DIR_NONE",
+							"bg_main_stop": 0,
+							"bg_grad_stop": 255,
+							"border_side": [
+								"LV_BORDER_SIDE_FULL"
+							],
+							"border_width": 2,
+							"border_color": "#e6e6e6",
+							"border_opa": 255,
+							"text_color": "#000000",
+							"text_align": "LV_TEXT_ALIGN_LEFT",
+							"letter_space": 2,
+							"shadow_color": "#2195f6",
+							"shadow_opa": 255,
+							"shadow_width": 0,
+							"shadow_spread": 0,
+							"shadow_ofs_x": 0,
+							"shadow_ofs_y": 0,
+							"padding_top": 4,
+							"padding_right": 4,
+							"padding_left": 4,
+							"radius": 4
+						},
+						{
+							"part": "LV_PART_MAIN",
+							"state": "LV_STATE_FOCUSED",
+							"disable": true,
+							"font": 12,
+							"font_family": "montserratMedium",
+							"bg_color": "#ffffff",
+							"bg_grad_color": "#ffffff",
+							"bg_opa": 255,
+							"bg_grad_dir": "LV_GRAD_DIR_NONE",
+							"bg_main_stop": 0,
+							"bg_grad_stop": 255,
+							"border_side": [
+								"LV_BORDER_SIDE_FULL"
+							],
+							"border_width": 2,
+							"border_color": "#e6e6e6",
+							"border_opa": 255,
+							"text_color": "#000000",
+							"shadow_color": "#2195f6",
+							"shadow_opa": 255,
+							"shadow_width": 0,
+							"shadow_spread": 0,
+							"shadow_ofs_x": 0,
+							"shadow_ofs_y": 0,
+							"padding_top": 4,
+							"padding_right": 4,
+							"padding_left": 4,
+							"radius": 4
+						},
+						{
+							"part": "LV_PART_SCROLLBAR",
+							"state": "LV_STATE_DEFAULT",
+							"disable": false,
+							"bg_color": "#2195f6",
+							"bg_opa": 255,
+							"radius": 0
+						},
+						{
+							"part": "LV_PART_SCROLLBAR",
+							"state": "LV_STATE_FOCUSED",
+							"disable": true,
+							"bg_color": "#2195f6",
+							"bg_opa": 255,
+							"radius": 0
+						}
+					]
+				},
+				{
 					"name": "btn_file_browser",
 					"id": "8ctrggcr",
 					"type": "btn",
@@ -410,7 +510,7 @@
 												"duration": 200,
 												"delay": 200,
 												"scrId": "z63163nt",
-												"anim_type": "LV_SCR_LOAD_ANIM_FADE_ON",
+												"anim_type": "LV_SCR_LOAD_ANIM_NONE",
 												"is_clean": false,
 												"is_del": true
 											}
@@ -435,7 +535,7 @@
 					"default_style": false,
 					"inital_time": "11:25:50",
 					"show_second": true,
-					"use_ampm": true,
+					"use_ampm": false,
 					"style": [
 						{
 							"part": "LV_PART_MAIN",
@@ -806,8 +906,7 @@
 					"bg_img_recolor": "#ffffff",
 					"bg_img_recolor_opa": 0
 				}
-			],
-			"layerName": "screen"
+			]
 		},
 		{
 			"name": "screen_file",
@@ -827,11 +926,42 @@
 			"flag": [],
 			"list": [
 				{
+					"name": "file_explorer",
+					"id": "s411blhi",
+					"type": "img",
+					"left": 0,
+					"top": 50,
+					"visible": true,
+					"isLock": false,
+					"flag": [],
+					"width": 1024,
+					"height": 550,
+					"default_style": false,
+					"use_fs": false,
+					"fs_type": "flash",
+					"sd_path": "",
+					"img_path": "",
+					"rotate": 0,
+					"x": 50,
+					"y": 50,
+					"color_format": "RGB565A8",
+					"style": [
+						{
+							"part": "LV_PART_MAIN",
+							"state": "LV_STATE_DEFAULT",
+							"disable": false,
+							"image_recolor": "#ffffff",
+							"image_recolor_opa": 0,
+							"image_opa": 255
+						}
+					]
+				},
+				{
 					"name": "btn_1",
 					"id": "vs5ujwr7",
 					"type": "btn",
-					"left": 920,
-					"top": 2,
+					"left": 924,
+					"top": 0,
 					"visible": true,
 					"isLock": false,
 					"flag": [],
@@ -1048,8 +1178,7 @@
 					"bg_img_recolor": "#ffffff",
 					"bg_img_recolor_opa": 0
 				}
-			],
-			"layerName": "screen_file"
+			]
 		}
 	],
 	"Application": {
@@ -1069,7 +1198,7 @@
 			"keyboard_font_type": "SourceHanSerifSC_Regular",
 			"keyboard_font_size": 18
 		},
-		"default_scr": "screen_file",
+		"default_scr": "screen",
 		"theme": "LV_THEME_MATERIAL_FLAG_LIGHT",
 		"screen": [
 			{
@@ -1428,9 +1557,9 @@
 							24
 						],
 						"default_style": false,
-						"inital_time": "11:25:50 AM",
+						"inital_time": "11:25:50",
 						"show_second": true,
-						"use_ampm": true,
+						"use_ampm": false,
 						"style": [
 							{
 								"part": "LV_PART_MAIN",
@@ -1524,7 +1653,7 @@
 													"duration": 200,
 													"delay": 200,
 													"scrId": "z63163nt",
-													"anim_type": "LV_SCR_LOAD_ANIM_FADE_ON",
+													"anim_type": "LV_SCR_LOAD_ANIM_NONE",
 													"is_clean": false,
 													"is_del": true
 												}
@@ -1702,6 +1831,109 @@
 						"text": "",
 						"long_mode": "LV_LABEL_LONG_WRAP",
 						"toggle": false
+					},
+					{
+						"name": "screen_text_area",
+						"id": "3qlf3dne",
+						"type": "ta",
+						"visible": true,
+						"flag": [],
+						"pos": [
+							196,
+							535
+						],
+						"size": [
+							658,
+							63
+						],
+						"default_style": false,
+						"text": "Hello World",
+						"password_mode": false,
+						"one_line_mode": false,
+						"placeholder": "",
+						"accept_characters": "",
+						"max_len": 32,
+						"password_bullet": "*",
+						"style": [
+							{
+								"part": "LV_PART_MAIN",
+								"state": "LV_STATE_DEFAULT",
+								"disable": false,
+								"font": 12,
+								"font_family": "montserratMedium",
+								"bg_color": "#ffffff",
+								"bg_grad_color": "#ffffff",
+								"bg_opa": 255,
+								"bg_grad_dir": "LV_GRAD_DIR_NONE",
+								"bg_main_stop": 0,
+								"bg_grad_stop": 255,
+								"border_side": [
+									"LV_BORDER_SIDE_FULL"
+								],
+								"border_width": 2,
+								"border_color": "#e6e6e6",
+								"border_opa": 255,
+								"text_color": "#000000",
+								"text_align": "LV_TEXT_ALIGN_LEFT",
+								"letter_space": 2,
+								"shadow_color": "#2195f6",
+								"shadow_opa": 255,
+								"shadow_width": 0,
+								"shadow_spread": 0,
+								"shadow_ofs_x": 0,
+								"shadow_ofs_y": 0,
+								"padding_top": 4,
+								"padding_right": 4,
+								"padding_left": 4,
+								"radius": 4
+							},
+							{
+								"part": "LV_PART_MAIN",
+								"state": "LV_STATE_FOCUSED",
+								"disable": true,
+								"font": 12,
+								"font_family": "montserratMedium",
+								"bg_color": "#ffffff",
+								"bg_grad_color": "#ffffff",
+								"bg_opa": 255,
+								"bg_grad_dir": "LV_GRAD_DIR_NONE",
+								"bg_main_stop": 0,
+								"bg_grad_stop": 255,
+								"border_side": [
+									"LV_BORDER_SIDE_FULL"
+								],
+								"border_width": 2,
+								"border_color": "#e6e6e6",
+								"border_opa": 255,
+								"text_color": "#000000",
+								"shadow_color": "#2195f6",
+								"shadow_opa": 255,
+								"shadow_width": 0,
+								"shadow_spread": 0,
+								"shadow_ofs_x": 0,
+								"shadow_ofs_y": 0,
+								"padding_top": 4,
+								"padding_right": 4,
+								"padding_left": 4,
+								"radius": 4
+							},
+							{
+								"part": "LV_PART_SCROLLBAR",
+								"state": "LV_STATE_DEFAULT",
+								"disable": false,
+								"bg_color": "#2195f6",
+								"bg_opa": 255,
+								"radius": 0
+							},
+							{
+								"part": "LV_PART_SCROLLBAR",
+								"state": "LV_STATE_FOCUSED",
+								"disable": true,
+								"bg_color": "#2195f6",
+								"bg_opa": 255,
+								"radius": 0
+							}
+						]
 					}
 				]
 			},
@@ -1754,8 +1986,8 @@
 						"visible": true,
 						"flag": [],
 						"pos": [
-							920,
-							2
+							924,
+							0
 						],
 						"size": [
 							100,
@@ -1953,6 +2185,40 @@
 						"text": "Back",
 						"long_mode": "LV_LABEL_LONG_WRAP",
 						"toggle": false
+					},
+					{
+						"name": "screen_file_file_explorer",
+						"id": "s411blhi",
+						"type": "img",
+						"visible": true,
+						"flag": [],
+						"pos": [
+							0,
+							50
+						],
+						"size": [
+							1024,
+							550
+						],
+						"default_style": false,
+						"img_path": "",
+						"color_format": "RGB565A8",
+						"rotate": 0,
+						"pivot": "50,50",
+						"use_fs": false,
+						"fs_type": "flash",
+						"img_flash_path": "F:/",
+						"img_sd_path": "S:/",
+						"style": [
+							{
+								"part": "LV_PART_MAIN",
+								"state": "LV_STATE_DEFAULT",
+								"disable": false,
+								"image_recolor": "#ffffff",
+								"image_recolor_opa": 0,
+								"image_opa": 255
+							}
+						]
 					}
 				]
 			}

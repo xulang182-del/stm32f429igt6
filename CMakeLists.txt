@@ -70,6 +70,7 @@ include_directories(
     Middlewares/Third_Party/FatFs/src
     FATFS/App
     FATFS/Target
+    Utils/Inc
 )
 
 add_definitions(-DDEBUG -DUSE_HAL_DRIVER -DSTM32F429xx)
@@ -84,6 +85,7 @@ file(GLOB_RECURSE SOURCES
     "lvgl/porting/*.*"
     "Middlewares/Third_Party/FatFs/*.*"
     "FATFS/*.*"
+    "Utils/*.*"
 )
 
 set(LINKER_SCRIPT ${CMAKE_SOURCE_DIR}/STM32F429IGTX_FLASH.ld)

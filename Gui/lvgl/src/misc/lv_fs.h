@@ -77,6 +77,9 @@ struct lv_fs_drv_t {
     lv_fs_res_t (*write_cb)(lv_fs_drv_t * drv, void * file_p, const void * buf, uint32_t btw, uint32_t * bw);
     lv_fs_res_t (*seek_cb)(lv_fs_drv_t * drv, void * file_p, uint32_t pos, lv_fs_whence_t whence);
     lv_fs_res_t (*tell_cb)(lv_fs_drv_t * drv, void * file_p, uint32_t * pos_p);
+    lv_fs_res_t (*remove_cb)(lv_fs_drv_t * drv, const char * file_p);
+    lv_fs_res_t (*rmdir_cb)(lv_fs_drv_t * drv, const char * path);
+    
 
     void * (*dir_open_cb)(lv_fs_drv_t * drv, const char * path);
     lv_fs_res_t (*dir_read_cb)(lv_fs_drv_t * drv, void * rddir_p, char * fn, uint32_t fn_len);
@@ -246,7 +249,8 @@ char * lv_fs_up(char * path);
  * @return          pointer to the beginning of the last element in the path
  */
 const char * lv_fs_get_last(const char * path);
-
+lv_fs_res_t lv_fs_remove(const char * path);
+lv_fs_res_t lv_fs_rmdir(const char* path);
 /**********************
  *      MACROS
  **********************/

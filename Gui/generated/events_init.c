@@ -22,7 +22,7 @@ static void screen_btn_file_browser_event_handler (lv_event_t *e)
     switch (code) {
     case LV_EVENT_CLICKED:
     {
-        ui_load_scr_animation(&guider_ui, &guider_ui.screen_file, guider_ui.screen_file_del, &guider_ui.screen_del, setup_scr_screen_file, LV_SCR_LOAD_ANIM_FADE_ON, 200, 200, false, true);
+        ui_load_scr_animation(&guider_ui, &guider_ui.screen_file, guider_ui.screen_file_del, &guider_ui.screen_del, setup_scr_screen_file, LV_SCR_LOAD_ANIM_NONE, 200, 200, false, true);
         break;
     }
     default:

@@ -29,11 +29,13 @@ typedef struct
 	lv_obj_t *screen_digital_clock_1;
 	lv_obj_t *screen_btn_file_browser;
 	lv_obj_t *screen_btn_file_browser_label;
+	lv_obj_t *screen_text_area;
 	lv_obj_t *screen_file;
 	bool screen_file_del;
 	lv_obj_t *screen_file_btn_1;
 	lv_obj_t *screen_file_btn_1_label;
-	lv_obj_t *screen_file_explorer;
+	lv_obj_t *screen_file_file_explorer;
+	lv_obj_t *g_kb_top_layer;
 }lv_ui;
 
 typedef void (*ui_setup_scr_t)(lv_ui * ui);

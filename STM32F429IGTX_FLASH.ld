@@ -76,6 +76,14 @@ SECTIONS
       . = . + 600 * 1024 * 2;
   } > SDRAM
 
+  .img_cache : {
+    . = ALIGN(32);          
+    _img_cache_start = .;   
+    KEEP(*(.img_cache))     
+    . = . + 1024 * 600 * 2;
+    _img_cache_end = .;
+  } > SDRAM
+
   /* The startup code into "FLASH" Rom type memory */
   .isr_vector :
   {
