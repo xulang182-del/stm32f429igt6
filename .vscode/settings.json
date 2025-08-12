@@ -66,6 +66,8 @@
         "time.h": "c",
         "ws2812b.h": "c",
         "stm32f4xx_hal_dma2d.h": "c",
-        "dma.h": "c"
+        "dma.h": "c",
+        "lv_file_explorer.h": "c",
+        "lv_file_explorer_private.h": "c"
     }
 }

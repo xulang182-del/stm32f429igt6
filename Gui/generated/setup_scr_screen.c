@@ -34,7 +34,6 @@ void setup_scr_screen(lv_ui *ui)
     lv_obj_set_pos(ui->screen_img_3, 0, 0);
     lv_obj_set_size(ui->screen_img_3, 1024, 600);
     lv_obj_add_flag(ui->screen_img_3, LV_OBJ_FLAG_CLICKABLE);
-    lv_image_set_src(ui->screen_img_3, &img_desc);
     lv_image_set_pivot(ui->screen_img_3, 50,50);
     lv_image_set_rotation(ui->screen_img_3, 0);
 
@@ -141,7 +140,7 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_btn_file_browser
     ui->screen_btn_file_browser = lv_button_create(ui->screen);
-    lv_obj_set_pos(ui->screen_btn_file_browser, 51, 79);
+    lv_obj_set_pos(ui->screen_btn_file_browser, 50, 80);
     lv_obj_set_size(ui->screen_btn_file_browser, 64, 64);
     ui->screen_btn_file_browser_label = lv_label_create(ui->screen_btn_file_browser);
     lv_label_set_text(ui->screen_btn_file_browser_label, "");
@@ -175,8 +174,7 @@ void setup_scr_screen(lv_ui *ui)
     lv_textarea_set_accepted_chars(ui->screen_text_area, "");
     lv_textarea_set_max_length(ui->screen_text_area, 32);
 #if LV_USE_KEYBOARD
-    ui->g_kb_top_layer = lv_keyboard_create(ui->screen);
-    lv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);
+    custom_screen_init(ui);
     lv_obj_add_event_cb(ui->screen_text_area, ta_event_cb, LV_EVENT_ALL, ui->g_kb_top_layer);
 #endif
 
@@ -204,6 +202,35 @@ void setup_scr_screen(lv_ui *ui)
     lv_obj_set_style_bg_color(ui->screen_text_area, lv_color_hex(0x2195f6), LV_PART_SCROLLBAR|LV_STATE_DEFAULT);
     lv_obj_set_style_bg_grad_dir(ui->screen_text_area, LV_GRAD_DIR_NONE, LV_PART_SCROLLBAR|LV_STATE_DEFAULT);
     lv_obj_set_style_radius(ui->screen_text_area, 0, LV_PART_SCROLLBAR|LV_STATE_DEFAULT);
+
+    //Write codes screen_btn_serial
+    ui->screen_btn_serial = lv_button_create(ui->screen);
+    lv_obj_set_pos(ui->screen_btn_serial, 200, 80);
+    lv_obj_set_size(ui->screen_btn_serial, 64, 64);
+    ui->screen_btn_serial_label = lv_label_create(ui->screen_btn_serial);
+    lv_label_set_text(ui->screen_btn_serial_label, "");
+    lv_label_set_long_mode(ui->screen_btn_serial_label, LV_LABEL_LONG_WRAP);
+    lv_obj_align(ui->screen_btn_serial_label, LV_ALIGN_CENTER, 0, 0);
+    lv_obj_set_style_pad_all(ui->screen_btn_serial, 0, LV_STATE_DEFAULT);
+    lv_obj_set_width(ui->screen_btn_serial_label, LV_PCT(100));
+
+    //Write style for screen_btn_serial, Part: LV_PART_MAIN, State: LV_STATE_DEFAULT.
+    lv_obj_set_style_bg_opa(ui->screen_btn_serial, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(ui->screen_btn_serial, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(ui->screen_btn_serial, 25, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(ui->screen_btn_serial, 3, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_color(ui->screen_btn_serial, lv_color_hex(0x0d4b3b), LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_opa(ui->screen_btn_serial, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_spread(ui->screen_btn_serial, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_offset_x(ui->screen_btn_serial, 1, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_offset_y(ui->screen_btn_serial, 2, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_image_src(ui->screen_btn_serial, &_serial_RGB565A8_64x64, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_image_opa(ui->screen_btn_serial, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_image_recolor_opa(ui->screen_btn_serial, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(ui->screen_btn_serial, lv_color_hex(0xffffff), LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui->screen_btn_serial, &lv_font_montserratMedium_18, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_text_opa(ui->screen_btn_serial, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_text_align(ui->screen_btn_serial, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN|LV_STATE_DEFAULT);
 
     //The custom code of screen.
 

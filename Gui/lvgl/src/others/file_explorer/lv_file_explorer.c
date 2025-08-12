@@ -88,6 +88,16 @@ lv_obj_t *lv_file_explorer_create(lv_obj_t *parent) {
  • Setter functions
 
  *====================*/
+static void format_file_size(uint32_t size, char *buf, size_t buf_len) {
+    if (size < 1024) {
+        lv_snprintf(buf, buf_len, "%u B", size);
+    } else if (size < 1024 * 1024) {
+        lv_snprintf(buf, buf_len, "%.1f KB", size / 1024.0f);
+    } else {
+        lv_snprintf(buf, buf_len, "%.1f MB", size / (1024.0f * 1024.0f));
+    }
+}
+
 #if LV_FILE_EXPLORER_QUICK_ACCESS
 void lv_file_explorer_set_quick_access_path(lv_obj_t *obj, lv_file_explorer_dir_t dir,
                                             const char *path) {
@@ -327,8 +337,12 @@ static void lv_file_explorer_constructor(const lv_obj_class_t *class_p, lv_obj_t
     /*Table showing the contents of the table of contents*/
     explorer->file_table = lv_table_create(explorer->browser_area);
     lv_obj_set_size(explorer->file_table, LV_PCT(100), LV_PCT(86));
-    lv_table_set_column_width(explorer->file_table, 0, LV_PCT(100));
     lv_table_set_column_count(explorer->file_table, 4);
+    lv_table_set_column_width(explorer->file_table, 0, LV_PCT(50));
+    lv_table_set_column_width(explorer->file_table, 1, LV_PCT(20));
+    lv_table_set_column_width(explorer->file_table, 2, LV_PCT(20));
+    lv_table_set_column_width(explorer->file_table, 3, LV_PCT(10));
+
     lv_obj_add_event_cb(explorer->file_table, browser_file_event_handler, LV_EVENT_ALL, obj);
 
     /*only scroll up and down*/
@@ -540,13 +554,23 @@ static void show_dir(lv_obj_t *obj, const char *path) {
     res = lv_fs_dir_open(&dir, path);
     if (res != LV_FS_RES_OK) {
         LV_LOG_USER("Open dir error %d!", res);
+        printf("Open dir error %d!\n", res);
         return;
     }
+    char file_info[32];
+    char file_path[LV_FILE_EXPLORER_PATH_MAX_LEN];
 
-    lv_table_set_cell_value_fmt(explorer->file_table, index++, 0, LV_SYMBOL_DIRECTORY "  %s", ".");
-    lv_table_set_cell_value_fmt(explorer->file_table, index++, 0, LV_SYMBOL_DIRECTORY "  %s", "..");
-    lv_table_set_cell_value(explorer->file_table, 0, 1, "0");
-    lv_table_set_cell_value(explorer->file_table, 1, 1, "0");
+    lv_table_set_cell_value_fmt(explorer->file_table, index, 0, LV_SYMBOL_DIRECTORY "  %s", ".");
+    lv_table_set_cell_value(explorer->file_table, index, 1, "0");
+    lv_table_set_cell_value(explorer->file_table, index, 2, "<DIR>");
+    lv_table_set_cell_value(explorer->file_table, index, 3, "");
+    index++;
+
+    lv_table_set_cell_value_fmt(explorer->file_table, index, 0, LV_SYMBOL_DIRECTORY "  %s", "..");
+    lv_table_set_cell_value(explorer->file_table, index, 1, "0");
+    lv_table_set_cell_value(explorer->file_table, index, 2, "<DIR>");
+    lv_table_set_cell_value(explorer->file_table, index, 3, "");
+    index++;
 
     while (1) {
         res = lv_fs_dir_read(&dir, fn, sizeof(fn));
@@ -555,10 +579,30 @@ static void show_dir(lv_obj_t *obj, const char *path) {
             break;
         }
 
+        lv_snprintf(file_path, sizeof(file_path), "%s%s", path,
+                    (path[strlen(path) - 1] == '/') ? "" : "/");
+        lv_strcat(file_path, fn);
+
         /*fn is empty, if not more files to read*/
         if (lv_strlen(fn) == 0) {
             LV_LOG_USER("Not more files to read!");
+            printf("file_path: %s Not more files to read!\r\n", file_path);
             break;
+        }
+
+        lv_fs_file_t file;
+        lv_fs_res_t res_f;
+        if (fn[0] == '/') {
+            lv_strcpy(file_info, "<DIR>");
+        } else if (lv_fs_open(&file, file_path, LV_FS_MODE_RD) == LV_FS_RES_OK) {
+            uint32_t size = 0;
+            lv_fs_seek(&file, 0, LV_FS_SEEK_END);
+            lv_fs_tell(&file, &size);
+            lv_fs_close(&file);
+
+            format_file_size(size, file_info, sizeof(file_info));
+        } else {
+            lv_strcpy(file_info, "Unknown");
         }
 
         if ((is_end_with(fn, ".png") == true) || (is_end_with(fn, ".PNG") == true) ||
@@ -566,7 +610,13 @@ static void show_dir(lv_obj_t *obj, const char *path) {
             (is_end_with(fn, ".bmp") == true) || (is_end_with(fn, ".BMP") == true) ||
             (is_end_with(fn, ".gif") == true) || (is_end_with(fn, ".GIF") == true)) {
             lv_table_set_cell_value_fmt(explorer->file_table, index, 0, LV_SYMBOL_IMAGE "  %s", fn);
+            lv_table_set_cell_value_fmt(explorer->file_table, index, 1, LV_SYMBOL_IMAGE "  %s", fn);
+            lv_table_set_cell_value_fmt(explorer->file_table, index, 2, LV_SYMBOL_IMAGE "  %s", fn);
+            lv_table_set_cell_value_fmt(explorer->file_table, index, 3, LV_SYMBOL_IMAGE "  %s", fn);
             lv_table_set_cell_value(explorer->file_table, index, 1, "1");
+            lv_table_set_cell_value(explorer->file_table, index, 2, file_info);
+            lv_table_set_cell_value(explorer->file_table, index, 3, file_info);
+
         } else if ((is_end_with(fn, ".mp3") == true) || (is_end_with(fn, ".MP3") == true) ||
                    (is_end_with(fn, ".wav") == true) || (is_end_with(fn, ".WAV") == true)) {
             lv_table_set_cell_value_fmt(explorer->file_table, index, 0, LV_SYMBOL_AUDIO "  %s", fn);

@@ -76,8 +76,20 @@ void init_file_explorer(lv_ui *ui) {
     lv_obj_set_pos(ui->screen_file_file_explorer, 0, 50);
 }
 
-void custom_init(lv_ui *ui) {
+void custom_screen_init(lv_ui *ui) {
+    ui->g_kb_top_layer = lv_keyboard_create(ui->screen);
+    lv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);
+    lv_image_set_src(ui->screen_img_3, &img_desc);
+}
 
+void custom_screen_serial_init(lv_ui *ui) {
+    ui->g_kb_top_layer = lv_keyboard_create(ui->screen_serial);
+    lv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);
+}
+
+void custom_screen_file_init(lv_ui *ui) { init_file_explorer(ui); }
+
+void custom_init(lv_ui *ui) {
     RTC_TimeTypeDef s_time;
     HAL_RTC_GetTime(&hrtc, &s_time, RTC_FORMAT_BIN);
     screen_digital_clock_1_sec_value  = s_time.Seconds;

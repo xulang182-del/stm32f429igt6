@@ -93,7 +93,6 @@ static char *convert_path(const char *path) {
 static void *fs_open(lv_fs_drv_t *drv, const char *path, lv_fs_mode_t mode) {
     LV_UNUSED(drv);
 
-    // 使用标准库 malloc
     FIL *file = malloc(sizeof(FIL));
     if (file == NULL) {
         printf("malloc for FIL failed\r\n");

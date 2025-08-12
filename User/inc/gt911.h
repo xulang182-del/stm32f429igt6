@@ -4,6 +4,7 @@
 #include "stm32f4xx_hal.h"
 #include <stdio.h>
 #include <string.h>
+#include "delay.h"
 
 // 引脚定义
 #define T_SDA_PIN GPIO_PIN_3

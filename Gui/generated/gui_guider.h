@@ -20,6 +20,7 @@ typedef struct
 {
   
 	lv_obj_t *screen;
+    lv_obj_t *g_kb_top_layer
 	bool screen_del;
 	lv_obj_t *screen_img_3;
 	lv_obj_t *screen_label_temp;
@@ -30,12 +31,38 @@ typedef struct
 	lv_obj_t *screen_btn_file_browser;
 	lv_obj_t *screen_btn_file_browser_label;
 	lv_obj_t *screen_text_area;
+	lv_obj_t *screen_btn_serial;
+	lv_obj_t *screen_btn_serial_label;
 	lv_obj_t *screen_file;
 	bool screen_file_del;
-	lv_obj_t *screen_file_btn_1;
-	lv_obj_t *screen_file_btn_1_label;
+	lv_obj_t *screen_file_btn_back;
+	lv_obj_t *screen_file_btn_back_label;
 	lv_obj_t *screen_file_file_explorer;
-	lv_obj_t *g_kb_top_layer;
+	lv_obj_t *screen_serial;
+	bool screen_serial_del;
+	lv_obj_t *screen_serial_cont_1;
+	lv_obj_t *screen_serial_btn_send;
+	lv_obj_t *screen_serial_btn_send_label;
+	lv_obj_t *screen_serial_ta_send;
+	lv_obj_t *screen_serial_ta_receive;
+	lv_obj_t *screen_serial_ddlist_baudrate;
+	lv_obj_t *screen_serial_sw_timestamp;
+	lv_obj_t *screen_serial_label_1;
+	lv_obj_t *screen_serial_btn_back;
+	lv_obj_t *screen_serial_btn_back_label;
+	lv_obj_t *screen_serial_btn_paste;
+	lv_obj_t *screen_serial_btn_paste_label;
+	lv_obj_t *screen_serial_btn_clear;
+	lv_obj_t *screen_serial_btn_clear_label;
+	lv_obj_t *screen_paint;
+	bool screen_paint_del;
+	lv_obj_t *screen_paint_paintboard_container;
+	lv_obj_t *screen_paint_btn_1;
+	lv_obj_t *screen_paint_btn_1_label;
+	lv_obj_t *screen_paint_btn_2;
+	lv_obj_t *screen_paint_btn_2_label;
+	lv_obj_t *screen_paint_btn_3;
+	lv_obj_t *screen_paint_btn_3_label;
 }lv_ui;
 
 typedef void (*ui_setup_scr_t)(lv_ui * ui);
@@ -65,14 +92,23 @@ extern lv_ui guider_ui;
 
 void setup_scr_screen(lv_ui *ui);
 void setup_scr_screen_file(lv_ui *ui);
-LV_IMAGE_DECLARE(_moutain_RGB565_1024x600);
+void setup_scr_screen_serial(lv_ui *ui);
+void setup_scr_screen_paint(lv_ui *ui);
 LV_IMAGE_DECLARE(_temperature_RGB565A8_33x32);
 LV_IMAGE_DECLARE(_humidity_RGB565A8_32x32);
 
 LV_IMAGE_DECLARE(_savset_RGB565A8_64x64);
 
+LV_IMAGE_DECLARE(_serial_RGB565A8_64x64);
+
+LV_IMAGE_DECLARE(_send_RGB565A8_48x48);
+
+LV_IMAGE_DECLARE(_back_RGB565A8_50x42);
+
 LV_FONT_DECLARE(lv_font_montserratMedium_16)
 LV_FONT_DECLARE(lv_font_montserratMedium_12)
+LV_FONT_DECLARE(lv_font_montserratMedium_18)
+LV_FONT_DECLARE(lv_font_montserratMedium_11)
 
 
 #ifdef __cplusplus

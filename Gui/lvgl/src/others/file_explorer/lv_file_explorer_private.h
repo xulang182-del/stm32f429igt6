@@ -16,7 +16,7 @@ extern "C" {
 
 #include "../../core/lv_obj_private.h"
 #include "lv_file_explorer.h"
-
+#include "stdio.h"
 #if LV_USE_FILE_EXPLORER != 0
 
 /*
@@ -54,17 +54,17 @@ struct lv_file_explorer_t {
     char menu_file_path[LV_FILE_EXPLORER_PATH_MAX_LEN];
     lv_obj_t *context_menu;
     lv_obj_t *file_grid;
-    char sel_path[LV_FILE_EXPLORER_PATH_MAX_LEN]; // 当前选中项的完整路径
-    lv_obj_t * ctrl_area;      // 控制按钮区域
-    lv_obj_t * btn_del;        // 删除按钮
-    lv_obj_t * btn_copy;       // 复制按钮
-    lv_obj_t * btn_cut;        // 剪切按钮
-    lv_obj_t * btn_paste;      // 粘贴按钮
-    lv_obj_t * btn_new;        // 新建按钮
-    lv_obj_t * btn_rename;     // 重命名按钮
-    lv_obj_t * btn_send;       // 发送按钮
-    lv_obj_t * btn_open;       // 打开按钮
-    lv_obj_t * btn_path;       // 路径复制按钮
+    char sel_path[LV_FILE_EXPLORER_PATH_MAX_LEN];
+    lv_obj_t * ctrl_area; 
+    lv_obj_t * btn_del;        
+    lv_obj_t * btn_copy;       
+    lv_obj_t * btn_cut;        
+    lv_obj_t * btn_paste;      
+    lv_obj_t * btn_new;        
+    lv_obj_t * btn_rename;     
+    lv_obj_t * btn_send;       
+    lv_obj_t * btn_open;       
+    lv_obj_t * btn_path;       
 };
 
 typedef enum {

@@ -74,6 +74,8 @@ void init_scr_del_flag(lv_ui *ui)
 
     ui->screen_del = true;
     ui->screen_file_del = true;
+    ui->screen_serial_del = true;
+    ui->screen_paint_del = true;
 }
 
 void setup_bottom_layer(void)
@@ -86,8 +88,8 @@ void setup_ui(lv_ui *ui)
     setup_bottom_layer();
     init_scr_del_flag(ui);
     init_keyboard(ui);
-    setup_scr_screen(ui);
-    lv_screen_load(ui->screen);
+    setup_scr_screen_paint(ui);
+    lv_screen_load(ui->screen_paint);
 }
 
 void video_play(lv_ui *ui)

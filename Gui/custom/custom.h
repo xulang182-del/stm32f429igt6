@@ -23,6 +23,10 @@ extern lv_img_dsc_t img_desc;
 void custom_init(lv_ui *ui);
 void load_bin_to_sdram(const char *path);
 void init_file_explorer(lv_ui *ui);
+void custom_screen_init(lv_ui *ui);
+void custom_screen_serial_init(lv_ui *ui);
+void custom_screen_file_init(lv_ui *ui);
+void my_init_keyboard(lv_ui *ui);
 #ifdef __cplusplus
 }
 #endif

@@ -1,0 +1,23 @@
+# 插入规则配置
+rules:
+  - file: setup_scr_screen_file.c
+    insertions:
+      - after: "The custom code of screen_file."
+        content: "    custom_screen_file_init(ui);"
+
+  - file: setup_scr_screen_serial.c
+    insertions:
+      - after: "#if LV_USE_KEYBOARD"
+        content: "    custom_screen_serial_init(ui);"
+
+  - file: setup_scr_screen.c
+    insertions:
+      # - after: "The custom code of screen."
+      #   content: "    custom_screen_init(ui);"
+      - after: "#if LV_USE_KEYBOARD"
+        content: "    custom_screen_init(ui);"
+
+  - file: gui_guider.h
+    insertions:
+      - after: "lv_obj_t *screen;"
+        content: "    lv_obj_t *g_kb_top_layer"
