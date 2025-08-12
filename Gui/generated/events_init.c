@@ -15,6 +15,30 @@
 #include "freemaster_client.h"
 #endif
 
+#include "AHT10.h"
+extern lv_ui *ui;
+#include "usart.h"
+#include "stdlib.h"
+#include "stdio.h"
+extern lv_ui *ui;
+
+static void screen_digital_clock_1_event_handler (lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    switch (code) {
+    case LV_EVENT_VALUE_CHANGED:
+    {
+        char str[20];
+        float humidity = 0, temperature = 0;
+        aht10_read_data(&humidity, &temperature);
+        lv_label_set_text_fmt(ui->screen_label_temp, "%.2f", temperature);
+        lv_label_set_text_fmt(ui->screen_label_hum, "%.2f", humidity);
+        break;
+    }
+    default:
+        break;
+    }
+}
 
 static void screen_btn_file_browser_event_handler (lv_event_t *e)
 {
@@ -46,6 +70,7 @@ static void screen_btn_serial_event_handler (lv_event_t *e)
 
 void events_init_screen (lv_ui *ui)
 {
+    lv_obj_add_event_cb(ui->screen_digital_clock_1, screen_digital_clock_1_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_btn_file_browser, screen_btn_file_browser_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_btn_serial, screen_btn_serial_event_handler, LV_EVENT_ALL, ui);
 }
@@ -69,7 +94,7 @@ void events_init_screen_file (lv_ui *ui)
     lv_obj_add_event_cb(ui->screen_file_btn_back, screen_file_btn_back_event_handler, LV_EVENT_ALL, ui);
 }
 
-static void screen_serial_event_handler (lv_event_t *e)
+static void screen_serial_btn_clear_event_handler (lv_event_t *e)
 {
     lv_event_code_t code = lv_event_get_code(e);
     switch (code) {
@@ -82,12 +107,31 @@ static void screen_serial_event_handler (lv_event_t *e)
     }
 }
 
-static void screen_serial_btn_send_event_handler (lv_event_t *e)
+static void screen_serial_ddlist_baudrate_event_handler (lv_event_t *e)
 {
     lv_event_code_t code = lv_event_get_code(e);
     switch (code) {
-    case LV_EVENT_CLICKED:
+    case LV_EVENT_VALUE_CHANGED:
     {
+        uint32_t id = lv_dropdown_get_selected(guider_ui.screen_serial_ddlist_baudrate);
+        void MX_USART1_UART_Init(void)
+        {
+            char baudrate_str[20];
+            lv_dropdown_get_selected_str(ui->screen_serial_ddlist_baudrate, baudrate_str, 20);
+            uint32_t baudrate = atoi(baudrate_str);
+            huart1.Instance = USART1;
+            huart1.Init.BaudRate = baudrate;
+            huart1.Init.WordLength = UART_WORDLENGTH_8B;
+            huart1.Init.StopBits = UART_STOPBITS_1;
+            huart1.Init.Parity = UART_PARITY_NONE;
+            huart1.Init.Mode = UART_MODE_TX_RX;
+            huart1.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+            huart1.Init.OverSampling = UART_OVERSAMPLING_16;
+            if (HAL_UART_Init(&huart1) != HAL_OK)
+            {
+                Error_Handler();
+            }
+        }
         break;
     }
     default:
@@ -109,27 +153,14 @@ static void screen_serial_btn_back_event_handler (lv_event_t *e)
     }
 }
 
-static void screen_serial_btn_paste_event_handler (lv_event_t *e)
+static void screen_serial_btn_send_event_handler (lv_event_t *e)
 {
     lv_event_code_t code = lv_event_get_code(e);
     switch (code) {
     case LV_EVENT_CLICKED:
     {
-        lv_textarea_set_text(guider_ui.screen_serial_ta_receive, "");
-        break;
-    }
-    default:
-        break;
-    }
-}
-
-static void screen_serial_btn_clear_event_handler (lv_event_t *e)
-{
-    lv_event_code_t code = lv_event_get_code(e);
-    switch (code) {
-    case LV_EVENT_CLICKED:
-    {
-        lv_textarea_set_text(guider_ui.screen_serial_ta_receive, "");
+        const char *text = lv_textarea_get_text(ui->screen_serial_ta_send);
+        printf("%s\r\n", text);
         break;
     }
     default:
@@ -139,11 +170,10 @@ static void screen_serial_btn_clear_event_handler (lv_event_t *e)
 
 void events_init_screen_serial (lv_ui *ui)
 {
-    lv_obj_add_event_cb(ui->screen_serial, screen_serial_event_handler, LV_EVENT_ALL, ui);
-    lv_obj_add_event_cb(ui->screen_serial_btn_send, screen_serial_btn_send_event_handler, LV_EVENT_ALL, ui);
-    lv_obj_add_event_cb(ui->screen_serial_btn_back, screen_serial_btn_back_event_handler, LV_EVENT_ALL, ui);
-    lv_obj_add_event_cb(ui->screen_serial_btn_paste, screen_serial_btn_paste_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_serial_btn_clear, screen_serial_btn_clear_event_handler, LV_EVENT_ALL, ui);
+    lv_obj_add_event_cb(ui->screen_serial_ddlist_baudrate, screen_serial_ddlist_baudrate_event_handler, LV_EVENT_ALL, ui);
+    lv_obj_add_event_cb(ui->screen_serial_btn_back, screen_serial_btn_back_event_handler, LV_EVENT_ALL, ui);
+    lv_obj_add_event_cb(ui->screen_serial_btn_send, screen_serial_btn_send_event_handler, LV_EVENT_ALL, ui);
 }
 
 

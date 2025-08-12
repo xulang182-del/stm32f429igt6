@@ -122,6 +122,7 @@ uint8_t gt911_read_reg(uint16_t reg, uint8_t *buf, uint8_t len) {
         return 0; // 成功
 
     error:
+        printf("GT911 read reg error\r\n");
         i2c_stop();
         HAL_Delay(1);
     }
@@ -281,7 +282,7 @@ void gt911_calibrate_coordinates(gt911_touch_t *touch) {
 
 // I2C延时 (约1us)
 static void i2c_delay(void) {
-    for (volatile uint32_t i = 0; i < 15; i++)
+    for (volatile uint32_t i = 0; i < 30; i++)
         ;
 }
 

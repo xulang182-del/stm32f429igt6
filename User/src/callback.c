@@ -11,10 +11,24 @@ file_transfer_protocal tfp;
 #endif
 
 void execute_command();
-void timestamp_to_rtc(uint32_t timestamp, RTC_TimeTypeDef *sTime, RTC_DateTypeDef *sDate) {
+
+void timestamp_to_rtc(uint32_t timestamp, int8_t timezone_offset, RTC_TimeTypeDef *sTime,
+                      RTC_DateTypeDef *sDate) {
+    if (sTime == NULL || sDate == NULL) return;
+
     struct tm timeinfo;
-    timestamp += 8 * 3600;
-    localtime_r((const time_t *)&timestamp, &timeinfo);
+    time_t t_val = (time_t)timestamp;
+    const time_t *__restrict t_ptr = &t_val;
+    gmtime_r(t_ptr, &timeinfo);
+
+    timeinfo.tm_hour += timezone_offset;
+    if (timeinfo.tm_hour >= 24) {
+        timeinfo.tm_hour -= 24;
+        timeinfo.tm_mday += 1;
+    } else if (timeinfo.tm_hour < 0) {
+        timeinfo.tm_hour += 24;
+        timeinfo.tm_mday -= 1;
+    }
 
     sTime->Hours          = timeinfo.tm_hour;
     sTime->Minutes        = timeinfo.tm_min;
@@ -22,10 +36,16 @@ void timestamp_to_rtc(uint32_t timestamp, RTC_TimeTypeDef *sTime, RTC_DateTypeDe
     sTime->DayLightSaving = RTC_DAYLIGHTSAVING_NONE;
     sTime->StoreOperation = RTC_STOREOPERATION_RESET;
 
-    sDate->WeekDay = timeinfo.tm_wday;
+    sDate->WeekDay = (timeinfo.tm_wday == 0) ? 7 : timeinfo.tm_wday;
     sDate->Month   = timeinfo.tm_mon + 1;
     sDate->Date    = timeinfo.tm_mday;
-    sDate->Year    = (timeinfo.tm_year + 1900) % 100;
+
+    uint16_t full_year = timeinfo.tm_year + 1900;
+    if (full_year >= 2000 && full_year <= 2099) {
+        sDate->Year = full_year % 100;
+    } else {
+        sDate->Year = 0;
+    }
 }
 
 int time_val = 0;
@@ -115,13 +135,14 @@ void execute_command() {
     sscanf((const char *)rx_data, "%s %lf\r\n", cmd, &value);
     printf("execute command %s, value: %.2f\r\n", cmd, value);
     if (strcmp("CORRECT_CLOCK", cmd) == 0) {
-        timestamp_to_rtc((time_t)value, &sTimeStructure, &sDateStructure);
-        HAL_RTC_SetTime(&hrtc, &sTimeStructure, RTC_FORMAT_BIN);
-        HAL_RTC_SetDate(&hrtc, &sDateStructure, RTC_FORMAT_BIN);
+        timestamp_to_rtc((uint32_t)value, 8, &sTimeStructure, &sDateStructure);
+        HAL_RTC_SetTime(&hrtc, &sTimeStructure, RTC_FORMAT_BCD);
+        HAL_RTC_SetDate(&hrtc, &sDateStructure, RTC_FORMAT_BCD);
         screen_digital_clock_1_hour_value = sTimeStructure.Hours;
         screen_digital_clock_1_min_value  = sTimeStructure.Minutes;
         screen_digital_clock_1_sec_value  = sTimeStructure.Seconds;
-        printf("set time to %d:%d:%d\r\n", screen_digital_clock_1_hour_value,
+        printf("set time to %d-%d-%d %d:%d:%d\r\n", sDateStructure.Year, sDateStructure.Month,
+               sDateStructure.Date, screen_digital_clock_1_hour_value,
                screen_digital_clock_1_min_value, screen_digital_clock_1_sec_value);
     } else if (strcmp("TEST", cmd) == 0) {
         printf("test response\r\n");

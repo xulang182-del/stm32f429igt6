@@ -15,7 +15,9 @@
 #include "lv_port_fs.h"
 #include "lvgl.h"
 #include "rtc.h"
+#include "AHT10.h"
 #include <stdio.h>
+extern lv_ui *ui;
 
 /*********************
  *      DEFINES
@@ -89,10 +91,23 @@ void custom_screen_serial_init(lv_ui *ui) {
 
 void custom_screen_file_init(lv_ui *ui) { init_file_explorer(ui); }
 
+void custom_timer(lv_timer_t *timer) {
+    char str[20];
+    float humidity = 0, temperature = 0;
+    aht10_read_data(&humidity, &temperature);
+    sprintf(str, "%.02f", temperature);
+    lv_label_set_text(ui->screen_label_temp, str);
+    sprintf(str, "%.02f", humidity);
+    lv_label_set_text(ui->screen_label_hum, str);
+}
+
 void custom_init(lv_ui *ui) {
+    bool custom_timer_enabled = false;
     RTC_TimeTypeDef s_time;
     HAL_RTC_GetTime(&hrtc, &s_time, RTC_FORMAT_BIN);
     screen_digital_clock_1_sec_value  = s_time.Seconds;
     screen_digital_clock_1_min_value  = s_time.Minutes;
     screen_digital_clock_1_hour_value = s_time.Hours;
+    lv_timer_create(custom_timer, 1000, NULL);
+    custom_timer_enabled = true;
 }

@@ -15,9 +15,7 @@ int main() {
 
     WS2812_init();
     DS18B20_init();
-    if (aht10_init() != 0) {
-        printf("aht10 init failed\r\n");
-    }
+    aht10_init();
 
     lv_init();
     lv_port_disp_init();
@@ -26,8 +24,9 @@ int main() {
 
     gui_init();
     setup_ui(ui);
-    custom_init(ui);
+    
     events_init(ui);
+    custom_init(ui);
 
     HAL_TIM_Base_Start_IT(&htim6);
     HAL_UART_Receive_DMA(&huart1, (uint8_t *)rx_buff, 1);
