@@ -16,15 +16,22 @@ int main() {
     WS2812_init();
     DS18B20_init();
     aht10_init();
-
+    
     lv_init();
+    // lv_mem_init();
+    printf("LV_MEM_ADR: %x\r\n", LV_MEM_ADR);
+    void* test_ptr = lv_malloc(256);
+    printf("test_ptr = %x\r\n", test_ptr);
+    void* test_ptr_1 = lv_malloc(1024 * 5);
+    printf("test_ptr_1 = %x\r\n", test_ptr);
+
     lv_port_disp_init();
     lv_port_indev_init();
     lv_port_fs_init();
 
     gui_init();
     setup_ui(ui);
-    
+
     events_init(ui);
     custom_init(ui);
 

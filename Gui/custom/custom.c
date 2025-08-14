@@ -12,11 +12,12 @@
  *      INCLUDES
  *********************/
 #include "custom.h"
+#include "AHT10.h"
 #include "lv_port_fs.h"
 #include "lvgl.h"
 #include "rtc.h"
-#include "AHT10.h"
 #include <stdio.h>
+#include "sections.h"
 extern lv_ui *ui;
 
 /*********************
@@ -92,13 +93,16 @@ void custom_screen_serial_init(lv_ui *ui) {
 void custom_screen_file_init(lv_ui *ui) { init_file_explorer(ui); }
 
 void custom_timer(lv_timer_t *timer) {
-    char str[20];
-    float humidity = 0, temperature = 0;
-    aht10_read_data(&humidity, &temperature);
-    sprintf(str, "%.02f", temperature);
-    lv_label_set_text(ui->screen_label_temp, str);
-    sprintf(str, "%.02f", humidity);
-    lv_label_set_text(ui->screen_label_hum, str);
+    lv_obj_t *current_screen = lv_scr_act();
+    if (current_screen == ui->screen) {
+        char str[20];
+        float humidity = 0, temperature = 0;
+        aht10_read_data(&humidity, &temperature);
+        sprintf(str, "%.02f", temperature);
+        lv_label_set_text(ui->screen_label_temp, str);
+        sprintf(str, "%.02f", humidity);
+        lv_label_set_text(ui->screen_label_hum, str);
+    }
 }
 
 void custom_init(lv_ui *ui) {

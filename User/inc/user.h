@@ -2,7 +2,7 @@
 #define __USER_H
 
 #include "stdio.h"
-
+#include "sections.h"
 #include "bsp_driver_sd.h"
 #include "dma.h"
 #include "dma2d.h"

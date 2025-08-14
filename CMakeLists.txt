@@ -19,6 +19,21 @@ project(LCD_RGB C CXX ASM)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_C_STANDARD 11)
 
+include(ProcessorCount)
+ProcessorCount(N)
+if(NOT N EQUAL 0)
+  set(CMAKE_JOB_POOLS "compile=${N}")
+  set(CMAKE_JOB_POOL_COMPILE compile)
+endif()
+
+find_program(CCACHE_PROGRAM ccache)
+if(CCACHE_PROGRAM)
+  set(CMAKE_C_COMPILER_LAUNCHER ${CCACHE_PROGRAM})
+  set(CMAKE_CXX_COMPILER_LAUNCHER ${CCACHE_PROGRAM})
+endif()
+
+set(CMAKE_DEPENDS_IN_PROJECT_ONLY TRUE)
+set(CMAKE_SKIP_INSTALL_ALL_DEPENDENCY TRUE)
 # add_subdirectory(lvgl)
 
 #Uncomment for hardware floating point

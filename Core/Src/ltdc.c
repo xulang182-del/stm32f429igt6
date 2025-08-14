@@ -19,10 +19,10 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "ltdc.h"
-
+#include "sections.h"
 /* USER CODE BEGIN 0 */
 #include "dma2d.h"
-uint16_t frame_buffer[SCREEN_WIDTH * SCREEN_HEIGHT] __attribute__((section(".lcd_framebuf"))) __attribute__((aligned(32)));
+uint16_t frame_buffer[SCREEN_WIDTH * SCREEN_HEIGHT] LCD_FRAMEBUF ALIGN(32);
 /* USER CODE END 0 */
 
 LTDC_HandleTypeDef hltdc;

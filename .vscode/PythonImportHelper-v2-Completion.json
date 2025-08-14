@@ -1,0 +1,37 @@
+[
+    {
+        "label": "yaml",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "yaml",
+        "description": "yaml",
+        "detail": "yaml",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "process_files",
+        "kind": 2,
+        "importPath": "replace_code",
+        "description": "replace_code",
+        "peekOfCode": "def process_files(config_path, file_dir=\"\"):\n    # 加载YAML配置\n    with open(config_path, 'r') as f:\n        config = yaml.safe_load(f)\n    # 处理每条规则\n    for rule in config['rules']:\n        file_path = file_dir + rule['file']\n        # 检查文件是否存在\n        if not Path(file_path).exists():\n            print(f\"警告: 文件 {file_path} 不存在，跳过\")",
+        "detail": "replace_code",
+        "documentation": {}
+    }
+]

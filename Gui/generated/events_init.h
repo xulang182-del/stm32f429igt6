@@ -21,6 +21,7 @@ void events_init(lv_ui *ui);
 void events_init_screen(lv_ui *ui);
 void events_init_screen_file(lv_ui *ui);
 void events_init_screen_serial(lv_ui *ui);
+void events_init_screen_paint(lv_ui *ui);
 
 #ifdef __cplusplus
 }

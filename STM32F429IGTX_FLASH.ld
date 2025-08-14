@@ -39,8 +39,8 @@ ENTRY(Reset_Handler)
 /* Highest address of the user mode stack */
 _estack = ORIGIN(RAM) + LENGTH(RAM); /* end of "RAM" Ram type memory */
 
-_Min_Heap_Size = 0x200; /* required amount of heap */
-_Min_Stack_Size = 0x400; /* required amount of stack */
+_Min_Heap_Size = 0x2000; /* required amount of heap */
+_Min_Stack_Size = 0x2000; /* required amount of stack */
 
 /* Memories definition */
 MEMORY
@@ -51,37 +51,29 @@ MEMORY
   SDRAM (xrw)     : ORIGIN = 0xC0000000, LENGTH = 32M
 }
 
+
 /* Sections */
 SECTIONS
 {
-  .lcd_framebuf :
+  .lvgl_mem_pool :
   {
-    . = ALIGN(32);
-    PROVIDE(_lcd_framebuf_start = .);
-    *(.lcd_framebuf)
-    *(.lcd_framebuf*)
-    PROVIDE(_lcd_framebuf_end = .);
-    . = ALIGN(32);
-  } > SDRAM
-
-  .lcd_framebuf1 : {
       . = ALIGN(32);
-      *(.lcd_framebuf1)
-      . = . + 600 * 1024 * 2;
-  } > SDRAM
+      _lvgl_mem_start = .; 
+      . += 1024*1024;         
+      _lvgl_mem_end = .;
+  } > CCMRAM
 
-  .lcd_framebuf2 : {
+  .lcd_framebuf : {
       . = ALIGN(32);
-      *(.lcd_framebuf2)
-      . = . + 600 * 1024 * 2;
+      *(.lcd_framebuf)
+      . = .;
   } > SDRAM
 
-  .img_cache : {
-    . = ALIGN(32);          
-    _img_cache_start = .;   
-    KEEP(*(.img_cache))     
-    . = . + 1024 * 600 * 2;
-    _img_cache_end = .;
+  .img_cache :
+  {
+      . = ALIGN(32);
+      _img_cache_start = .;
+      KEEP(*(.img_cache))
   } > SDRAM
 
   /* The startup code into "FLASH" Rom type memory */

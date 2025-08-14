@@ -5,8 +5,9 @@
 #include "string.h"
 #include "user.h"
 #include <time.h>
+#include "sections.h"
 
-#define MAX_BLOCK_SIZE (10 * 1024)
+#define MAX_BLOCK_SIZE (1 * 1024)
 typedef struct {
     char file_path[20];
     bool transfering;

@@ -60,7 +60,7 @@ static void screen_btn_serial_event_handler (lv_event_t *e)
     switch (code) {
     case LV_EVENT_CLICKED:
     {
-        ui_load_scr_animation(&guider_ui, &guider_ui.screen_serial, guider_ui.screen_serial_del, &guider_ui.screen_del, setup_scr_screen_serial, LV_SCR_LOAD_ANIM_NONE, 200, 200, true, true);
+        ui_load_scr_animation(&guider_ui, &guider_ui.screen_serial, guider_ui.screen_serial_del, &guider_ui.screen_del, setup_scr_screen_serial, LV_SCR_LOAD_ANIM_NONE, 200, 200, false, true);
         break;
     }
     default:
@@ -114,24 +114,22 @@ static void screen_serial_ddlist_baudrate_event_handler (lv_event_t *e)
     case LV_EVENT_VALUE_CHANGED:
     {
         uint32_t id = lv_dropdown_get_selected(guider_ui.screen_serial_ddlist_baudrate);
-        void MX_USART1_UART_Init(void)
+        char baudrate_str[20];
+        lv_dropdown_get_selected_str(ui->screen_serial_ddlist_baudrate, baudrate_str, 20);
+        uint32_t baudrate = atoi(baudrate_str);
+        huart1.Instance = USART1;
+        huart1.Init.BaudRate = baudrate;
+        huart1.Init.WordLength = UART_WORDLENGTH_8B;
+        huart1.Init.StopBits = UART_STOPBITS_1;
+        huart1.Init.Parity = UART_PARITY_NONE;
+        huart1.Init.Mode = UART_MODE_TX_RX;
+        huart1.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+        huart1.Init.OverSampling = UART_OVERSAMPLING_16;
+        if (HAL_UART_Init(&huart1) != HAL_OK)
         {
-            char baudrate_str[20];
-            lv_dropdown_get_selected_str(ui->screen_serial_ddlist_baudrate, baudrate_str, 20);
-            uint32_t baudrate = atoi(baudrate_str);
-            huart1.Instance = USART1;
-            huart1.Init.BaudRate = baudrate;
-            huart1.Init.WordLength = UART_WORDLENGTH_8B;
-            huart1.Init.StopBits = UART_STOPBITS_1;
-            huart1.Init.Parity = UART_PARITY_NONE;
-            huart1.Init.Mode = UART_MODE_TX_RX;
-            huart1.Init.HwFlowCtl = UART_HWCONTROL_NONE;
-            huart1.Init.OverSampling = UART_OVERSAMPLING_16;
-            if (HAL_UART_Init(&huart1) != HAL_OK)
-            {
-                Error_Handler();
-            }
+            Error_Handler();
         }
+
         break;
     }
     default:
@@ -174,6 +172,25 @@ void events_init_screen_serial (lv_ui *ui)
     lv_obj_add_event_cb(ui->screen_serial_ddlist_baudrate, screen_serial_ddlist_baudrate_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_serial_btn_back, screen_serial_btn_back_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_serial_btn_send, screen_serial_btn_send_event_handler, LV_EVENT_ALL, ui);
+}
+
+static void screen_paint_btn_back_event_handler (lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    switch (code) {
+    case LV_EVENT_CLICKED:
+    {
+        ui_load_scr_animation(&guider_ui, &guider_ui.screen, guider_ui.screen_del, &guider_ui.screen_paint_del, setup_scr_screen, LV_SCR_LOAD_ANIM_NONE, 200, 200, true, true);
+        break;
+    }
+    default:
+        break;
+    }
+}
+
+void events_init_screen_paint (lv_ui *ui)
+{
+    lv_obj_add_event_cb(ui->screen_paint_btn_back, screen_paint_btn_back_event_handler, LV_EVENT_ALL, ui);
 }
 
 

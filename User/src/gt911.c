@@ -282,7 +282,7 @@ void gt911_calibrate_coordinates(gt911_touch_t *touch) {
 
 // I2C延时 (约1us)
 static void i2c_delay(void) {
-    for (volatile uint32_t i = 0; i < 30; i++)
+    for (volatile uint32_t i = 0; i < 40; i++)
         ;
 }
 

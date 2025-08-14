@@ -13,11 +13,11 @@ file_transfer_protocal tfp;
 void execute_command();
 
 void timestamp_to_rtc(uint32_t timestamp, int8_t timezone_offset, RTC_TimeTypeDef *sTime,
-                      RTC_DateTypeDef *sDate) {
+                               RTC_DateTypeDef *sDate) {
     if (sTime == NULL || sDate == NULL) return;
 
     struct tm timeinfo;
-    time_t t_val = (time_t)timestamp;
+    time_t t_val                   = (time_t)timestamp;
     const time_t *__restrict t_ptr = &t_val;
     gmtime_r(t_ptr, &timeinfo);
 

@@ -1,1 +1,1 @@
-GEN_CSRCS += _temperature_RGB565A8_33x32.c _humidity_RGB565A8_32x32.c _savset_RGB565A8_64x64.c _serial_RGB565A8_64x64.c
+GEN_CSRCS += _temperature_RGB565A8_33x32.c _humidity_RGB565A8_32x32.c _savset_RGB565A8_64x64.c _serial_RGB565A8_64x64.c _paint_RGB565A8_64x64.c

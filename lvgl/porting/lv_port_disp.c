@@ -10,8 +10,8 @@
  *      INCLUDES
  *********************/
 #include "lv_port_disp.h"
+#include "sections.h"
 #include <stdbool.h>
-
 
 /*********************
  *      DEFINES
@@ -66,12 +66,10 @@ void lv_port_disp_init(void) {
     lv_display_set_flush_cb(disp, disp_flush);
 
     LV_ATTRIBUTE_MEM_ALIGN
-    static uint8_t buf_1[MY_DISP_HOR_RES * MY_DISP_VER_RES * BYTE_PER_PIXEL]
-        __attribute__((section(".lcd_framebuf1")));
+    static uint8_t buf_1[MY_DISP_HOR_RES * MY_DISP_VER_RES * BYTE_PER_PIXEL] LCD_FRAMEBUF;
 
     LV_ATTRIBUTE_MEM_ALIGN
-    static uint8_t buf_2[MY_DISP_HOR_RES * MY_DISP_VER_RES * BYTE_PER_PIXEL]
-        __attribute__((section(".lcd_framebuf2")));
+    static uint8_t buf_2[MY_DISP_HOR_RES * MY_DISP_VER_RES * BYTE_PER_PIXEL] LCD_FRAMEBUF;
     lv_display_set_buffers(disp, buf_1, buf_2, sizeof(buf_1), LV_DISPLAY_RENDER_MODE_PARTIAL);
 }
 
