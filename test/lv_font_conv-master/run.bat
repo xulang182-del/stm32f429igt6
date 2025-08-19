@@ -1,0 +1,1 @@
+node "d:\Program\STM32\F429\LCD_RGB\test\lv_font_conv-master\lv_font_conv.js" --bpp 2 --size 16 --format bin --font E:\34333\Downloads\lvgl-9.2.1\lvgl-9.2.1\scripts\built_in_font\unscii-8.ttf  --range 0x20-0xff -o ../converted_font/ZixunHappyBold.bin
