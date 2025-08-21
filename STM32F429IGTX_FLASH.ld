@@ -59,7 +59,7 @@ SECTIONS
   {
       . = ALIGN(32);
       _lvgl_mem_start = .; 
-      . += 1024*1024;         
+      . += 64*1024;         
       _lvgl_mem_end = .;
   } > CCMRAM
 

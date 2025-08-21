@@ -60,6 +60,11 @@ typedef struct
 	lv_obj_t *screen_paint_btn_back_label;
 	lv_obj_t *screen_paint_btn_clear;
 	lv_obj_t *screen_paint_btn_clear_label;
+	lv_obj_t *screen_paint_paint_area;
+	lv_obj_t *screen_paint_btn_choose_color;
+	lv_obj_t *screen_paint_btn_choose_color_label;
+	lv_obj_t *screen_paint_btn_paint_width;
+	lv_obj_t *screen_paint_btn_paint_width_label;
 }lv_ui;
 
 typedef void (*ui_setup_scr_t)(lv_ui * ui);
@@ -99,6 +104,10 @@ LV_IMAGE_DECLARE(_savset_RGB565A8_64x64);
 LV_IMAGE_DECLARE(_serial_RGB565A8_64x64);
 
 LV_IMAGE_DECLARE(_paint_RGB565A8_64x64);
+
+LV_IMAGE_DECLARE(_color_RGB565A8_50x50);
+
+LV_IMAGE_DECLARE(_icon_huabi_RGB565A8_50x50);
 
 LV_FONT_DECLARE(lv_font_montserratMedium_16)
 LV_FONT_DECLARE(lv_font_montserratMedium_12)

@@ -115,6 +115,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *UartHandle) {
     }
 
     if (rx_buff[0] == '\n') {
+        
         execute_command();
         memset(rx_data, 0, sizeof(rx_data));
         receive_byte = 0;

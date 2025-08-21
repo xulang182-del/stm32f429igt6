@@ -77,12 +77,18 @@ include_directories(
     .
     lvgl/porting
     Gui/lvgl
+    Gui/lvgl/src/core
+    Gui/lvgl/src/misc
     Gui/generated
     Gui/generated/guider_fonts
     Gui/generated/guider_customer_fonts
     Gui/custom
     lvgl/
     Middlewares/Third_Party/FatFs/src
+    USB_DEVICE/App
+    USB_DEVICE/Target
+    Middlewares/ST/STM32_USB_Device_Library/Class/MSC/Inc
+    Middlewares/ST/STM32_USB_Device_Library/Core/Inc
     FATFS/App
     FATFS/Target
     Utils/Inc
@@ -99,8 +105,12 @@ file(GLOB_RECURSE SOURCES
     "Gui/custom/*.*"
     "lvgl/porting/*.*"
     "Middlewares/Third_Party/FatFs/*.*"
+    "Middlewares/ST/STM32_USB_Device_Library/Core/Src/*.*"
+    "Middlewares/ST/STM32_USB_Device_Library/Class/MSC/Src/*.*"
     "FATFS/*.*"
     "Utils/*.*"
+    "USB_DEVICE/App/*.*"
+    "USB_DEVICE/Target/*.*"
 )
 
 set(LINKER_SCRIPT ${CMAKE_SOURCE_DIR}/STM32F429IGTX_FLASH.ld)

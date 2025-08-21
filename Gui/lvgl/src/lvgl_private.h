@@ -22,7 +22,6 @@ extern "C" {
 #include "misc/cache/lv_cache_private.h"
 #include "layouts/lv_layout_private.h"
 #include "stdlib/lv_mem_private.h"
-#include "others/file_explorer/lv_file_explorer_private.h"
 #include "others/sysmon/lv_sysmon_private.h"
 #include "others/monkey/lv_monkey_private.h"
 #include "others/ime/lv_ime_pinyin_private.h"

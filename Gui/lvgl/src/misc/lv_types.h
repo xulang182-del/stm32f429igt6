@@ -263,7 +263,7 @@ typedef struct lv_monkey_config_t lv_monkey_config_t;
 
 typedef struct lv_ime_pinyin_t lv_ime_pinyin_t;
 
-typedef struct lv_file_explorer_t lv_file_explorer_t;
+
 
 typedef struct lv_barcode_t lv_barcode_t;
 

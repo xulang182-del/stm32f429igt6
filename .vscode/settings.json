@@ -71,6 +71,24 @@
         "lv_file_explorer_private.h": "c",
         "cstdlib": "c",
         "sections.h": "c",
-        "stdint-gcc.h": "c"
+        "stdint-gcc.h": "c",
+        "paint_board.h": "c",
+        "lv_canvas_private.h": "c",
+        "lv_image_private.h": "c",
+        "lv_obj_class.h": "c",
+        "lv_types.h": "c",
+        "random": "c",
+        "future": "c",
+        "typeinfo": "c",
+        "color_picker.h": "c",
+        "lv_lodepng.h": "c",
+        "lv_obj.h": "c",
+        "lv_fs.h": "c",
+        "lv_ime_pinyin.h": "c",
+        "lv_obj_private.h": "c",
+        "compare": "cpp",
+        "ranges": "cpp",
+        "cstdint": "c",
+        "usb_device.h": "c"
     }
 }

@@ -13,11 +13,12 @@
  *********************/
 #include "custom.h"
 #include "AHT10.h"
+#include "lv_file_explorer.h"
 #include "lv_port_fs.h"
 #include "lvgl.h"
 #include "rtc.h"
-#include <stdio.h>
 #include "sections.h"
+#include <stdio.h>
 extern lv_ui *ui;
 
 /*********************
@@ -39,29 +40,53 @@ extern lv_ui *ui;
 /**
  * Create a demo application
  */
+#define SDRAM_SIZE (32 * 1024 * 1024)
+#define MAX_IMAGES 20
 
-lv_img_dsc_t img_desc = {.header =
-                             {
-                                 .w  = 1024,
-                                 .h  = 600,
-                                 .cf = LV_COLOR_FORMAT_RGB565,
-                             },
-                         .data_size = 1024 * 600 * 2,
-                         .data      = (uint8_t *)IMG_CACHE_ADDR};
+static ImageEntry image_table[MAX_IMAGES];
+static uint32_t current_sdram_addr = IMG_CACHE_ADDR;
 
-void load_bin_to_sdram(const char *path) {
+void image_table_init() {
+    memset(image_table, 0, sizeof(image_table));
+    current_sdram_addr = IMG_CACHE_ADDR;
+}
+
+lv_img_dsc_t *get_image_desc(const char *name) {
+    for (int i = 0; i < MAX_IMAGES; i++) {
+        if (strcmp(image_table[i].name, name) == 0) {
+            printf("get_image_desc: %s\r\n", name);
+            return &image_table[i].desc;
+        }
+    }
+    char path[128];
+    snprintf(path, sizeof(path), "0:/lvgl_app/images/%s.bin", name);
+
     FIL fil;
     UINT bytes_read;
-    FRESULT res = f_open(&fil, path, FA_READ);
-    if (res != FR_OK) {
-        printf("load %s fail, error code: %d\r\n", path, res);
-        return;
+    if (f_open(&fil, path, FA_READ) != FR_OK) {
+        printf("File not found: %s\r\n", path);
+        return NULL;
     }
 
-    f_lseek(&fil, 0);
-    f_read(&fil, (void *)IMG_CACHE_ADDR, f_size(&fil), &bytes_read);
-    printf("load %s success, read bytes: %d\r\n", path, bytes_read);
+    uint32_t size = f_size(&fil);
+    f_read(&fil, (void *)current_sdram_addr, size, &bytes_read);
     f_close(&fil);
+
+    for (int i = 0; i < MAX_IMAGES; i++) {
+        if (image_table[i].name[0] == '\0') {
+            strncpy(image_table[i].name, name, sizeof(image_table[i].name));
+            image_table[i].sdram_addr = current_sdram_addr;
+            image_table[i].desc =
+                (lv_img_dsc_t){.header    = {.w = 1024, .h = 600, .cf = LV_COLOR_FORMAT_RGB565},
+                               .data_size = size,
+                               .data      = (uint8_t *)current_sdram_addr};
+            current_sdram_addr += (size + 3) & ~3;
+            printf("get_image_desc: %s\r\n", name);
+            return &image_table[i].desc;
+        }
+    }
+    printf("not found \r\n");
+    return NULL;
 }
 
 extern int screen_digital_clock_1_hour_value;
@@ -82,7 +107,7 @@ void init_file_explorer(lv_ui *ui) {
 void custom_screen_init(lv_ui *ui) {
     ui->g_kb_top_layer = lv_keyboard_create(ui->screen);
     lv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);
-    lv_image_set_src(ui->screen_img_3, &img_desc);
+    lv_image_set_src(ui->screen_img_3, get_image_desc("moutain"));
 }
 
 void custom_screen_serial_init(lv_ui *ui) {

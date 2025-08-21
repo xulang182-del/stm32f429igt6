@@ -1,0 +1,1 @@
+python img_convert.py --ofmt BIN --cf RGB565A8 --rgb565dither -o ../converted_img ../img

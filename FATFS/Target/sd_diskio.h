@@ -17,13 +17,14 @@
   */
 /* USER CODE END Header */
 
-/* Note: code generation based on sd_diskio_template.h */
+/* Note: code generation based on sd_diskio_dma_template.h */
 
 /* Define to prevent recursive inclusion -------------------------------------*/
 #ifndef __SD_DISKIO_H
 #define __SD_DISKIO_H
 
 /* USER CODE BEGIN firstSection */
+#include "ff_gen_drv.h"
 /* can be used to modify / undefine following code or add new definitions */
 /* USER CODE END firstSection */
 
@@ -35,6 +36,7 @@
 extern const Diskio_drvTypeDef  SD_Driver;
 
 /* USER CODE BEGIN lastSection */
+
 /* can be used to modify / undefine previous code or add new definitions */
 /* USER CODE END lastSection */
 

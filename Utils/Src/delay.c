@@ -7,22 +7,19 @@
  * @param unsigned int Delay 延时的微秒
  */
 void delay_us(uint32_t us) {
-    uint32_t tickstart = SysTick->VAL;                            ///<获取当前tick
-    uint32_t tickNum = 0;
-    uint32_t tickMax = SysTick->LOAD + 1;
-    uint32_t delay_usvalue = (tickMax / 1000) * us;            ///<计算一共需要延时的tick
+    uint32_t tickstart     = SysTick->VAL;
+    uint32_t tickNum       = 0;
+    uint32_t tickMax       = SysTick->LOAD + 1;
+    uint32_t delay_usvalue = (tickMax / 1000) * us;
     while (1) {
         uint32_t cur_tick = SysTick->VAL;
-        if (cur_tick > tickstart)                                 ///<进行了一次重载
-        {
+        if (cur_tick > tickstart) {
             tickNum = tickstart + (tickMax - cur_tick);
-        } else                                                      ///<未进行过重载
-        {
+        } else {
             tickNum = tickstart - cur_tick;
         }
 
-        if (tickNum > delay_usvalue)                              ///<达到延时的tick数
-        {
+        if (tickNum > delay_usvalue) {
             return;
         }
     }

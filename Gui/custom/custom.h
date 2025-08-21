@@ -15,18 +15,23 @@ extern "C" {
 #endif
 
 #include "gui_guider.h"
+#include "string.h"
 #define LV_IMG_PATH "S:/lvgl_app/images/"
 
-extern lv_img_dsc_t img_desc;
+typedef struct {
+    lv_img_dsc_t desc;
+    char name[32];
+    uint32_t sdram_addr;
+} ImageEntry;
+
+extern const char *image_paths[];
 
 void custom_init(lv_ui *ui);
-void load_bin_to_sdram(const char *path);
 void init_file_explorer(lv_ui *ui);
 void custom_screen_init(lv_ui *ui);
 void custom_screen_serial_init(lv_ui *ui);
 void custom_screen_file_init(lv_ui *ui);
-void my_init_keyboard(lv_ui *ui);
-#ifdef __cplusplus
-}
-#endif
+void custom_screen_paint_init(lv_ui *ui);
+void image_table_init();
+lv_img_dsc_t *get_image_desc(const char *name);
 #endif /* EVENT_CB_H_ */
