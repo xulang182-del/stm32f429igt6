@@ -24,6 +24,14 @@ typedef struct {
     uint32_t sdram_addr;
 } ImageEntry;
 
+typedef struct {
+    uint32_t magic;
+    uint32_t w;
+    uint32_t h;
+    uint32_t cf;
+    uint32_t reserved;
+} lv_img_header_t;
+
 extern const char *image_paths[];
 
 void custom_init(lv_ui *ui);

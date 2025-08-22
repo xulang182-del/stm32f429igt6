@@ -100,7 +100,7 @@ void setup_scr_screen_paint(lv_ui *ui)
     lv_obj_set_style_border_width(ui->screen_paint_btn_choose_color, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_radius(ui->screen_paint_btn_choose_color, 5, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_shadow_width(ui->screen_paint_btn_choose_color, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
-    // lv_obj_set_style_bg_image_src(ui->screen_paint_btn_choose_color, &_color_RGB565A8_50x50, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_image_src(ui->screen_paint_btn_choose_color, get_image_desc("color"), LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_bg_image_opa(ui->screen_paint_btn_choose_color, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_bg_image_recolor_opa(ui->screen_paint_btn_choose_color, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_color(ui->screen_paint_btn_choose_color, lv_color_hex(0xffffff), LV_PART_MAIN|LV_STATE_DEFAULT);
@@ -124,7 +124,7 @@ void setup_scr_screen_paint(lv_ui *ui)
     lv_obj_set_style_border_width(ui->screen_paint_btn_paint_width, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_radius(ui->screen_paint_btn_paint_width, 5, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_shadow_width(ui->screen_paint_btn_paint_width, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
-    // lv_obj_set_style_bg_image_src(ui->screen_paint_btn_paint_width, &_icon_huabi_RGB565A8_50x50, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_image_src(ui->screen_paint_btn_paint_width, get_image_desc("huabi"), LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_bg_image_opa(ui->screen_paint_btn_paint_width, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_bg_image_recolor_opa(ui->screen_paint_btn_paint_width, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_color(ui->screen_paint_btn_paint_width, lv_color_hex(0xffffff), LV_PART_MAIN|LV_STATE_DEFAULT);

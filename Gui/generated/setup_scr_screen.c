@@ -34,6 +34,7 @@ void setup_scr_screen(lv_ui *ui)
     lv_obj_set_pos(ui->screen_img_3, 0, 0);
     lv_obj_set_size(ui->screen_img_3, 1024, 600);
     lv_obj_add_flag(ui->screen_img_3, LV_OBJ_FLAG_CLICKABLE);
+    lv_image_set_src(ui->screen_img_3, get_image_desc("moutain"));
     lv_image_set_pivot(ui->screen_img_3, 50,50);
     lv_image_set_rotation(ui->screen_img_3, 0);
 
@@ -69,7 +70,7 @@ void setup_scr_screen(lv_ui *ui)
     lv_obj_set_pos(ui->screen_img_1, 0, 0);
     lv_obj_set_size(ui->screen_img_1, 33, 32);
     lv_obj_add_flag(ui->screen_img_1, LV_OBJ_FLAG_CLICKABLE);
-    lv_image_set_src(ui->screen_img_1, &_temperature_RGB565A8_33x32);
+    lv_image_set_src(ui->screen_img_1, get_image_desc("temperature"));
     lv_image_set_pivot(ui->screen_img_1, 50,50);
     lv_image_set_rotation(ui->screen_img_1, 0);
 
@@ -82,7 +83,7 @@ void setup_scr_screen(lv_ui *ui)
     lv_obj_set_pos(ui->screen_img_2, 80, 0);
     lv_obj_set_size(ui->screen_img_2, 32, 32);
     lv_obj_add_flag(ui->screen_img_2, LV_OBJ_FLAG_CLICKABLE);
-    lv_image_set_src(ui->screen_img_2, &_humidity_RGB565A8_32x32);
+    lv_image_set_src(ui->screen_img_2, get_image_desc("humidity"));
     lv_image_set_pivot(ui->screen_img_2, 50,50);
     lv_image_set_rotation(ui->screen_img_2, 0);
 
@@ -154,7 +155,7 @@ void setup_scr_screen(lv_ui *ui)
     lv_obj_set_style_border_width(ui->screen_btn_file_browser, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_radius(ui->screen_btn_file_browser, 5, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_shadow_width(ui->screen_btn_file_browser, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_image_src(ui->screen_btn_file_browser, &_savset_RGB565A8_64x64, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_image_src(ui->screen_btn_file_browser, get_image_desc("savset"), LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_bg_image_opa(ui->screen_btn_file_browser, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_bg_image_recolor_opa(ui->screen_btn_file_browser, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_color(ui->screen_btn_file_browser, lv_color_hex(0xffffff), LV_PART_MAIN|LV_STATE_DEFAULT);
@@ -224,7 +225,7 @@ void setup_scr_screen(lv_ui *ui)
     lv_obj_set_style_shadow_spread(ui->screen_btn_serial, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_shadow_offset_x(ui->screen_btn_serial, 1, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_shadow_offset_y(ui->screen_btn_serial, 2, LV_PART_MAIN|LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_image_src(ui->screen_btn_serial, &_serial_RGB565A8_64x64, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_image_src(ui->screen_btn_serial, get_image_desc("serial"), LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_bg_image_opa(ui->screen_btn_serial, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_bg_image_recolor_opa(ui->screen_btn_serial, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_color(ui->screen_btn_serial, lv_color_hex(0xffffff), LV_PART_MAIN|LV_STATE_DEFAULT);
@@ -234,7 +235,7 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_btn_paint
     ui->screen_btn_paint = lv_button_create(ui->screen);
-    lv_obj_set_pos(ui->screen_btn_paint, 350, 80);
+    lv_obj_set_pos(ui->screen_btn_paint, 349, 80);
     lv_obj_set_size(ui->screen_btn_paint, 64, 64);
     ui->screen_btn_paint_label = lv_label_create(ui->screen_btn_paint);
     lv_label_set_text(ui->screen_btn_paint_label, "");
@@ -248,7 +249,7 @@ void setup_scr_screen(lv_ui *ui)
     lv_obj_set_style_border_width(ui->screen_btn_paint, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_radius(ui->screen_btn_paint, 5, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_shadow_width(ui->screen_btn_paint, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_image_src(ui->screen_btn_paint, &_paint_RGB565A8_64x64, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_image_src(ui->screen_btn_paint, get_image_desc("paint"), LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_bg_image_opa(ui->screen_btn_paint, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_bg_image_recolor_opa(ui->screen_btn_paint, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_color(ui->screen_btn_paint, lv_color_hex(0xffffff), LV_PART_MAIN|LV_STATE_DEFAULT);

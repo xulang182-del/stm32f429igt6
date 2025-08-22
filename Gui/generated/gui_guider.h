@@ -96,6 +96,7 @@ void setup_scr_screen(lv_ui *ui);
 void setup_scr_screen_file(lv_ui *ui);
 void setup_scr_screen_serial(lv_ui *ui);
 void setup_scr_screen_paint(lv_ui *ui);
+LV_IMAGE_DECLARE(_moutain_RGB565_1024x600);
 LV_IMAGE_DECLARE(_temperature_RGB565A8_33x32);
 LV_IMAGE_DECLARE(_humidity_RGB565A8_32x32);
 
@@ -107,7 +108,7 @@ LV_IMAGE_DECLARE(_paint_RGB565A8_64x64);
 
 LV_IMAGE_DECLARE(_color_RGB565A8_50x50);
 
-LV_IMAGE_DECLARE(_icon_huabi_RGB565A8_50x50);
+LV_IMAGE_DECLARE(_huabi_RGB565A8_50x50);
 
 LV_FONT_DECLARE(lv_font_montserratMedium_16)
 LV_FONT_DECLARE(lv_font_montserratMedium_12)

@@ -13,12 +13,13 @@
 #include "events_init.h"
 #include "widgets_init.h"
 #include "custom.h"
-
+#include "usb_device.h"
 
 
 void setup_scr_screen_file(lv_ui *ui)
 {
     //Write codes screen_file
+    
     ui->screen_file = lv_obj_create(NULL);
     lv_obj_set_size(ui->screen_file, 1024, 600);
     lv_obj_set_scrollbar_mode(ui->screen_file, LV_SCROLLBAR_MODE_OFF);
@@ -63,7 +64,7 @@ void setup_scr_screen_file(lv_ui *ui)
 
     //The custom code of screen_file.
     custom_screen_file_init(ui);
-
+    MX_USB_DEVICE_Init();
 
     //Update current screen layout.
     lv_obj_update_layout(ui->screen_file);

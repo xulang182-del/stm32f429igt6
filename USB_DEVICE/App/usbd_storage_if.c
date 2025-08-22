@@ -98,7 +98,6 @@
 /** USB Mass storage Standard Inquiry Data. */
 const int8_t STORAGE_Inquirydata_FS[] = /* 36 */
     {
-
         /* LUN 0 */
         0x00, 0x80, 0x02, 0x02, (STANDARD_INQUIRY_DATA_LEN - 5),
         0x00, 0x00, 0x00, 'S',  'T',

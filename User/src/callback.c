@@ -136,7 +136,7 @@ void execute_command() {
     sscanf((const char *)rx_data, "%s %lf\r\n", cmd, &value);
     printf("execute command %s, value: %.2f\r\n", cmd, value);
     if (strcmp("CORRECT_CLOCK", cmd) == 0) {
-        timestamp_to_rtc((uint32_t)value, 8, &sTimeStructure, &sDateStructure);
+        timestamp_to_rtc((uint32_t)value, 0, &sTimeStructure, &sDateStructure);
         HAL_RTC_SetTime(&hrtc, &sTimeStructure, RTC_FORMAT_BCD);
         HAL_RTC_SetDate(&hrtc, &sDateStructure, RTC_FORMAT_BCD);
         screen_digital_clock_1_hour_value = sTimeStructure.Hours;

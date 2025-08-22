@@ -223,7 +223,7 @@
 					"name": "btn_paint",
 					"id": "1ybe27e1",
 					"type": "btn",
-					"left": 350,
+					"left": 349,
 					"top": 80,
 					"visible": true,
 					"isLock": false,
@@ -1297,11 +1297,11 @@
 					"use_fs": false,
 					"fs_type": "flash",
 					"sd_path": "",
-					"img_path": "",
+					"img_path": "import\\image\\moutain.png",
 					"rotate": 0,
 					"x": 50,
 					"y": 50,
-					"color_format": "RGB565A8",
+					"color_format": "RGB565",
 					"style": [
 						{
 							"part": "LV_PART_MAIN",
@@ -1333,7 +1333,8 @@
 					"bg_img_recolor": "#ffffff",
 					"bg_img_recolor_opa": 0
 				}
-			]
+			],
+			"layerName": "screen"
 		},
 		{
 			"name": "screen_file",
@@ -1605,7 +1606,8 @@
 					"bg_img_recolor": "#ffffff",
 					"bg_img_recolor_opa": 0
 				}
-			]
+			],
+			"layerName": "screen_file"
 		},
 		{
 			"name": "screen_serial",
@@ -3073,7 +3075,8 @@
 					"bg_img_recolor": "#ffffff",
 					"bg_img_recolor_opa": 0
 				}
-			]
+			],
+			"layerName": "screen_serial"
 		},
 		{
 			"name": "screen_paint",
@@ -3131,7 +3134,7 @@
 							"shadow_spread": 0,
 							"shadow_ofs_x": 0,
 							"shadow_ofs_y": 0,
-							"bg_img_src": "import\\image\\icon_huabi.png",
+							"bg_img_src": "import\\image\\huabi.png",
 							"bg_img_opa": 255,
 							"bg_img_recolor": "#ffffff",
 							"bg_img_recolor_opa": 0,
@@ -3903,7 +3906,8 @@
 					"bg_img_recolor": "#ffffff",
 					"bg_img_recolor_opa": 0
 				}
-			]
+			],
+			"layerName": "screen_paint"
 		}
 	],
 	"Application": {
@@ -3982,14 +3986,14 @@
 							600
 						],
 						"default_style": false,
-						"img_path": "",
-						"color_format": "RGB565A8",
+						"img_path": "import\\image\\moutain.png",
+						"color_format": "RGB565",
 						"rotate": 0,
 						"pivot": "50,50",
 						"use_fs": false,
 						"fs_type": "flash",
-						"img_flash_path": "F:/",
-						"img_sd_path": "S:/",
+						"img_flash_path": "F:/moutain.png",
+						"img_sd_path": "S:/moutain.png",
 						"style": [
 							{
 								"part": "LV_PART_MAIN",
@@ -4897,7 +4901,7 @@
 						"visible": true,
 						"flag": [],
 						"pos": [
-							350,
+							349,
 							80
 						],
 						"size": [
@@ -7576,7 +7580,7 @@
 								"shadow_spread": 0,
 								"shadow_ofs_x": 0,
 								"shadow_ofs_y": 0,
-								"bg_img_src": "import\\image\\icon_huabi.png",
+								"bg_img_src": "import\\image\\huabi.png",
 								"bg_img_opa": 255,
 								"bg_img_recolor": "#ffffff",
 								"bg_img_recolor_opa": 0,

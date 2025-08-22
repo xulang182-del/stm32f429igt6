@@ -58,5 +58,5 @@ def process_files(config_path, file_dir=""):
 
 if __name__ == "__main__":
     config_path = "replace_code.yaml"  # 指定YAML配置文件路径
-    process_files(config_path, r"Gui\generated\\")
+    process_files(config_path, r"../Gui\generated\\")
     print("处理完成!")

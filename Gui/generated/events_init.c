@@ -8,6 +8,7 @@
 */
 
 #include "events_init.h"
+#include "usb_device.h"
 #include <stdio.h>
 #include "lvgl.h"
 
@@ -97,6 +98,7 @@ static void screen_file_btn_back_event_handler (lv_event_t *e)
     switch (code) {
     case LV_EVENT_CLICKED:
     {
+        MX_USB_DEVICE_DeInit();
         ui_load_scr_animation(&guider_ui, &guider_ui.screen, guider_ui.screen_del, &guider_ui.screen_file_del, setup_scr_screen, LV_SCR_LOAD_ANIM_NONE, 200, 200, true, true);
         break;
     }

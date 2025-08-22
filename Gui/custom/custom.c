@@ -24,7 +24,11 @@ extern lv_ui *ui;
 /*********************
  *      DEFINES
  *********************/
-
+#if 0
+#define custom_log(...) printf(__VA_ARGS__)
+#else
+#define custom_log(...)
+#endif
 /**********************
  *      TYPEDEFS
  **********************/
@@ -54,7 +58,7 @@ void image_table_init() {
 lv_img_dsc_t *get_image_desc(const char *name) {
     for (int i = 0; i < MAX_IMAGES; i++) {
         if (strcmp(image_table[i].name, name) == 0) {
-            printf("get_image_desc: %s\r\n", name);
+            custom_log("exist get_image_desc: %s\r\n", name);
             return &image_table[i].desc;
         }
     }
@@ -64,11 +68,29 @@ lv_img_dsc_t *get_image_desc(const char *name) {
     FIL fil;
     UINT bytes_read;
     if (f_open(&fil, path, FA_READ) != FR_OK) {
-        printf("File not found: %s\r\n", path);
+        custom_log("File not found: %s\r\n", path);
         return NULL;
     }
 
-    uint32_t size = f_size(&fil);
+    uint32_t size = f_size(&fil) - 5;
+    uint8_t data[4];
+
+    uint8_t type;
+    f_read(&fil, &type, 1, &bytes_read);
+    lv_color_format_t cf;
+    if (type == 1) {
+        cf = LV_COLOR_FORMAT_RGB565A8;
+    } else if (type == 0) {
+        cf = LV_COLOR_FORMAT_RGB565;
+    } else if (type == 2) {
+        cf = LV_COLOR_FORMAT_ARGB8565;
+    }
+
+    f_read(&fil, data, 4, &bytes_read);
+    uint16_t width, height;
+    width  = data[1] | (data[0] << 8);
+    height = data[3] | (data[2] << 8);
+    custom_log("type: %d, width: %d, height: %d, size: %d\r\n", type, width, height, size);
     f_read(&fil, (void *)current_sdram_addr, size, &bytes_read);
     f_close(&fil);
 
@@ -76,16 +98,15 @@ lv_img_dsc_t *get_image_desc(const char *name) {
         if (image_table[i].name[0] == '\0') {
             strncpy(image_table[i].name, name, sizeof(image_table[i].name));
             image_table[i].sdram_addr = current_sdram_addr;
-            image_table[i].desc =
-                (lv_img_dsc_t){.header    = {.w = 1024, .h = 600, .cf = LV_COLOR_FORMAT_RGB565},
-                               .data_size = size,
-                               .data      = (uint8_t *)current_sdram_addr};
+            image_table[i].desc = (lv_img_dsc_t){.header    = {.w = width, .h = height, .cf = cf},
+                                                 .data_size = size,
+                                                 .data      = (uint8_t *)current_sdram_addr};
             current_sdram_addr += (size + 3) & ~3;
-            printf("get_image_desc: %s\r\n", name);
+            custom_log("get_image_desc: %s\r\n", name);
             return &image_table[i].desc;
         }
     }
-    printf("not found \r\n");
+    custom_log("not found \r\n");
     return NULL;
 }
 

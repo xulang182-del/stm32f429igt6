@@ -451,7 +451,6 @@ void gt911_i2c_scan(void) {
 
     if (!found) {
         printf("No I2C devices found\r\n");
-        
     }
 }
 
@@ -462,7 +461,6 @@ void touch_test() {
     gt911_gpio_init();
     gt911_i2c_scan();
     gt911_init();
-    
 
     while (1) {
         // 扫描触摸点
