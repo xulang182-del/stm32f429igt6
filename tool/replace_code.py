@@ -1,7 +1,7 @@
 import yaml
 import os
 from pathlib import Path
-
+os.chdir("./tool")
 
 def process_files(config_path, file_dir=""):
     # 加载YAML配置

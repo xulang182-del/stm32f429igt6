@@ -38,7 +38,6 @@ void gt911_gpio_init(void) {
     gpio_init.Mode = GPIO_MODE_INPUT;
     gpio_init.Pull = GPIO_PULLUP;
     HAL_GPIO_Init(T_INT_PORT, &gpio_init);
-    printf("GT911 gpio init \r\n");
 }
 
 // 初始化函数
@@ -47,7 +46,6 @@ void gt911_init(void) {
 
     // 复位触摸芯片
     gt911_reset();
-    printf("GT911 reset \r\n");
 
     // 检查触摸芯片ID
     uint8_t id[4] = {0};
@@ -56,7 +54,6 @@ void gt911_init(void) {
     while (retry--) {
         if (gt911_read_reg(GT911_PID_REG, id, 4) == 0) {
             id[4] = '\0';
-            printf("GT911 ID: %s\r\n", id);
             break;
         }
         HAL_Delay(10);
@@ -282,7 +279,7 @@ void gt911_calibrate_coordinates(gt911_touch_t *touch) {
 
 // I2C延时 (约1us)
 static void i2c_delay(void) {
-    for (volatile uint32_t i = 0; i < 40; i++)
+    for (volatile uint32_t i = 0; i < 100; i++)
         ;
 }
 

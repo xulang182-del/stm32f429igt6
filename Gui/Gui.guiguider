@@ -1580,6 +1580,18 @@
 												"is_del": true
 											}
 										}
+									},
+									{
+										"dst": "custom_code",
+										"bindCondi": "",
+										"actionList": {
+											"custom_code": {
+												"inc_c": "#include \"usb_device.h\"",
+												"code_c": "MX_USB_DEVICE_Init();",
+												"inc_py": "",
+												"code_py": ""
+											}
+										}
 									}
 								]
 							}
@@ -3927,7 +3939,7 @@
 			"keyboard_font_type": "SourceHanSerifSC_Regular",
 			"keyboard_font_size": 18
 		},
-		"default_scr": "screen_paint",
+		"default_scr": "screen",
 		"theme": "LV_THEME_MATERIAL_FLAG_LIGHT",
 		"screen": [
 			{
@@ -5179,6 +5191,18 @@
 												}
 											},
 											"dst_type": "scr"
+										},
+										{
+											"dst": "custom_code",
+											"bindCondi": "",
+											"actionList": {
+												"custom_code": {
+													"inc_c": "#include \"usb_device.h\"",
+													"code_c": "MX_USB_DEVICE_Init();",
+													"inc_py": "",
+													"code_py": ""
+												}
+											}
 										}
 									]
 								}

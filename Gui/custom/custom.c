@@ -18,6 +18,7 @@
 #include "lvgl.h"
 #include "rtc.h"
 #include "sections.h"
+#include "usb_device.h"
 #include <stdio.h>
 extern lv_ui *ui;
 
@@ -70,7 +71,7 @@ lv_img_dsc_t *get_image_desc(const char *name) {
     if (f_open(&fil, path, FA_READ) != FR_OK) {
         custom_log("File not found: %s\r\n", path);
         return NULL;
-    }
+    } 
 
     uint32_t size = f_size(&fil) - 5;
     uint8_t data[4];
@@ -118,9 +119,9 @@ extern char screen_digital_clock_1_meridiem[];
 void init_file_explorer(lv_ui *ui) {
     ui->screen_file_file_explorer = lv_file_explorer_create(ui->screen_file);
     lv_file_explorer_set_quick_access_path(ui->screen_file_file_explorer, LV_EXPLORER_FS_DIR,
-                                           "S:/");
+                                           "0:/");
     lv_file_explorer_set_quick_access_path(ui->screen_file_file_explorer, LV_EXPLORER_HOME_DIR,
-                                           "S:/lvgl_app/");
+                                           "0:/lvgl_app/");
     lv_obj_set_size(ui->screen_file_file_explorer, 1024, 550);
     lv_obj_set_pos(ui->screen_file_file_explorer, 0, 50);
 }
@@ -128,7 +129,6 @@ void init_file_explorer(lv_ui *ui) {
 void custom_screen_init(lv_ui *ui) {
     ui->g_kb_top_layer = lv_keyboard_create(ui->screen);
     lv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);
-    lv_image_set_src(ui->screen_img_3, get_image_desc("moutain"));
 }
 
 void custom_screen_serial_init(lv_ui *ui) {
@@ -136,7 +136,10 @@ void custom_screen_serial_init(lv_ui *ui) {
     lv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);
 }
 
-void custom_screen_file_init(lv_ui *ui) { init_file_explorer(ui); }
+void custom_screen_file_init(lv_ui *ui) {
+    init_file_explorer(ui);
+    MX_USB_DEVICE_Init();
+}
 
 void custom_timer(lv_timer_t *timer) {
     lv_obj_t *current_screen = lv_scr_act();

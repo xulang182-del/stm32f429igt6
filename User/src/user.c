@@ -16,6 +16,7 @@ int main() {
     WS2812_init();
     DS18B20_init();
     aht10_init();
+    // MX_USB_DEVICE_Init();
 
     lv_init();
     lv_port_disp_init();
@@ -26,6 +27,7 @@ int main() {
     setup_ui(ui);
     events_init(ui);
     custom_init(ui);
+    printf("lvgl init finished\r\n");
 
     HAL_TIM_Base_Start_IT(&htim6);
     HAL_UART_Receive_DMA(&huart1, (uint8_t *)rx_buff, 1);

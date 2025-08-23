@@ -16,7 +16,7 @@ extern "C" {
 
 #include "gui_guider.h"
 #include "string.h"
-#define LV_IMG_PATH "S:/lvgl_app/images/"
+#define LV_IMG_PATH "0:/lvgl_app/images/"
 
 typedef struct {
     lv_img_dsc_t desc;

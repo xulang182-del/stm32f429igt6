@@ -360,7 +360,7 @@ void lv_obj_set_local_style_prop(lv_obj_t * obj, lv_style_prop_t prop, lv_style_
     if(selector == LV_PART_MAIN && lv_style_prop_has_flag(prop, LV_STYLE_PROP_FLAG_TRANSFORM)) {
         lv_obj_invalidate(obj);
     }
-
+    
     lv_style_set_prop(style, prop, value);
 
 #if LV_OBJ_STYLE_CACHE

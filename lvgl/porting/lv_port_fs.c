@@ -40,12 +40,11 @@ void lv_port_fs_init(void) {
     MX_FATFS_Init();
     BSP_SD_Init();
     fs_init();
-    printf("lv_port_fs_init\r\n");
 
     static lv_fs_drv_t fs_drv;
-    lv_fs_drv_init(&fs_drv); // LVGL v9 初始化驱动
+    lv_fs_drv_init(&fs_drv);
 
-    fs_drv.letter     = 'S';
+    fs_drv.letter     = '0';
     fs_drv.cache_size = 256;
 
     // 文件操作回调
@@ -70,7 +69,7 @@ void lv_port_fs_init(void) {
 static void fs_init(void) {
     FRESULT res = f_mount(&fs, "0:", 1);
     if (res != FR_OK) {
-        printf("SD card mount failed! Error: %d\r\n", res);
+        LV_LOG_ERROR("SD card mount failed! Error: %d\r\n", res);
     } else {
         printf("SD card mounted successfully\r\n");
     }
@@ -89,28 +88,30 @@ static char *convert_path(const char *path) {
     }
     return new_path;
 }
-
+#include "string.h"
 static void *fs_open(lv_fs_drv_t *drv, const char *path, lv_fs_mode_t mode) {
     LV_UNUSED(drv);
 
-    FIL *file = malloc(sizeof(FIL));
-    if (file == NULL) {
-        printf("malloc for FIL failed\r\n");
-        return NULL;
+    char actual_path[LV_FS_MAX_PATH_LENGTH];
+    snprintf(actual_path, sizeof(actual_path), "0:/%s", path + 1);
+    BYTE fatfs_mode = 0;
+    if (mode & LV_FS_MODE_RD) fatfs_mode |= FA_READ;
+    if (mode & LV_FS_MODE_WR) {
+        fatfs_mode |= FA_WRITE;
+        fatfs_mode |= FA_OPEN_ALWAYS; 
     }
 
-    char *actual_path = convert_path(path);
-    BYTE fatfs_mode   = 0;
-
-    if (mode & LV_FS_MODE_RD) fatfs_mode |= FA_READ;
-    if (mode & LV_FS_MODE_WR) fatfs_mode |= FA_WRITE | FA_CREATE_ALWAYS;
+    FIL *file = malloc(sizeof(FIL));
+    if (file == NULL) {
+        LV_LOG_ERROR("FIL alloc failed");
+        return (void *)(-1);
+    }
 
     FRESULT res = f_open(file, actual_path, fatfs_mode);
-
     if (res != FR_OK) {
-        printf("f_open(%s) failed: %d\r\n", actual_path, res);
+        LV_LOG_ERROR("f_open(%s) failed: %d", actual_path, res);
         free(file);
-        return NULL;
+        return (void *)(-1);
     }
 
     return file;
@@ -190,7 +191,7 @@ static void *fs_dir_open(lv_fs_drv_t *drv, const char *path) {
 
     DIR *dir = malloc(sizeof(DIR));
     if (dir == NULL) {
-        printf("malloc for DIR failed\r\n");
+        LV_LOG_ERROR("malloc for DIR failed\r\n");
         return NULL;
     }
 
@@ -198,7 +199,7 @@ static void *fs_dir_open(lv_fs_drv_t *drv, const char *path) {
     FRESULT res       = f_opendir(dir, actual_path);
 
     if (res != FR_OK) {
-        printf("f_opendir(%s) failed: %d\r\n", actual_path, res);
+        LV_LOG_ERROR("f_opendir(%s) failed: %d\r\n", actual_path, res);
         free(dir);
         return NULL;
     }

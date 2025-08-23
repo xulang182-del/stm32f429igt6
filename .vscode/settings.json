@@ -89,6 +89,8 @@
         "compare": "cpp",
         "ranges": "cpp",
         "cstdint": "c",
-        "usb_device.h": "c"
+        "usb_device.h": "c",
+        "memory_resource": "c",
+        "sstream": "c"
     }
 }
