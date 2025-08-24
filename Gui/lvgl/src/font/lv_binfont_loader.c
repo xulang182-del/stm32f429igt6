@@ -13,6 +13,11 @@
 #include "../stdlib/lv_string.h"
 #include "lv_font_fmt_txt_private.h"
 
+#if 0
+#define custom_log(...) printf(__VA_ARGS__)
+#else
+#define custom_log(...)
+#endif
 /**********************
  *      TYPEDEFS
  **********************/
@@ -77,6 +82,17 @@ static unsigned int read_bits(bit_iterator_t *it, int n_bits, lv_fs_res_t *res);
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
+#include "sections.h"
+#include "stdio.h"
+extern uint32_t current_sdram_addr;
+void *sdram_alloc(size_t size) {
+    size       = (size + 3) & ~3;
+    void *addr = (void *)current_sdram_addr;
+    current_sdram_addr += size;
+    custom_log("alloc sdram addr: %x, size: %d\r\n", addr, size);
+    return addr;
+}
+
 #include "ff.h"
 lv_font_t *lv_binfont_create(const char *path) {
     LV_ASSERT_NULL(path);
@@ -103,7 +119,7 @@ lv_font_t *lv_binfont_create(const char *path) {
     }
 
     lv_fs_close(&file);
-
+    custom_log("lvgl_load_font %s finished\r\n", path);
     return font;
 }
 
@@ -207,7 +223,7 @@ static int read_label(lv_fs_file_t *fp, int start, const char *label) {
         return -1;
     }
     buf[4] = '\0';
-    printf("read buffer: %s, size: %d\r\n", buf, sizeof(buf));
+    custom_log("read buffer: %s, size: %d\r\n", buf, sizeof(buf));
 
     return length;
 }
@@ -315,8 +331,8 @@ static int32_t load_glyph(lv_fs_file_t *fp, lv_font_fmt_txt_dsc_t *font_dsc, uin
         return -1;
     }
 
-    lv_font_fmt_txt_glyph_dsc_t *glyph_dsc =
-        (lv_font_fmt_txt_glyph_dsc_t *)lv_malloc(loca_count * sizeof(lv_font_fmt_txt_glyph_dsc_t));
+    lv_font_fmt_txt_glyph_dsc_t *glyph_dsc = (lv_font_fmt_txt_glyph_dsc_t *)sdram_alloc(
+        loca_count * sizeof(lv_font_fmt_txt_glyph_dsc_t));
 
     lv_memset(glyph_dsc, 0, loca_count * sizeof(lv_font_fmt_txt_glyph_dsc_t));
 
@@ -385,7 +401,7 @@ static int32_t load_glyph(lv_fs_file_t *fp, lv_font_fmt_txt_dsc_t *font_dsc, uin
         }
     }
 
-    uint8_t *glyph_bmp = (uint8_t *)lv_malloc(sizeof(uint8_t) * cur_bmp_size);
+    uint8_t *glyph_bmp = (uint8_t *)sdram_alloc(cur_bmp_size);
 
     font_dsc->glyph_bitmap = glyph_bmp;
 
@@ -450,6 +466,7 @@ static int32_t load_glyph(lv_fs_file_t *fp, lv_font_fmt_txt_dsc_t *font_dsc, uin
  * `lv_binfont_destroy` will assume that all non-null pointers are allocated and
  * should be freed.
  */
+
 static bool lvgl_load_font(lv_fs_file_t *fp, lv_font_t *font) {
     lv_font_fmt_txt_dsc_t *font_dsc =
         (lv_font_fmt_txt_dsc_t *)lv_malloc(sizeof(lv_font_fmt_txt_dsc_t));
@@ -464,7 +481,7 @@ static bool lvgl_load_font(lv_fs_file_t *fp, lv_font_t *font) {
         LV_LOG_ERROR("Failed to read font header header_length\r\n");
         return false;
     } else {
-        printf("header_length: %d\r\n", header_length);
+        custom_log("header_length: %d\r\n", header_length);
     }
 
     font_header_bin_t font_header;
@@ -492,7 +509,7 @@ static bool lvgl_load_font(lv_fs_file_t *fp, lv_font_t *font) {
         LV_LOG_ERROR("Failed to load cmaps\r\n");
         return false;
     } else {
-        printf("cmaps length: %d\r\n", cmaps_length);
+        custom_log("cmaps length: %d\r\n", cmaps_length);
     }
 
     /*loca*/
@@ -502,7 +519,7 @@ static bool lvgl_load_font(lv_fs_file_t *fp, lv_font_t *font) {
         LV_LOG_ERROR("Failed to load loca length\r\n");
         return false;
     } else {
-        printf("loca length: %d\r\n", loca_length);
+        custom_log("loca length: %d\r\n", loca_length);
     }
 
     uint32_t loca_count;
@@ -510,7 +527,7 @@ static bool lvgl_load_font(lv_fs_file_t *fp, lv_font_t *font) {
         LV_LOG_ERROR("Failed to load loca count\r\n");
         return false;
     } else {
-        printf("loca count: %d\r\n", loca_count);
+        custom_log("loca count: %d\r\n", loca_count);
     }
 
     bool failed            = false;
@@ -538,10 +555,10 @@ static bool lvgl_load_font(lv_fs_file_t *fp, lv_font_t *font) {
 
     if (failed) {
         LV_LOG_ERROR("Failed to load glyph_offset\r\n");
-        lv_free(glyph_offset);
+        // lv_free(glyph_offset);
         return false;
     } else {
-        printf("success to load glyph_offset\r\n");
+        custom_log("success to load glyph_offset\r\n");
     }
 
     /*glyph*/
@@ -555,12 +572,12 @@ static bool lvgl_load_font(lv_fs_file_t *fp, lv_font_t *font) {
         LV_LOG_ERROR("Failed to load glyph length\r\n");
         return false;
     } else {
-        printf("glyph_length %d\r\n", glyph_length);
+        custom_log("glyph_length %d\r\n", glyph_length);
     }
 
     /*kerning*/
     if (font_header.tables_count < 4) {
-        printf("no kerning\r\n");
+        custom_log("no kerning\r\n");
         font_dsc->kern_dsc     = NULL;
         font_dsc->kern_classes = 0;
         font_dsc->kern_scale   = 0;
@@ -576,9 +593,9 @@ static bool lvgl_load_font(lv_fs_file_t *fp, lv_font_t *font) {
 
 int32_t load_kern(lv_fs_file_t *fp, lv_font_fmt_txt_dsc_t *font_dsc, uint8_t format,
                   uint32_t start) {
-    printf("load_kern\r\n");
+    custom_log("load_kern\r\n");
     int32_t kern_length = read_label(fp, start, "kern");
-    printf("kern length: %d\r\n", kern_length);
+    custom_log("kern length: %d\r\n", kern_length);
     if (kern_length < 0) {
         return -1;
     }
@@ -587,10 +604,10 @@ int32_t load_kern(lv_fs_file_t *fp, lv_font_fmt_txt_dsc_t *font_dsc, uint8_t for
     int32_t padding;
     if (lv_fs_read(fp, &kern_format_type, sizeof(uint8_t), NULL) != LV_FS_RES_OK ||
         lv_fs_read(fp, &padding, 3 * sizeof(uint8_t), NULL) != LV_FS_RES_OK) {
-        printf("Failed to load kern format type\r\n");
+        custom_log("Failed to load kern format type\r\n");
         return -1;
     }
-    printf("kern format type: %d\r\n", kern_format_type);
+    custom_log("kern format type: %d\r\n", kern_format_type);
     if (0 == kern_format_type) { /*sorted pairs*/
         lv_font_fmt_txt_kern_pair_t *kern_pair = lv_malloc(sizeof(lv_font_fmt_txt_kern_pair_t));
 
@@ -632,8 +649,8 @@ int32_t load_kern(lv_fs_file_t *fp, lv_font_fmt_txt_dsc_t *font_dsc, uint8_t for
             lv_malloc(sizeof(lv_font_fmt_txt_kern_classes_t));
 
         lv_memset(kern_classes, 0, sizeof(lv_font_fmt_txt_kern_classes_t));
-        printf("sizeof(lv_font_fmt_txt_kern_classes_t) %d\r\n",
-               sizeof(lv_font_fmt_txt_kern_classes_t));
+        custom_log("sizeof(lv_font_fmt_txt_kern_classes_t) %d\r\n",
+                   sizeof(lv_font_fmt_txt_kern_classes_t));
         font_dsc->kern_dsc     = kern_classes;
         font_dsc->kern_classes = 1;
 
@@ -644,17 +661,17 @@ int32_t load_kern(lv_fs_file_t *fp, lv_font_fmt_txt_dsc_t *font_dsc, uint8_t for
         if (lv_fs_read(fp, &kern_class_mapping_length, sizeof(uint16_t), NULL) != LV_FS_RES_OK ||
             lv_fs_read(fp, &kern_table_rows, sizeof(uint8_t), NULL) != LV_FS_RES_OK ||
             lv_fs_read(fp, &kern_table_cols, sizeof(uint8_t), NULL) != LV_FS_RES_OK) {
-            printf("Failed to load kern class mapping length\r\n");
+            custom_log("Failed to load kern class mapping length\r\n");
             return -1;
         }
-        printf("kern_class_mapping_length, kern_table_rows, kern_table_cols %d %d %d\r\n",
-               kern_class_mapping_length, kern_table_rows, kern_table_cols);
+        custom_log("kern_class_mapping_length, kern_table_rows, kern_table_cols %d %d %d\r\n",
+                   kern_class_mapping_length, kern_table_rows, kern_table_cols);
 
         int kern_values_length = sizeof(int8_t) * kern_table_rows * kern_table_cols;
-        printf("kern_values_length %d\r\n", kern_values_length);
-        uint8_t *kern_left  = lv_malloc(kern_class_mapping_length);
-        uint8_t *kern_right = lv_malloc(kern_class_mapping_length);
-        int8_t *kern_values = lv_malloc(kern_values_length);
+        custom_log("kern_values_length %d\r\n", kern_values_length);
+        uint8_t *kern_left  = sdram_alloc(kern_class_mapping_length);
+        uint8_t *kern_right = sdram_alloc(kern_class_mapping_length);
+        int8_t *kern_values = sdram_alloc(kern_values_length);
 
         kern_classes->left_class_mapping  = kern_left;
         kern_classes->right_class_mapping = kern_right;
@@ -664,10 +681,10 @@ int32_t load_kern(lv_fs_file_t *fp, lv_font_fmt_txt_dsc_t *font_dsc, uint8_t for
         if (lv_fs_read(fp, kern_left, kern_class_mapping_length, NULL) != LV_FS_RES_OK ||
             lv_fs_read(fp, kern_right, kern_class_mapping_length, NULL) != LV_FS_RES_OK ||
             lv_fs_read(fp, kern_values, kern_values_length, NULL) != LV_FS_RES_OK) {
-            printf("Failed to load kern class mapping\r\n");
+            custom_log("Failed to load kern class mapping\r\n");
             return -1;
         } else {
-            printf("Loaded kern class mapping\r\n");
+            custom_log("Loaded kern class mapping\r\n");
         }
     } else {
         LV_LOG_ERROR("Unknown kern_format_type: %d", kern_format_type);

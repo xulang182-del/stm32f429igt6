@@ -49,12 +49,37 @@ extern lv_ui *ui;
 #define MAX_IMAGES 20
 
 static ImageEntry image_table[MAX_IMAGES];
-static uint32_t current_sdram_addr = IMG_CACHE_ADDR;
+uint32_t current_sdram_addr = IMG_CACHE_ADDR;
 
-void image_table_init() {
-    memset(image_table, 0, sizeof(image_table));
-    current_sdram_addr = IMG_CACHE_ADDR;
+lv_font_t *montserratMedium_12;
+lv_font_t *montserratMedium_16;
+lv_font_t *montserratMedium_18;
+
+lv_font_t *load_bin_font_to_sdram(char *path) {
+    FIL fil;
+    if (f_open(&fil, path, FA_READ) != FR_OK) {
+        printf("File not found: %s\r\n", path);
+    };
+
+    uint8_t *data_addr = (uint8_t *)current_sdram_addr;
+    uint32_t size      = f_size(&fil);
+    current_sdram_addr += (size + 3) & ~3;
+    UINT bytes_read = 0;
+    FRESULT res     = f_read(&fil, data_addr, size, &bytes_read);
+    if (res != FR_OK) {
+        printf("read font file error code %d, size: %d\r\n", res, size);
+    }
+    f_close(&fil);
+    return lv_binfont_create_from_buffer(data_addr, size);
 }
+
+void load_font() {
+    montserratMedium_16 = load_bin_font_to_sdram("0:/lvgl_app/fonts/montserratMedium_16.bin");
+    montserratMedium_12 = load_bin_font_to_sdram("0:/lvgl_app/fonts/montserratMedium_12.bin");
+    montserratMedium_18 = load_bin_font_to_sdram("0:/lvgl_app/fonts/montserratMedium_18.bin");
+}
+
+void image_table_init() { memset(image_table, 0, sizeof(image_table)); }
 
 lv_img_dsc_t *get_image_desc(const char *name) {
     for (int i = 0; i < MAX_IMAGES; i++) {
@@ -71,7 +96,7 @@ lv_img_dsc_t *get_image_desc(const char *name) {
     if (f_open(&fil, path, FA_READ) != FR_OK) {
         custom_log("File not found: %s\r\n", path);
         return NULL;
-    } 
+    }
 
     uint32_t size = f_size(&fil) - 5;
     uint8_t data[4];
@@ -138,6 +163,7 @@ void custom_screen_serial_init(lv_ui *ui) {
 
 void custom_screen_file_init(lv_ui *ui) {
     init_file_explorer(ui);
+    usb_reset();
     MX_USB_DEVICE_Init();
 }
 

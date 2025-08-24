@@ -45,7 +45,7 @@ void setup_scr_screen_serial(lv_ui *ui)
     lv_obj_set_style_radius(ui->screen_serial_btn_clear, 5, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_shadow_width(ui->screen_serial_btn_clear, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_color(ui->screen_serial_btn_clear, lv_color_hex(0xffffff), LV_PART_MAIN|LV_STATE_DEFAULT);
-    lv_obj_set_style_text_font(ui->screen_serial_btn_clear, &lv_font_montserratMedium_16, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui->screen_serial_btn_clear, montserratMedium_16, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui->screen_serial_btn_clear, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_align(ui->screen_serial_btn_clear, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN|LV_STATE_DEFAULT);
 
@@ -68,7 +68,7 @@ void setup_scr_screen_serial(lv_ui *ui)
     lv_obj_set_style_radius(ui->screen_serial_btn_paste, 5, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_shadow_width(ui->screen_serial_btn_paste, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_color(ui->screen_serial_btn_paste, lv_color_hex(0xffffff), LV_PART_MAIN|LV_STATE_DEFAULT);
-    lv_obj_set_style_text_font(ui->screen_serial_btn_paste, &lv_font_montserratMedium_16, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui->screen_serial_btn_paste, montserratMedium_16, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui->screen_serial_btn_paste, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_align(ui->screen_serial_btn_paste, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN|LV_STATE_DEFAULT);
 
@@ -90,7 +90,7 @@ void setup_scr_screen_serial(lv_ui *ui)
 
     //Write style for screen_serial_ta_receive, Part: LV_PART_MAIN, State: LV_STATE_DEFAULT.
     lv_obj_set_style_text_color(ui->screen_serial_ta_receive, lv_color_hex(0x000000), LV_PART_MAIN|LV_STATE_DEFAULT);
-    lv_obj_set_style_text_font(ui->screen_serial_ta_receive, &lv_font_montserratMedium_12, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui->screen_serial_ta_receive, montserratMedium_16, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui->screen_serial_ta_receive, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_letter_space(ui->screen_serial_ta_receive, 2, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_align(ui->screen_serial_ta_receive, LV_TEXT_ALIGN_LEFT, LV_PART_MAIN|LV_STATE_DEFAULT);
@@ -121,7 +121,7 @@ void setup_scr_screen_serial(lv_ui *ui)
 
     //Write style for screen_serial_ddlist_baudrate, Part: LV_PART_MAIN, State: LV_STATE_DEFAULT.
     lv_obj_set_style_text_color(ui->screen_serial_ddlist_baudrate, lv_color_hex(0x0D3055), LV_PART_MAIN|LV_STATE_DEFAULT);
-    lv_obj_set_style_text_font(ui->screen_serial_ddlist_baudrate, &lv_font_montserratMedium_12, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui->screen_serial_ddlist_baudrate, montserratMedium_16, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui->screen_serial_ddlist_baudrate, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_border_width(ui->screen_serial_ddlist_baudrate, 1, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_border_opa(ui->screen_serial_ddlist_baudrate, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
@@ -156,7 +156,7 @@ void setup_scr_screen_serial(lv_ui *ui)
 
     lv_style_set_max_height(&style_screen_serial_ddlist_baudrate_extra_list_main_default, 90);
     lv_style_set_text_color(&style_screen_serial_ddlist_baudrate_extra_list_main_default, lv_color_hex(0x0D3055));
-    lv_style_set_text_font(&style_screen_serial_ddlist_baudrate_extra_list_main_default, &lv_font_montserratMedium_12);
+    lv_style_set_text_font(&style_screen_serial_ddlist_baudrate_extra_list_main_default, montserratMedium_16);
     lv_style_set_text_opa(&style_screen_serial_ddlist_baudrate_extra_list_main_default, 255);
     lv_style_set_border_width(&style_screen_serial_ddlist_baudrate_extra_list_main_default, 1);
     lv_style_set_border_opa(&style_screen_serial_ddlist_baudrate_extra_list_main_default, 255);
@@ -196,7 +196,7 @@ void setup_scr_screen_serial(lv_ui *ui)
 
     //Write style for screen_serial_ta_send, Part: LV_PART_MAIN, State: LV_STATE_DEFAULT.
     lv_obj_set_style_text_color(ui->screen_serial_ta_send, lv_color_hex(0x000000), LV_PART_MAIN|LV_STATE_DEFAULT);
-    lv_obj_set_style_text_font(ui->screen_serial_ta_send, &lv_font_montserratMedium_12, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui->screen_serial_ta_send, montserratMedium_16, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui->screen_serial_ta_send, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_letter_space(ui->screen_serial_ta_send, 2, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_align(ui->screen_serial_ta_send, LV_TEXT_ALIGN_LEFT, LV_PART_MAIN|LV_STATE_DEFAULT);
@@ -238,7 +238,7 @@ void setup_scr_screen_serial(lv_ui *ui)
     lv_obj_set_style_radius(ui->screen_serial_btn_back, 5, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_shadow_width(ui->screen_serial_btn_back, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_color(ui->screen_serial_btn_back, lv_color_hex(0xffffff), LV_PART_MAIN|LV_STATE_DEFAULT);
-    lv_obj_set_style_text_font(ui->screen_serial_btn_back, &lv_font_montserratMedium_16, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui->screen_serial_btn_back, montserratMedium_16, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui->screen_serial_btn_back, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_align(ui->screen_serial_btn_back, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN|LV_STATE_DEFAULT);
 
@@ -261,7 +261,7 @@ void setup_scr_screen_serial(lv_ui *ui)
     lv_obj_set_style_radius(ui->screen_serial_btn_send, 5, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_shadow_width(ui->screen_serial_btn_send, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_color(ui->screen_serial_btn_send, lv_color_hex(0xffffff), LV_PART_MAIN|LV_STATE_DEFAULT);
-    lv_obj_set_style_text_font(ui->screen_serial_btn_send, &lv_font_montserratMedium_16, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui->screen_serial_btn_send, montserratMedium_16, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui->screen_serial_btn_send, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_align(ui->screen_serial_btn_send, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN|LV_STATE_DEFAULT);
 
@@ -273,7 +273,7 @@ void setup_scr_screen_serial(lv_ui *ui)
 
     //Write style for screen_serial_ddlist_com, Part: LV_PART_MAIN, State: LV_STATE_DEFAULT.
     lv_obj_set_style_text_color(ui->screen_serial_ddlist_com, lv_color_hex(0x0D3055), LV_PART_MAIN|LV_STATE_DEFAULT);
-    lv_obj_set_style_text_font(ui->screen_serial_ddlist_com, &lv_font_montserratMedium_12, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui->screen_serial_ddlist_com, montserratMedium_16, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui->screen_serial_ddlist_com, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_border_width(ui->screen_serial_ddlist_com, 1, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_border_opa(ui->screen_serial_ddlist_com, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
@@ -308,7 +308,7 @@ void setup_scr_screen_serial(lv_ui *ui)
 
     lv_style_set_max_height(&style_screen_serial_ddlist_com_extra_list_main_default, 90);
     lv_style_set_text_color(&style_screen_serial_ddlist_com_extra_list_main_default, lv_color_hex(0x0D3055));
-    lv_style_set_text_font(&style_screen_serial_ddlist_com_extra_list_main_default, &lv_font_montserratMedium_12);
+    lv_style_set_text_font(&style_screen_serial_ddlist_com_extra_list_main_default, montserratMedium_16);
     lv_style_set_text_opa(&style_screen_serial_ddlist_com_extra_list_main_default, 255);
     lv_style_set_border_width(&style_screen_serial_ddlist_com_extra_list_main_default, 1);
     lv_style_set_border_opa(&style_screen_serial_ddlist_com_extra_list_main_default, 255);

@@ -33,6 +33,9 @@ typedef struct {
 } lv_img_header_t;
 
 extern const char *image_paths[];
+extern lv_font_t *montserratMedium_12;
+extern lv_font_t *montserratMedium_16;
+extern lv_font_t *montserratMedium_18;
 
 void custom_init(lv_ui *ui);
 void init_file_explorer(lv_ui *ui);
@@ -42,4 +45,5 @@ void custom_screen_file_init(lv_ui *ui);
 void custom_screen_paint_init(lv_ui *ui);
 void image_table_init();
 lv_img_dsc_t *get_image_desc(const char *name);
+void load_font();
 #endif /* EVENT_CB_H_ */

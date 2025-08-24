@@ -1,6 +1,7 @@
 #include "user.h"
 char rx_buff[1] = {0};
 
+
 int main() {
     HAL_Init();
     SystemClock_Config();
@@ -8,6 +9,7 @@ int main() {
     MX_DMA_Init();
     MX_USART1_UART_Init();
     printf("printf test\r\n");
+    usb_reset();
     MX_TIM6_Init();
     MX_GPIO_Init();
     MX_FMC_Init();
@@ -16,13 +18,13 @@ int main() {
     WS2812_init();
     DS18B20_init();
     aht10_init();
-    // MX_USB_DEVICE_Init();
 
     lv_init();
     lv_port_disp_init();
     lv_port_indev_init();
     lv_port_fs_init();
 
+    load_font();
     gui_init();
     setup_ui(ui);
     events_init(ui);

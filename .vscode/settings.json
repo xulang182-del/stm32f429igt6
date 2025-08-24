@@ -91,6 +91,9 @@
         "cstdint": "c",
         "usb_device.h": "c",
         "memory_resource": "c",
-        "sstream": "c"
+        "sstream": "c",
+        "bitset": "c",
+        "string_view": "c",
+        "initializer_list": "c"
     }
 }
