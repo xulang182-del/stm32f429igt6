@@ -1,6 +1,7 @@
 import yaml
 import os
 from pathlib import Path
+from img_convert.c_img_convert import process
 os.chdir("./tool")
 
 def process_files(config_path, file_dir=""):
@@ -58,5 +59,9 @@ def process_files(config_path, file_dir=""):
 
 if __name__ == "__main__":
     config_path = "replace_code.yaml"  # 指定YAML配置文件路径
-    process_files(config_path, r"../Gui\generated\\")
+    print(os.path.abspath("."))
+    process_files(config_path, r"..\Gui\generated\\")
+    os.chdir("..")
+    process()
     print("处理完成!")
+    

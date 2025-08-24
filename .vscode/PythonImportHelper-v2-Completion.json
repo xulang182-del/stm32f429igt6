@@ -112,6 +112,14 @@
         "documentation": {}
     },
     {
+        "label": "process",
+        "importPath": "img_convert.c_img_convert",
+        "description": "img_convert.c_img_convert",
+        "isExtraImport": true,
+        "detail": "img_convert.c_img_convert",
+        "documentation": {}
+    },
+    {
         "label": "process_file_img",
         "kind": 2,
         "importPath": "tool.img_convert.c_img_convert",
@@ -126,6 +134,15 @@
         "importPath": "tool.img_convert.c_img_convert",
         "description": "tool.img_convert.c_img_convert",
         "peekOfCode": "def process_file_screen(file_path):\n    print(\"process file:\", file_path)\n    with open(file_path, \"r\") as fp:\n        content = fp.read()\n    pattern = r\"_src\\(ui->\\w*, &\\w* *.*\\);\"\n    res = re.findall(pattern, content)\n    if not res:\n        print(\"not found _src\")\n        return\n    print(res)",
+        "detail": "tool.img_convert.c_img_convert",
+        "documentation": {}
+    },
+    {
+        "label": "process",
+        "kind": 2,
+        "importPath": "tool.img_convert.c_img_convert",
+        "description": "tool.img_convert.c_img_convert",
+        "peekOfCode": "def process():\n    for f in os.listdir(img_dir):\n        if not f.endswith(\".c\"): continue\n        process_file_img(os.path.join(img_dir, f))\n    for file_name in os.listdir(screen_dir):\n        if not file_name.startswith(\"setup_scr_screen\"): continue\n        process_file_screen(os.path.join(screen_dir, file_name))\nif __name__ == \"__main__\":\n    process()",
         "detail": "tool.img_convert.c_img_convert",
         "documentation": {}
     },

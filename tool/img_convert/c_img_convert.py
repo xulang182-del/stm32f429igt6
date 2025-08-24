@@ -86,10 +86,15 @@ def process_file_screen(file_path):
     with open(file_path, "w") as fp:
         fp.write(content)
 
-for f in os.listdir(img_dir):
-    if not f.endswith(".c"): continue
-    process_file_img(os.path.join(img_dir, f))
+def process():
+    for f in os.listdir(img_dir):
+        if not f.endswith(".c"): continue
+        process_file_img(os.path.join(img_dir, f))
 
-for file_name in os.listdir(screen_dir):
-    if not file_name.startswith("setup_scr_screen"): continue
-    process_file_screen(os.path.join(screen_dir, file_name))
+    for file_name in os.listdir(screen_dir):
+        if not file_name.startswith("setup_scr_screen"): continue
+        process_file_screen(os.path.join(screen_dir, file_name))
+
+if __name__ == "__main__":
+    process()
+    

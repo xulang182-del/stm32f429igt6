@@ -3,13 +3,13 @@
 	"version": "1.9.0-GA",
 	"lvglVersion": "v9",
 	"projectSettings": {
-		"board_radius": 0,
+		"board_radius": 2,
 		"keyBoard": {
-			"display_kb": false,
+			"display_kb": true,
 			"chinese_input": false,
 			"chinese_library": "mini",
 			"keyboard_font_type": "SourceHanSerifSC_Regular",
-			"keyboard_font_size": 18
+			"keyboard_font_size": 16
 		},
 		"resolution": {
 			"width": "1024",
@@ -1578,18 +1578,6 @@
 												"anim_type": "LV_SCR_LOAD_ANIM_NONE",
 												"is_clean": true,
 												"is_del": true
-											}
-										}
-									},
-									{
-										"dst": "custom_code",
-										"bindCondi": "",
-										"actionList": {
-											"custom_code": {
-												"inc_c": "#include \"usb_device.h\"",
-												"code_c": "MX_USB_DEVICE_Init();",
-												"inc_py": "",
-												"code_py": ""
 											}
 										}
 									}
@@ -3933,11 +3921,11 @@
 		},
 		"version": "test_v1",
 		"keyBoard": {
-			"display_kb": false,
+			"display_kb": true,
 			"chinese_input": false,
 			"chinese_library": "mini",
 			"keyboard_font_type": "SourceHanSerifSC_Regular",
-			"keyboard_font_size": 18
+			"keyboard_font_size": 16
 		},
 		"default_scr": "screen",
 		"theme": "LV_THEME_MATERIAL_FLAG_LIGHT",
@@ -5191,18 +5179,6 @@
 												}
 											},
 											"dst_type": "scr"
-										},
-										{
-											"dst": "custom_code",
-											"bindCondi": "",
-											"actionList": {
-												"custom_code": {
-													"inc_c": "#include \"usb_device.h\"",
-													"code_c": "MX_USB_DEVICE_Init();",
-													"inc_py": "",
-													"code_py": ""
-												}
-											}
 										}
 									]
 								}
