@@ -17,11 +17,6 @@ rules:
       - after: "#if LV_USE_KEYBOARD"
         content: "    custom_screen_init(ui);"
 
-  - file: gui_guider.h
-    insertions:
-      - after: "lv_obj_t *screen;"
-        content: "    lv_obj_t *g_kb_top_layer;"
-
   - file: setup_scr_screen_paint.c
     insertions:
       - after: "The custom code of screen_paint."

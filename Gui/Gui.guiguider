@@ -8,7 +8,7 @@
 			"display_kb": true,
 			"chinese_input": false,
 			"chinese_library": "mini",
-			"keyboard_font_type": "SourceHanSerifSC_Regular",
+			"keyboard_font_type": "montserratMedium",
 			"keyboard_font_size": 16
 		},
 		"resolution": {
@@ -25,7 +25,7 @@
 		"mcuxpresso_config": {
 			"CMAKE_BUILD_TYPE": "null"
 		},
-		"Optimizations": "Balance",
+		"Optimizations": "Speed",
 		"frameBuffer_region": null
 	},
 	"boardPlatformSettings": {
@@ -1333,8 +1333,7 @@
 					"bg_img_recolor": "#ffffff",
 					"bg_img_recolor_opa": 0
 				}
-			],
-			"layerName": "screen"
+			]
 		},
 		{
 			"name": "screen_file",
@@ -1606,8 +1605,7 @@
 					"bg_img_recolor": "#ffffff",
 					"bg_img_recolor_opa": 0
 				}
-			],
-			"layerName": "screen_file"
+			]
 		},
 		{
 			"name": "screen_serial",
@@ -3075,8 +3073,7 @@
 					"bg_img_recolor": "#ffffff",
 					"bg_img_recolor_opa": 0
 				}
-			],
-			"layerName": "screen_serial"
+			]
 		},
 		{
 			"name": "screen_paint",
@@ -3906,8 +3903,7 @@
 					"bg_img_recolor": "#ffffff",
 					"bg_img_recolor_opa": 0
 				}
-			],
-			"layerName": "screen_paint"
+			]
 		}
 	],
 	"Application": {

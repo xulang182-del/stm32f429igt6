@@ -64,4 +64,3 @@ if __name__ == "__main__":
     os.chdir("..")
     process()
     print("处理完成!")
-    
