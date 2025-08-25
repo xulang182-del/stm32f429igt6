@@ -133,7 +133,6 @@ void setup_scr_screen_paint(lv_ui *ui)
     lv_obj_set_style_text_align(ui->screen_paint_btn_paint_width, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN|LV_STATE_DEFAULT);
 
     //The custom code of screen_paint.
-    custom_screen_paint_init(ui);
 
 
     //Update current screen layout.
@@ -142,3 +141,4 @@ void setup_scr_screen_paint(lv_ui *ui)
     //Init events for screen.
     events_init_screen_paint(ui);
 }
+// modified

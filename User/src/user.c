@@ -10,6 +10,7 @@ int main() {
     MX_USART1_UART_Init();
     printf("printf test\r\n");
     usb_reset();
+    
     MX_TIM6_Init();
     MX_GPIO_Init();
     MX_FMC_Init();
@@ -37,6 +38,6 @@ int main() {
     int count = 0;
     while (1) {
         lv_task_handler();
-        HAL_Delay(1);
+        delay_us(20);
     }
 }

@@ -109,7 +109,11 @@ LV_IMAGE_DECLARE(_paint_RGB565A8_64x64);
 LV_IMAGE_DECLARE(_color_RGB565A8_50x50);
 
 LV_IMAGE_DECLARE(_huabi_RGB565A8_50x50);
-#include "custom.h"
+
+LV_FONT_DECLARE(lv_font_montserratMedium_16)
+LV_FONT_DECLARE(lv_font_montserratMedium_12)
+LV_FONT_DECLARE(lv_font_montserratMedium_18)
+
 
 #ifdef __cplusplus
 }

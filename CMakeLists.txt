@@ -101,7 +101,7 @@ file(GLOB_RECURSE SOURCES
     "Drivers/*.*"
     "User/*.*"
     "Gui/lvgl/src/*.*"
-    "Gui/generated/*.*"
+    "Gui/generated/guider_customer_fonts/*.*"
     "Gui/custom/*.*"
     "lvgl/porting/*.*"
     "Middlewares/Third_Party/FatFs/*.*"
@@ -112,6 +112,10 @@ file(GLOB_RECURSE SOURCES
     "USB_DEVICE/App/*.*"
     "USB_DEVICE/Target/*.*"
 )
+
+file(GLOB Guider_FILES "Gui/generated/*.*")
+list(APPEND SOURCES ${SOURCES} ${Guider_FILES})
+list(REMOVE_DUPLICATES SOURCES)
 
 set(LINKER_SCRIPT ${CMAKE_SOURCE_DIR}/STM32F429IGTX_FLASH.ld)
 

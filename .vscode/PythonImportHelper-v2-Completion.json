@@ -112,11 +112,12 @@
         "documentation": {}
     },
     {
-        "label": "process",
-        "importPath": "img_convert.c_img_convert",
-        "description": "img_convert.c_img_convert",
+        "label": "hashlib",
+        "kind": 6,
         "isExtraImport": true,
-        "detail": "img_convert.c_img_convert",
+        "importPath": "hashlib",
+        "description": "hashlib",
+        "detail": "hashlib",
         "documentation": {}
     },
     {
@@ -133,7 +134,7 @@
         "kind": 2,
         "importPath": "tool.img_convert.c_img_convert",
         "description": "tool.img_convert.c_img_convert",
-        "peekOfCode": "def process_file_screen(file_path):\n    print(\"process file:\", file_path)\n    with open(file_path, \"r\") as fp:\n        content = fp.read()\n    pattern = r\"_src\\(ui->\\w*, &\\w* *.*\\);\"\n    res = re.findall(pattern, content)\n    if not res:\n        print(\"not found _src\")\n        return\n    print(res)",
+        "peekOfCode": "def process_file_screen(file_path):\n    print(\"process file:\", file_path)\n    with open(file_path, \"r\") as fp:\n        content = fp.read()\n    pattern = r\"_src\\(ui->\\w*, &\\w* *.*\\);\"\n    res = re.findall(pattern, content)\n    if not res:\n        print(\"not found _src\")\n        return\n    for code_line in res:",
         "detail": "tool.img_convert.c_img_convert",
         "documentation": {}
     },
@@ -142,7 +143,7 @@
         "kind": 2,
         "importPath": "tool.img_convert.c_img_convert",
         "description": "tool.img_convert.c_img_convert",
-        "peekOfCode": "def process():\n    for f in os.listdir(img_dir):\n        if not f.endswith(\".c\"): continue\n        process_file_img(os.path.join(img_dir, f))\n    for file_name in os.listdir(screen_dir):\n        if not file_name.startswith(\"setup_scr_screen\"): continue\n        process_file_screen(os.path.join(screen_dir, file_name))\nif __name__ == \"__main__\":\n    process()",
+        "peekOfCode": "def process():\n    for f in os.listdir(img_dir):\n        if not f.endswith(\".c\"): continue\n        process_file_img(os.path.join(img_dir, f))\n        os.remove(os.path.join(img_dir, f))\n    for file_name in os.listdir(screen_dir):\n        if not file_name.startswith(\"setup_scr_screen\"): continue\n        process_file_screen(os.path.join(screen_dir, file_name))\nif __name__ == \"__main__\":\n    process()",
         "detail": "tool.img_convert.c_img_convert",
         "documentation": {}
     },
@@ -435,21 +436,39 @@
         "documentation": {}
     },
     {
-        "label": "process_files",
+        "label": "init_logger",
         "kind": 2,
         "importPath": "tool.replace_code",
         "description": "tool.replace_code",
-        "peekOfCode": "def process_files(config_path, file_dir=\"\"):\n    # 加载YAML配置\n    with open(config_path, 'r') as f:\n        config = yaml.safe_load(f)\n    # 处理每条规则\n    for rule in config['rules']:\n        file_path = file_dir + rule['file']\n        # 检查文件是否存在\n        if not Path(file_path).exists():\n            print(f\"警告: 文件 {file_path} 不存在，跳过\")",
+        "peekOfCode": "def init_logger(config):\n    log_config = config.get(\"logging\", {})\n    logging.basicConfig(\n        level=getattr(logging, log_config.get(\"level\", \"INFO\")),\n        format=log_config.get(\"format\",\n                              \"%(asctime)s - %(levelname)s - %(message)s\"),\n        handlers=[\n            logging.StreamHandler(),\n            logging.FileHandler(log_config.get(\"file\", \"./tool/text_processor.log\"))\n        ])",
         "detail": "tool.replace_code",
         "documentation": {}
     },
     {
-        "label": "text",
-        "kind": 5,
-        "importPath": "tool.test",
-        "description": "tool.test",
-        "peekOfCode": "text = \"\"\"\nuint8_t _back_RGB565A8_50x42_map[] = {\n  0x00, 0x00, 0x00, 0x00, 0x00, 0x00,\n  0x7f, 0x05, 0xbb, 0x1c, 0xdd, 0x1c, 0x00, 0x00,\n  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00\n};\n\"\"\"\n# 定义正则表达式模式\npattern = r'_map\\[\\]\\s*=\\s*\\{\\s*(0x[0-9A-Fa-f]{2},\\s*)*0x[0-9A-Fa-f]{2}?\\s*\\};'\n# 使用 re.DOTALL 支持多行匹配（空白字符包括换行）",
-        "detail": "tool.test",
+        "label": "generate_op_id",
+        "kind": 2,
+        "importPath": "tool.replace_code",
+        "description": "tool.replace_code",
+        "peekOfCode": "def generate_op_id(file_path, op):\n    op_str = f\"{file_path}-{op['type']}-{op['pattern']}\"\n    return hashlib.md5(op_str.encode()).hexdigest()\ndef process_file(file_path, operations, executed_ops):\n    logger = logging.getLogger(\"TextProcessor\")\n    if not Path(file_path).exists():\n        logger.error(f\"File not found: {file_path}, current work dir: {os.getcwd()}\")\n        return False\n    try:\n        with open(file_path, 'r', encoding='utf-8') as f:",
+        "detail": "tool.replace_code",
+        "documentation": {}
+    },
+    {
+        "label": "process_file",
+        "kind": 2,
+        "importPath": "tool.replace_code",
+        "description": "tool.replace_code",
+        "peekOfCode": "def process_file(file_path, operations, executed_ops):\n    logger = logging.getLogger(\"TextProcessor\")\n    if not Path(file_path).exists():\n        logger.error(f\"File not found: {file_path}, current work dir: {os.getcwd()}\")\n        return False\n    try:\n        with open(file_path, 'r', encoding='utf-8') as f:\n            content = f.read()\n        if content.endswith(\"// modified\"):\n            logger.info(f\"Skipping modified file: {file_path}\")",
+        "detail": "tool.replace_code",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "tool.replace_code",
+        "description": "tool.replace_code",
+        "peekOfCode": "def main():\n    try:\n        with open('./tool/config.yaml', 'r') as f:\n            config = yaml.safe_load(f)\n    except Exception as e:\n        print(f\"Error loading config: {str(e)}\")\n        return\n    logger = init_logger(config)\n    logger.info(f\"current path: {os.getcwd()}\")\n    state_file = \"./tool/state.txt\"",
+        "detail": "tool.replace_code",
         "documentation": {}
     },
     {
@@ -457,16 +476,16 @@
         "kind": 5,
         "importPath": "tool.test",
         "description": "tool.test",
-        "peekOfCode": "pattern = r'_map\\[\\]\\s*=\\s*\\{\\s*(0x[0-9A-Fa-f]{2},\\s*)*0x[0-9A-Fa-f]{2}?\\s*\\};'\n# 使用 re.DOTALL 支持多行匹配（空白字符包括换行）\nmatch = re.search(pattern, text, re.DOTALL)\nif match:\n    print(\"匹配成功！\")\n    print(\"完整匹配内容：\\n\", match.group(0))  # 输出整个数组定义\n    # 提取所有十六进制元素（可选）\n    values = re.findall(r'0x[0-9A-Fa-f]{2}', match.group(0))\n    print(\"\\n提取的元素列表：\")\n    print(values[:10])  # 打印前10个元素（避免过长）",
+        "peekOfCode": "pattern = r\"U\\+\\w*\"\nres = re.findall(pattern, content)\nfor r in res:\n    print(r.replace(\"U+\", \"0x\"), end=\",\")",
         "detail": "tool.test",
         "documentation": {}
     },
     {
-        "label": "match",
+        "label": "res",
         "kind": 5,
         "importPath": "tool.test",
         "description": "tool.test",
-        "peekOfCode": "match = re.search(pattern, text, re.DOTALL)\nif match:\n    print(\"匹配成功！\")\n    print(\"完整匹配内容：\\n\", match.group(0))  # 输出整个数组定义\n    # 提取所有十六进制元素（可选）\n    values = re.findall(r'0x[0-9A-Fa-f]{2}', match.group(0))\n    print(\"\\n提取的元素列表：\")\n    print(values[:10])  # 打印前10个元素（避免过长）\nelse:\n    print(\"未匹配到数组\")",
+        "peekOfCode": "res = re.findall(pattern, content)\nfor r in res:\n    print(r.replace(\"U+\", \"0x\"), end=\",\")",
         "detail": "tool.test",
         "documentation": {}
     }

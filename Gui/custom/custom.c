@@ -48,6 +48,11 @@ extern lv_ui *ui;
 #define SDRAM_SIZE (32 * 1024 * 1024)
 #define MAX_IMAGES 20
 
+extern int screen_digital_clock_1_hour_value;
+extern int screen_digital_clock_1_min_value;
+extern int screen_digital_clock_1_sec_value;
+extern char screen_digital_clock_1_meridiem[];
+
 static ImageEntry image_table[MAX_IMAGES];
 uint32_t current_sdram_addr = IMG_CACHE_ADDR;
 
@@ -136,11 +141,6 @@ lv_img_dsc_t *get_image_desc(const char *name) {
     return NULL;
 }
 
-extern int screen_digital_clock_1_hour_value;
-extern int screen_digital_clock_1_min_value;
-extern int screen_digital_clock_1_sec_value;
-extern char screen_digital_clock_1_meridiem[];
-
 void init_file_explorer(lv_ui *ui) {
     ui->screen_file_file_explorer = lv_file_explorer_create(ui->screen_file);
     lv_file_explorer_set_quick_access_path(ui->screen_file_file_explorer, LV_EXPLORER_FS_DIR,
@@ -152,13 +152,11 @@ void init_file_explorer(lv_ui *ui) {
 }
 
 void custom_screen_init(lv_ui *ui) {
-    ui->g_kb_top_layer = lv_keyboard_create(ui->screen);
-    lv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);
+
 }
 
 void custom_screen_serial_init(lv_ui *ui) {
-    ui->g_kb_top_layer = lv_keyboard_create(ui->screen_serial);
-    lv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);
+    
 }
 
 void custom_screen_file_init(lv_ui *ui) {

@@ -1,0 +1,6 @@
+2025-08-24 17:26:39,426 - INFO - current path: D:\Program\STM32\F429\LCD_RGB./tool
+2025-08-24 17:26:39,427 - ERROR - File not found: app_config.cfg, current work dir: D:\Program\STM32\F429\LCD_RGB
+2025-08-24 17:26:39,427 - INFO - Inserted text after pattern '//\s*The custom code of screen_file.' in Gui/generated/setup_scr_screen_file.c
+2025-08-24 17:26:39,428 - INFO - Updated Gui/generated/setup_scr_screen_file.c
+2025-08-24 17:26:39,429 - INFO - Updated state with 1 new operations
+2025-08-24 17:26:39,429 - INFO - Processing completed

@@ -15,6 +15,7 @@
 #include "freemaster_client.h"
 #endif
 
+#include "custom.h"
 #include "AHT10.h"
 extern lv_ui *ui;
 #include "usart.h"
@@ -22,6 +23,26 @@ extern lv_ui *ui;
 #include "stdio.h"
 extern lv_ui *ui;
 #include "paint_board.h"
+
+static void screen_event_handler (lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    switch (code) {
+    case LV_EVENT_SCREEN_LOADED:
+    {
+        custom_screen_init(ui);
+        break;
+    }
+    case LV_EVENT_SCREEN_LOAD_START:
+    {
+        ui->g_kb_top_layer = lv_keyboard_create(ui->screen);
+        lv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);
+        break;
+    }
+    default:
+        break;
+    }
+}
 
 static void screen_digital_clock_1_event_handler (lv_event_t *e)
 {
@@ -85,10 +106,25 @@ static void screen_btn_paint_event_handler (lv_event_t *e)
 
 void events_init_screen (lv_ui *ui)
 {
+    lv_obj_add_event_cb(ui->screen, screen_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_digital_clock_1, screen_digital_clock_1_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_btn_file_browser, screen_btn_file_browser_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_btn_serial, screen_btn_serial_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_btn_paint, screen_btn_paint_event_handler, LV_EVENT_ALL, ui);
+}
+
+static void screen_file_event_handler (lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    switch (code) {
+    case LV_EVENT_SCREEN_LOADED:
+    {
+        custom_screen_file_init(ui);
+        break;
+    }
+    default:
+        break;
+    }
 }
 
 static void screen_file_btn_back_event_handler (lv_event_t *e)
@@ -107,7 +143,28 @@ static void screen_file_btn_back_event_handler (lv_event_t *e)
 
 void events_init_screen_file (lv_ui *ui)
 {
+    lv_obj_add_event_cb(ui->screen_file, screen_file_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_file_btn_back, screen_file_btn_back_event_handler, LV_EVENT_ALL, ui);
+}
+
+static void screen_serial_event_handler (lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    switch (code) {
+    case LV_EVENT_SCREEN_LOADED:
+    {
+        custom_screen_serial_init(ui);
+        break;
+    }
+    case LV_EVENT_SCREEN_LOAD_START:
+    {
+        ui->g_kb_top_layer = lv_keyboard_create(ui->screen_serial);
+        lv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);
+        break;
+    }
+    default:
+        break;
+    }
 }
 
 static void screen_serial_btn_clear_event_handler (lv_event_t *e)
@@ -184,10 +241,25 @@ static void screen_serial_btn_send_event_handler (lv_event_t *e)
 
 void events_init_screen_serial (lv_ui *ui)
 {
+    lv_obj_add_event_cb(ui->screen_serial, screen_serial_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_serial_btn_clear, screen_serial_btn_clear_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_serial_ddlist_baudrate, screen_serial_ddlist_baudrate_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_serial_btn_back, screen_serial_btn_back_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_serial_btn_send, screen_serial_btn_send_event_handler, LV_EVENT_ALL, ui);
+}
+
+static void screen_paint_event_handler (lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    switch (code) {
+    case LV_EVENT_SCREEN_LOADED:
+    {
+        custom_screen_paint_init(ui);
+        break;
+    }
+    default:
+        break;
+    }
 }
 
 static void screen_paint_btn_back_event_handler (lv_event_t *e)
@@ -220,6 +292,7 @@ static void screen_paint_btn_clear_event_handler (lv_event_t *e)
 
 void events_init_screen_paint (lv_ui *ui)
 {
+    lv_obj_add_event_cb(ui->screen_paint, screen_paint_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_paint_btn_back, screen_paint_btn_back_event_handler, LV_EVENT_ALL, ui);
     lv_obj_add_event_cb(ui->screen_paint_btn_clear, screen_paint_btn_clear_event_handler, LV_EVENT_ALL, ui);
 }

@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include "gui_guider.h"
 #include "widgets_init.h"
+#include "custom.h"
 
 void ui_init_style(lv_style_t * style)
 {
@@ -104,3 +105,4 @@ void init_keyboard(lv_ui *ui)
     lv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);
     lv_obj_set_style_text_font(ui->g_kb_top_layer, montserratMedium_16, LV_PART_MAIN|LV_STATE_DEFAULT);
 }
+// modified

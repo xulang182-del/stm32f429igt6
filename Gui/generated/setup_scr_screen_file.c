@@ -28,7 +28,7 @@ void setup_scr_screen_file(lv_ui *ui)
 
     //Write codes screen_file_btn_back
     ui->screen_file_btn_back = lv_button_create(ui->screen_file);
-    lv_obj_set_pos(ui->screen_file_btn_back, 924, 0);
+    lv_obj_set_pos(ui->screen_file_btn_back, 925, 1);
     lv_obj_set_size(ui->screen_file_btn_back, 100, 50);
     ui->screen_file_btn_back_label = lv_label_create(ui->screen_file_btn_back);
     lv_label_set_text(ui->screen_file_btn_back_label, "Back");
@@ -62,7 +62,6 @@ void setup_scr_screen_file(lv_ui *ui)
     lv_obj_set_style_image_opa(ui->screen_file_file_explorer, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
 
     //The custom code of screen_file.
-    custom_screen_file_init(ui);
 
 
     //Update current screen layout.
@@ -71,3 +70,4 @@ void setup_scr_screen_file(lv_ui *ui)
     //Init events for screen.
     events_init_screen_file(ui);
 }
+// modified

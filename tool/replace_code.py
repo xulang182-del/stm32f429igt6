@@ -1,66 +1,159 @@
-import yaml
 import os
+import re
+import yaml
+import logging
+import hashlib
 from pathlib import Path
-from img_convert.c_img_convert import process
-os.chdir("./tool")
 
-def process_files(config_path, file_dir=""):
-    # 加载YAML配置
-    with open(config_path, 'r') as f:
-        config = yaml.safe_load(f)
 
-    # 处理每条规则
-    for rule in config['rules']:
-        file_path = file_dir + rule['file']
+def init_logger(config):
+    log_config = config.get("logging", {})
+    logging.basicConfig(
+        level=getattr(logging, log_config.get("level", "INFO")),
+        format=log_config.get("format",
+                              "%(asctime)s - %(levelname)s - %(message)s"),
+        handlers=[
+            logging.StreamHandler(),
+            logging.FileHandler(log_config.get("file", "./tool/text_processor.log"))
+        ])
+    return logging.getLogger("TextProcessor")
 
-        # 检查文件是否存在
-        if not Path(file_path).exists():
-            print(f"警告: 文件 {file_path} 不存在，跳过")
-            continue
 
-        # 读取文件内容
-        with open(file_path, 'r') as f:
+def generate_op_id(file_path, op):
+    op_str = f"{file_path}-{op['type']}-{op['pattern']}"
+    return hashlib.md5(op_str.encode()).hexdigest()
+
+
+def process_file(file_path, operations, executed_ops):
+    logger = logging.getLogger("TextProcessor")
+
+    if not Path(file_path).exists():
+        logger.error(f"File not found: {file_path}, current work dir: {os.getcwd()}")
+        return False
+
+    try:
+        with open(file_path, 'r', encoding='utf-8') as f:
             content = f.read()
+        if content.endswith("// modified"):
+            logger.info(f"Skipping modified file: {file_path}")
+            return False
+    except Exception as e:
+        logger.error(f"Error reading {file_path}: {str(e)}")
+        return False
 
-        # 应用所有插入操作
-        updated = False
-        new_content = content
-        for insertion in rule.get('insertions', []):
-            after_str = insertion['after']
-            add_content = insertion['content']
+    original_content = content
+    modified = False
 
-            # 处理每行尾部的换行符
-            if not after_str.endswith('\n'):
-                after_str += '\n'
+    for op in operations:
+        op_id = generate_op_id(file_path, op)
 
-            if after_str in new_content:
-                # 替换：在匹配字符串后插入内容
-                new_content = new_content.replace(
-                    after_str, after_str + add_content + '\n')
-                updated = True
-            else:
-                print(f"警告: 在 {file_path} 中未找到字符串: {after_str!r}")
+        if op_id in executed_ops:
+            logger.info(f"Skipping executed operation: {op_id[:8]}...")
+            continue
+        
+        try:
+            if op["type"] == "replace":
+                new_content, count = re.subn(op["pattern"], op["replacement"],
+                                             content)
+                if count > 0:
+                    content = new_content
+                    logger.info(
+                        f"Replaced pattern '{op['pattern']}' in {file_path}")
+                    modified = True
+                else:
+                    logger.warning(
+                        f"Pattern '{op['pattern']}' not found in {file_path}")
 
-        # 如果有修改，保存文件
-        if updated:
-            # 创建备份
-            # backup_path = file_path + '.bak'
-            # if Path(backup_path).exists():
-            #     Path(backup_path).unlink()
-            # Path(file_path).rename(backup_path)
+            elif op["type"] == "insert_after":
+                new_content = ""
+                last_index = 0
+                found = False
+                
+                for match in re.finditer(op["pattern"], content):
+                    start, end = match.span()
+                    new_content += content[last_index:end] + op["insert_text"]
+                    last_index = end
+                    found = True
+                
+                if found:
+                    new_content += content[last_index:]
+                    content = new_content
+                    logger.info(
+                        f"Inserted text after pattern '{op['pattern']}' in {file_path}"
+                    )
+                    modified = True
+                else:
+                    logger.warning(
+                        f"Pattern '{op['pattern']}' not found in {file_path}")
 
-            # 写入新内容
-            with open(file_path, 'w') as f:
-                f.write(new_content)
-            print(f"文件 {file_path} 已更新")
-        else:
-            print(f"文件 {file_path} 无变化")
+
+        except re.error as e:
+            logger.error(f"Regex error: {str(e)}")
+            print(op["pattern"])
+        except Exception as e:
+            logger.error(f"Processing error: {str(e)}")
+
+    if modified and content != original_content:
+        try:
+            backup_path = f"{file_path}.bak"
+            if not Path(backup_path).exists():
+                Path(file_path).rename(backup_path)
+
+            with open(file_path, 'w', encoding='utf-8') as f:
+                if file_path.endswith(".c") or file_path.endswith(".h"):
+                    content = content + "// modified"
+                f.write(content)
+            logger.info(f"Updated {file_path}")
+            return True
+        except Exception as e:
+            logger.error(f"Error writing {file_path}: {str(e)}")
+            return False
+
+    return False
+
+
+def main():
+    try:
+        with open('./tool/config.yaml', 'r') as f:
+            config = yaml.safe_load(f)
+    except Exception as e:
+        print(f"Error loading config: {str(e)}")
+        return
+    logger = init_logger(config)
+    logger.info(f"current path: {os.getcwd()}")
+
+    state_file = "./tool/state.txt"
+    executed_ops = set()
+
+    if Path(state_file).exists():
+        with open(state_file, 'w') as f:
+            pass
+        with open(state_file, 'r') as f:
+            executed_ops = set(line.strip() for line in f)
+
+    new_ops = set()
+
+    for file_spec in config["files"]:
+        file_path = file_spec["path"]
+        operations = file_spec["operations"]
+
+        if process_file(file_path, operations, executed_ops):
+            for op in operations:
+                op_id = generate_op_id(file_path, op)
+                if op_id not in executed_ops:
+                    new_ops.add(op_id)
+
+    if new_ops:
+        executed_ops.update(new_ops)
+        with open(state_file, 'w+') as f:
+            for op_id in executed_ops:
+                f.write(f"{op_id}\n")
+        logger.info(f"Updated state with {len(new_ops)} new operations")
+
+    logger.info("Processing completed")
 
 
 if __name__ == "__main__":
-    config_path = "replace_code.yaml"  # 指定YAML配置文件路径
-    print(os.path.abspath("."))
-    process_files(config_path, r"..\Gui\generated\\")
-    os.chdir("..")
+    main()
+    from img_convert.c_img_convert import process
     process()
-    print("处理完成!")

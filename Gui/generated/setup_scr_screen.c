@@ -141,7 +141,7 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_btn_file_browser
     ui->screen_btn_file_browser = lv_button_create(ui->screen);
-    lv_obj_set_pos(ui->screen_btn_file_browser, 50, 80);
+    lv_obj_set_pos(ui->screen_btn_file_browser, 51, 80);
     lv_obj_set_size(ui->screen_btn_file_browser, 64, 64);
     ui->screen_btn_file_browser_label = lv_label_create(ui->screen_btn_file_browser);
     lv_label_set_text(ui->screen_btn_file_browser_label, "");
@@ -175,7 +175,6 @@ void setup_scr_screen(lv_ui *ui)
     lv_textarea_set_accepted_chars(ui->screen_text_area, "");
     lv_textarea_set_max_length(ui->screen_text_area, 32);
 #if LV_USE_KEYBOARD
-    custom_screen_init(ui);
     lv_obj_add_event_cb(ui->screen_text_area, ta_event_cb, LV_EVENT_ALL, ui->g_kb_top_layer);
 #endif
 
@@ -266,3 +265,4 @@ void setup_scr_screen(lv_ui *ui)
     //Init events for screen.
     events_init_screen(ui);
 }
+// modified

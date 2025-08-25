@@ -94,8 +94,7 @@ void MX_RTC_Init(void)
   }
 
   /** Enable the Alarm A
-  */
- alarm:
+  */  alarm:
   sAlarm.AlarmTime.Hours = 0x0;
   sAlarm.AlarmTime.Minutes = 0x0;
   sAlarm.AlarmTime.Seconds = 0x0;
@@ -237,3 +236,4 @@ void set_rtc_time(int year, int month, int day, int hour, int minute, int second
 // }
 
 /* USER CODE END 1 */
+// modified

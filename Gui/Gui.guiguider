@@ -727,7 +727,7 @@
 					"name": "btn_file_browser",
 					"id": "8ctrggcr",
 					"type": "btn",
-					"left": 50,
+					"left": 51,
 					"top": 80,
 					"visible": true,
 					"isLock": false,
@@ -1315,7 +1315,42 @@
 				}
 			],
 			"event": {
-				"widget": {}
+				"widget": {
+					"screen_loaded": {
+						"condition": [],
+						"action": [
+							{
+								"dst": "custom_code",
+								"bindCondi": "",
+								"actionList": {
+									"custom_code": {
+										"inc_c": "#include \"custom.h\"",
+										"code_c": "custom_screen_init(ui);",
+										"inc_py": "",
+										"code_py": ""
+									}
+								}
+							}
+						]
+					},
+					"screen_load_start": {
+						"condition": [],
+						"action": [
+							{
+								"dst": "custom_code",
+								"bindCondi": "",
+								"actionList": {
+									"custom_code": {
+										"inc_c": "",
+										"code_c": "ui->g_kb_top_layer = lv_keyboard_create(ui->screen);\r\nlv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);",
+										"inc_py": "",
+										"code_py": ""
+									}
+								}
+							}
+						]
+					}
+				}
 			},
 			"style": [
 				{
@@ -1333,7 +1368,8 @@
 					"bg_img_recolor": "#ffffff",
 					"bg_img_recolor_opa": 0
 				}
-			]
+			],
+			"layerName": "screen"
 		},
 		{
 			"name": "screen_file",
@@ -1387,8 +1423,8 @@
 					"name": "btn_back",
 					"id": "vs5ujwr7",
 					"type": "btn",
-					"left": 924,
-					"top": 0,
+					"left": 925,
+					"top": 1,
 					"visible": true,
 					"isLock": false,
 					"flag": [],
@@ -1587,7 +1623,25 @@
 				}
 			],
 			"event": {
-				"widget": {}
+				"widget": {
+					"screen_loaded": {
+						"condition": [],
+						"action": [
+							{
+								"dst": "custom_code",
+								"bindCondi": "",
+								"actionList": {
+									"custom_code": {
+										"inc_c": "",
+										"code_c": "custom_screen_file_init(ui);",
+										"inc_py": "",
+										"code_py": ""
+									}
+								}
+							}
+						]
+					}
+				}
 			},
 			"style": [
 				{
@@ -1605,7 +1659,8 @@
 					"bg_img_recolor": "#ffffff",
 					"bg_img_recolor_opa": 0
 				}
-			]
+			],
+			"layerName": "screen_file"
 		},
 		{
 			"name": "screen_serial",
@@ -2028,7 +2083,7 @@
 					"name": "btn_back",
 					"id": "0h1dagtl",
 					"type": "btn",
-					"left": 948,
+					"left": 947,
 					"top": 19,
 					"visible": true,
 					"isLock": false,
@@ -3056,7 +3111,44 @@
 					}
 				}
 			],
-			"event": {},
+			"event": {
+				"widget": {
+					"screen_loaded": {
+						"condition": [],
+						"action": [
+							{
+								"dst": "custom_code",
+								"bindCondi": "",
+								"actionList": {
+									"custom_code": {
+										"inc_c": "",
+										"code_c": "custom_screen_serial_init(ui);",
+										"inc_py": "",
+										"code_py": ""
+									}
+								}
+							}
+						]
+					},
+					"screen_load_start": {
+						"condition": [],
+						"action": [
+							{
+								"dst": "custom_code",
+								"bindCondi": "",
+								"actionList": {
+									"custom_code": {
+										"inc_c": "",
+										"code_c": "ui->g_kb_top_layer = lv_keyboard_create(ui->screen_serial);\r\nlv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);",
+										"inc_py": "",
+										"code_py": ""
+									}
+								}
+							}
+						]
+					}
+				}
+			},
 			"style": [
 				{
 					"part": "LV_PART_MAIN",
@@ -3073,7 +3165,8 @@
 					"bg_img_recolor": "#ffffff",
 					"bg_img_recolor_opa": 0
 				}
-			]
+			],
+			"layerName": "screen_serial"
 		},
 		{
 			"name": "screen_paint",
@@ -3885,7 +3978,25 @@
 				}
 			],
 			"event": {
-				"widget": {}
+				"widget": {
+					"screen_loaded": {
+						"condition": [],
+						"action": [
+							{
+								"dst": "custom_code",
+								"bindCondi": "",
+								"actionList": {
+									"custom_code": {
+										"inc_c": "",
+										"code_c": "custom_screen_paint_init(ui);",
+										"inc_py": "",
+										"code_py": ""
+									}
+								}
+							}
+						]
+					}
+				}
 			},
 			"style": [
 				{
@@ -3903,7 +4014,8 @@
 					"bg_img_recolor": "#ffffff",
 					"bg_img_recolor_opa": 0
 				}
-			]
+			],
+			"layerName": "screen_paint"
 		}
 	],
 	"Application": {
@@ -3920,10 +4032,10 @@
 			"display_kb": true,
 			"chinese_input": false,
 			"chinese_library": "mini",
-			"keyboard_font_type": "SourceHanSerifSC_Regular",
+			"keyboard_font_type": "montserratMedium",
 			"keyboard_font_size": 16
 		},
-		"default_scr": "screen",
+		"default_scr": "screen_serial",
 		"theme": "LV_THEME_MATERIAL_FLAG_LIGHT",
 		"screen": [
 			{
@@ -3943,7 +4055,42 @@
 				"visible": true,
 				"flag": [],
 				"event": {
-					"widget": {}
+					"widget": {
+						"screen_loaded": {
+							"condition": [],
+							"action": [
+								{
+									"dst": "custom_code",
+									"bindCondi": "",
+									"actionList": {
+										"custom_code": {
+											"inc_c": "#include \"custom.h\"",
+											"code_c": "custom_screen_init(ui);",
+											"inc_py": "",
+											"code_py": ""
+										}
+									}
+								}
+							]
+						},
+						"screen_load_start": {
+							"condition": [],
+							"action": [
+								{
+									"dst": "custom_code",
+									"bindCondi": "",
+									"actionList": {
+										"custom_code": {
+											"inc_c": "",
+											"code_c": "ui->g_kb_top_layer = lv_keyboard_create(ui->screen);\r\nlv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);",
+											"inc_py": "",
+											"code_py": ""
+										}
+									}
+								}
+							]
+						}
+					}
 				},
 				"style": [
 					{
@@ -4380,7 +4527,7 @@
 						"visible": true,
 						"flag": [],
 						"pos": [
-							50,
+							51,
 							80
 						],
 						"size": [
@@ -5116,7 +5263,25 @@
 				"visible": true,
 				"flag": [],
 				"event": {
-					"widget": {}
+					"widget": {
+						"screen_loaded": {
+							"condition": [],
+							"action": [
+								{
+									"dst": "custom_code",
+									"bindCondi": "",
+									"actionList": {
+										"custom_code": {
+											"inc_c": "",
+											"code_c": "custom_screen_file_init(ui);",
+											"inc_py": "",
+											"code_py": ""
+										}
+									}
+								}
+							]
+						}
+					}
 				},
 				"style": [
 					{
@@ -5148,8 +5313,8 @@
 						"visible": true,
 						"flag": [],
 						"pos": [
-							924,
-							0
+							925,
+							1
 						],
 						"size": [
 							100,
@@ -5400,7 +5565,44 @@
 				"height": 600,
 				"visible": true,
 				"flag": [],
-				"event": {},
+				"event": {
+					"widget": {
+						"screen_loaded": {
+							"condition": [],
+							"action": [
+								{
+									"dst": "custom_code",
+									"bindCondi": "",
+									"actionList": {
+										"custom_code": {
+											"inc_c": "",
+											"code_c": "custom_screen_serial_init(ui);",
+											"inc_py": "",
+											"code_py": ""
+										}
+									}
+								}
+							]
+						},
+						"screen_load_start": {
+							"condition": [],
+							"action": [
+								{
+									"dst": "custom_code",
+									"bindCondi": "",
+									"actionList": {
+										"custom_code": {
+											"inc_c": "",
+											"code_c": "ui->g_kb_top_layer = lv_keyboard_create(ui->screen_serial);\r\nlv_obj_add_flag(ui->g_kb_top_layer, LV_OBJ_FLAG_HIDDEN);",
+											"inc_py": "",
+											"code_py": ""
+										}
+									}
+								}
+							]
+						}
+					}
+				},
 				"style": [
 					{
 						"part": "LV_PART_MAIN",
@@ -6264,7 +6466,7 @@
 						"visible": true,
 						"flag": [],
 						"pos": [
-							948,
+							947,
 							19
 						],
 						"size": [
@@ -6883,7 +7085,25 @@
 				"visible": true,
 				"flag": [],
 				"event": {
-					"widget": {}
+					"widget": {
+						"screen_loaded": {
+							"condition": [],
+							"action": [
+								{
+									"dst": "custom_code",
+									"bindCondi": "",
+									"actionList": {
+										"custom_code": {
+											"inc_c": "",
+											"code_c": "custom_screen_paint_init(ui);",
+											"inc_py": "",
+											"code_py": ""
+										}
+									}
+								}
+							]
+						}
+					}
 				},
 				"style": [
 					{

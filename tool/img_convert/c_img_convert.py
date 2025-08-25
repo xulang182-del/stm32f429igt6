@@ -35,7 +35,6 @@ def process_file_img(f):
         print("not found w")
         return
     w = res[0].replace(".header.w = ", "")
-    print(w)
 
     pattern = r".header.h.?=.?\w*"
     res = re.findall(pattern, content, re.DOTALL)
@@ -43,7 +42,6 @@ def process_file_img(f):
         print("not found h")
         return
     h = res[0].replace(".header.h = ", "")
-    print(h)
 
     pattern = r'_map\[\]=\{(0x[0-9A-Fa-f]{2},*)*'
     res = re.search(pattern,
@@ -52,7 +50,6 @@ def process_file_img(f):
         print("not found map")
         return
     map = res.group(0).replace("_map[]={", "").split(",")[:-1]
-    print(len(map))
 
     f = open(os.path.join(img_path, img_name + ".bin"), "wb")
     if color_format == "RGB565A8":
@@ -76,7 +73,7 @@ def process_file_screen(file_path):
     if not res:
         print("not found _src")
         return
-    print(res)
+
     for code_line in res:
         pattern = r"&\w*"
         img_desc = re.findall(pattern, code_line)[0]
@@ -90,6 +87,7 @@ def process():
     for f in os.listdir(img_dir):
         if not f.endswith(".c"): continue
         process_file_img(os.path.join(img_dir, f))
+        os.remove(os.path.join(img_dir, f))
 
     for file_name in os.listdir(screen_dir):
         if not file_name.startswith("setup_scr_screen"): continue
