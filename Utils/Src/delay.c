@@ -1,11 +1,9 @@
 #include "delay.h"
 
-/**
- * @bieaf 微秒延时函数
- * @detail 注意:由于指令执行需要时间, 实际的延时精度约为1微秒
- *
- * @param unsigned int Delay 延时的微秒
- */
+#define SYS_TICK_AS_TIMEBASE 0
+
+#if SYS_TICK_AS_TIMEBASE
+void delay_ms(uint32_t ms) { HAL_Delay(ms); }
 
 void delay_us(uint32_t us) {
     uint32_t tickstart     = SysTick->VAL;
@@ -25,3 +23,17 @@ void delay_us(uint32_t us) {
         }
     }
 }
+#else
+void delay_us(uint32_t us) {
+    uint32_t tickend = (TIM7->CNT + us) % 1000;
+    while (tickend != TIM7->CNT)
+        ;
+}
+
+void delay_ms(uint32_t ms) {
+    for (size_t i = 0; i < ms; i++) {
+        delay_us(500);
+        delay_us(500);
+    }
+}
+#endif
