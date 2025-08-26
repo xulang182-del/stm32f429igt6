@@ -5,20 +5,31 @@ char rx_buff[1] = {0};
 int main() {
     HAL_Init();
     SystemClock_Config();
+
     MX_RTC_Init();
     MX_DMA_Init();
     MX_USART1_UART_Init();
     printf("printf test\r\n");
     usb_reset();
-    
+
     MX_TIM6_Init();
     MX_GPIO_Init();
     MX_FMC_Init();
     MX_I2C2_Init();
+    printf("hal init finished\r\n");
 
+#if USE_WS2812B
     WS2812_init();
+    printf("WS2812 init finished\r\n");
+#endif
+#if USE_DS18B20
     DS18B20_init();
+    printf("ds18b20 init finished\r\n");
+#endif
+#if USE_AHT10
     aht10_init();
+#endif
+    printf("sensor init finished\r\n");
 
     lv_init();
     lv_port_disp_init();

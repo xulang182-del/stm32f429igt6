@@ -13,7 +13,7 @@ file_transfer_protocal tfp;
 void execute_command();
 
 void timestamp_to_rtc(uint32_t timestamp, int8_t timezone_offset, RTC_TimeTypeDef *sTime,
-                               RTC_DateTypeDef *sDate) {
+                      RTC_DateTypeDef *sDate) {
     if (sTime == NULL || sDate == NULL) return;
 
     struct tm timeinfo;
@@ -50,6 +50,9 @@ void timestamp_to_rtc(uint32_t timestamp, int8_t timezone_offset, RTC_TimeTypeDe
 
 int time_val = 0;
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
+    if (htim->Instance == TIM7) {
+        HAL_IncTick();
+    }
     if (htim->Instance == TIM6) {
         lv_tick_inc(1);
         time_val += 1;
@@ -115,7 +118,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *UartHandle) {
     }
 
     if (rx_buff[0] == '\n') {
-        
+
         execute_command();
         memset(rx_data, 0, sizeof(rx_data));
         receive_byte = 0;
