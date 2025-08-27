@@ -38,3 +38,8 @@ files:
       - type: "insert_after"
         pattern: "/\\*\\* Enable the Alarm A\\s*\\n\\s*\\*/"
         insert_text: "  alarm:"
+  - path: "Core\\Src\\main.c"
+    operations:
+      - type: "replace"
+        pattern: "void HAL_TIM_PeriodElapsedCallback"
+        replacement: "__weak void HAL_TIM_PeriodElapsedCallback"

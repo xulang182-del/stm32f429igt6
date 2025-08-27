@@ -22,14 +22,14 @@ set(CMAKE_C_STANDARD 11)
 include(ProcessorCount)
 ProcessorCount(N)
 if(NOT N EQUAL 0)
-  set(CMAKE_JOB_POOLS "compile=${N}")
-  set(CMAKE_JOB_POOL_COMPILE compile)
+    set(CMAKE_JOB_POOLS "compile=${N}")
+    set(CMAKE_JOB_POOL_COMPILE compile)
 endif()
 
 find_program(CCACHE_PROGRAM ccache)
 if(CCACHE_PROGRAM)
-  set(CMAKE_C_COMPILER_LAUNCHER ${CCACHE_PROGRAM})
-  set(CMAKE_CXX_COMPILER_LAUNCHER ${CCACHE_PROGRAM})
+    set(CMAKE_C_COMPILER_LAUNCHER ${CCACHE_PROGRAM})
+    set(CMAKE_CXX_COMPILER_LAUNCHER ${CCACHE_PROGRAM})
 endif()
 
 set(CMAKE_DEPENDS_IN_PROJECT_ONLY TRUE)
@@ -37,9 +37,9 @@ set(CMAKE_SKIP_INSTALL_ALL_DEPENDENCY TRUE)
 # add_subdirectory(lvgl)
 
 #Uncomment for hardware floating point
-#add_compile_definitions(ARM_MATH_CM4;ARM_MATH_MATRIX_CHECK;ARM_MATH_ROUNDING)
-#add_compile_options(-mfloat-abi=hard -mfpu=fpv4-sp-d16)
-#add_link_options(-mfloat-abi=hard -mfpu=fpv4-sp-d16)
+add_compile_definitions(ARM_MATH_CM4;ARM_MATH_MATRIX_CHECK;ARM_MATH_ROUNDING)
+add_compile_options(-mfloat-abi=hard -mfpu=fpv4-sp-d16)
+add_link_options(-mfloat-abi=hard -mfpu=fpv4-sp-d16)
 
 #Uncomment for software floating point
 #add_compile_options(-mfloat-abi=soft)
@@ -84,14 +84,19 @@ include_directories(
     Gui/generated/guider_customer_fonts
     Gui/custom
     lvgl/
-    Middlewares/Third_Party/FatFs/src
     USB_DEVICE/App
     USB_DEVICE/Target
+    Middlewares/Third_Party/FatFs/src
     Middlewares/ST/STM32_USB_Device_Library/Class/MSC/Inc
     Middlewares/ST/STM32_USB_Device_Library/Core/Inc
     FATFS/App
     FATFS/Target
     Utils/Inc
+    Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang
+    Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2
+    Middlewares/Third_Party/FreeRTOS/Source/include
+    Middlewares/Third_Party/FreeRTOS/Source/portable
+    Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F
 )
 
 add_definitions(-DDEBUG -DUSE_HAL_DRIVER -DSTM32F429xx)
@@ -107,6 +112,7 @@ file(GLOB_RECURSE SOURCES
     "Middlewares/Third_Party/FatFs/*.*"
     "Middlewares/ST/STM32_USB_Device_Library/Core/Src/*.*"
     "Middlewares/ST/STM32_USB_Device_Library/Class/MSC/Src/*.*"
+    "Middlewares/Third_Party/FreeRTOS/Source/*.*"
     "FATFS/*.*"
     "Utils/*.*"
     "USB_DEVICE/App/*.*"

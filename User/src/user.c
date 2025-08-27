@@ -32,9 +32,13 @@ int main() {
     printf("sensor init finished\r\n");
 
     lv_init();
+    printf("lv init finished\r\n");
     lv_port_disp_init();
+    printf("lv disp init finished\r\n");
     lv_port_indev_init();
+    printf("lv index init finished\r\n");
     lv_port_fs_init();
+    printf("lv fs init finished\r\n");
 
     load_font();
     gui_init();

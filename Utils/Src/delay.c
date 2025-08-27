@@ -31,9 +31,7 @@ void delay_us(uint32_t us) {
 }
 
 void delay_ms(uint32_t ms) {
-    for (size_t i = 0; i < ms; i++) {
-        delay_us(500);
-        delay_us(500);
-    }
+    for (int i = 0; i < ms; i++)
+        delay_us(999);
 }
 #endif

@@ -405,3 +405,134 @@
 2025-08-26 17:17:32,338 - INFO - Skipping modified file: Gui/generated/gui_guider.c
 2025-08-26 17:17:32,338 - INFO - Skipping modified file: Core\Src\rtc.c
 2025-08-26 17:17:32,338 - INFO - Processing completed
+2025-08-27 12:07:40,731 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 12:07:40,732 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 12:07:40,732 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 12:07:40,732 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 12:07:40,733 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 12:07:40,733 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 12:07:40,733 - INFO - Skipping modified file: Core\Src\rtc.c
+2025-08-27 12:07:40,733 - INFO - Processing completed
+2025-08-27 12:15:00,620 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 12:15:00,621 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 12:15:00,622 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 12:15:00,622 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 12:15:00,622 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 12:15:00,623 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 12:15:00,623 - INFO - Skipping modified file: Core\Src\rtc.c
+2025-08-27 12:15:00,623 - INFO - Processing completed
+2025-08-27 12:16:10,091 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 12:16:10,092 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 12:16:10,093 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 12:16:10,093 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 12:16:10,094 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 12:16:10,094 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 12:16:10,094 - INFO - Skipping modified file: Core\Src\rtc.c
+2025-08-27 12:16:10,094 - INFO - Processing completed
+2025-08-27 15:02:38,412 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 15:02:38,414 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 15:02:38,414 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 15:02:38,414 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 15:02:38,415 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 15:02:38,415 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 15:02:38,416 - INFO - Skipping modified file: Core\Src\rtc.c
+2025-08-27 15:02:38,416 - INFO - Processing completed
+2025-08-27 15:06:31,485 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 15:06:31,487 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 15:06:31,487 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 15:06:31,487 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 15:06:31,488 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 15:06:31,488 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 15:06:31,489 - INFO - Inserted text after pattern '/\*\* Enable the Alarm A\s*\n\s*\*/' in Core\Src\rtc.c
+2025-08-27 15:06:31,490 - INFO - Updated Core\Src\rtc.c
+2025-08-27 15:06:31,491 - INFO - Updated state with 1 new operations
+2025-08-27 15:06:31,491 - INFO - Processing completed
+2025-08-27 15:08:41,954 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 15:08:41,955 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 15:08:41,956 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 15:08:41,956 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 15:08:41,956 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 15:08:41,957 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 15:08:41,957 - INFO - Skipping modified file: Core\Src\rtc.c
+2025-08-27 15:08:41,957 - INFO - Processing completed
+2025-08-27 15:12:07,455 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 15:12:07,456 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 15:12:07,457 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 15:12:07,457 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 15:12:07,457 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 15:12:07,458 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 15:12:07,458 - INFO - Inserted text after pattern '/\*\* Enable the Alarm A\s*\n\s*\*/' in Core\Src\rtc.c
+2025-08-27 15:12:07,459 - INFO - Updated Core\Src\rtc.c
+2025-08-27 15:12:07,459 - INFO - Updated state with 1 new operations
+2025-08-27 15:12:07,459 - INFO - Processing completed
+2025-08-27 15:14:47,947 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 15:14:47,949 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 15:14:47,949 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 15:14:47,949 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 15:14:47,950 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 15:14:47,950 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 15:14:47,950 - INFO - Skipping modified file: Core\Src\rtc.c
+2025-08-27 15:14:47,950 - INFO - Processing completed
+2025-08-27 15:15:40,664 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 15:15:40,665 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 15:15:40,666 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 15:15:40,666 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 15:15:40,666 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 15:15:40,667 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 15:15:40,667 - INFO - Inserted text after pattern '/\*\* Enable the Alarm A\s*\n\s*\*/' in Core\Src\rtc.c
+2025-08-27 15:15:40,668 - INFO - Updated Core\Src\rtc.c
+2025-08-27 15:15:40,668 - INFO - Updated state with 1 new operations
+2025-08-27 15:15:40,669 - INFO - Processing completed
+2025-08-27 15:16:00,742 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 15:16:00,745 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 15:16:00,745 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 15:16:00,746 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 15:16:00,746 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 15:16:00,746 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 15:16:00,747 - INFO - Skipping modified file: Core\Src\rtc.c
+2025-08-27 15:16:00,747 - INFO - Processing completed
+2025-08-27 15:16:12,254 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 15:16:12,255 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 15:16:12,255 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 15:16:12,256 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 15:16:12,256 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 15:16:12,256 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 15:16:12,257 - INFO - Skipping modified file: Core\Src\rtc.c
+2025-08-27 15:16:12,257 - INFO - Processing completed
+2025-08-27 15:20:57,324 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 15:20:57,326 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 15:20:57,326 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 15:20:57,326 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 15:20:57,327 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 15:20:57,327 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 15:20:57,327 - INFO - Skipping modified file: Core\Src\rtc.c
+2025-08-27 15:20:57,328 - INFO - Processing completed
+2025-08-27 15:25:21,690 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 15:25:21,691 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 15:25:21,691 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 15:25:21,692 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 15:25:21,692 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 15:25:21,692 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 15:25:21,692 - INFO - Skipping modified file: Core\Src\rtc.c
+2025-08-27 15:25:21,692 - INFO - Processing completed
+2025-08-27 15:26:10,281 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 15:26:10,282 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 15:26:10,283 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 15:26:10,283 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 15:26:10,283 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 15:26:10,284 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 15:26:10,284 - INFO - Inserted text after pattern '/\*\* Enable the Alarm A\s*\n\s*\*/' in Core\Src\rtc.c
+2025-08-27 15:26:10,285 - INFO - Updated Core\Src\rtc.c
+2025-08-27 15:26:10,285 - INFO - Updated state with 1 new operations
+2025-08-27 15:26:10,286 - INFO - Processing completed
+2025-08-27 15:28:16,271 - INFO - current path: D:\Program\STM32\F429\LCD_RGB
+2025-08-27 15:28:16,272 - INFO - Skipping modified file: Gui/generated/setup_scr_screen.c
+2025-08-27 15:28:16,273 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_file.c
+2025-08-27 15:28:16,273 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_paint.c
+2025-08-27 15:28:16,274 - INFO - Skipping modified file: Gui/generated/setup_scr_screen_serial.c
+2025-08-27 15:28:16,274 - INFO - Skipping modified file: Gui/generated/gui_guider.c
+2025-08-27 15:28:16,274 - INFO - Skipping modified file: Core\Src\rtc.c
+2025-08-27 15:28:16,275 - INFO - Replaced pattern 'void HAL_TIM_PeriodElapsedCallback' in Core\Src\main.c
+2025-08-27 15:28:16,280 - INFO - Updated Core\Src\main.c
+2025-08-27 15:28:16,281 - INFO - Updated state with 1 new operations
+2025-08-27 15:28:16,281 - INFO - Processing completed
